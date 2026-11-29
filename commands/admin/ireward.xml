@@ -7,7 +7,11 @@
 
 Set a reward in the specified amount of quest points. The reason will be visible when notifying the player about the reward. The reward message and translation will happen immediately if the player is in the world, otherwise - on their next login.
 
-A reward of 0 qp with a reason is a "working as intended" answer to a report. From the third such answer in 30 days, *bug* first points the player at help and the latest change, then files the report as usual, and the Trello item gets a "WAI x N" prefix.
+A reward of 0 qp with a reason is a "working as intended" answer to a report. From the third such answer in 30 days, *bug* first points the player at help and the latest change, then files the report as usual, and the Trello item gets a "wN" prefix (N answers). Every 0 qp reward with a reason counts, whatever the report.
+
+%FMT% *%CMD%* _%PLR%_ *waistamp* _unixtime_
+
+One-off backfill of such an answer given before the counter existed. A stamp that is already there or older than 30 days is skipped.
 
 %FMT% *%CMD%* _%PLR%_ *show*
 
@@ -20,7 +24,11 @@ Delete rewards that are not yet awarded.</text>
 
 Установить награду в указанном количестве квестовых единиц. Причина будет видна при сообщении игроку о награде. Сообщение и перевод кп произойдет сразу, если игрок в мире, иначе -- при его следующем заходе в мир.
 
-Награда в 0 кп с причиной -- это ответ "так задумано" на сообщение игрока. С третьего такого ответа за 30 дней *ошибка* сначала отправляет игрока к справке и последнему изменению, а потом записывает сообщение как обычно, и пункт в Trello получает префикс "WAI x N".
+Награда в 0 кп с причиной -- это ответ "так задумано" на сообщение игрока. С третьего такого ответа за 30 дней *ошибка* сначала отправляет игрока к справке и последнему изменению, а потом записывает сообщение как обычно, и пункт в Trello получает префикс "wN" (N ответов). Считается любая награда в 0 кп с причиной, о чем бы ни было сообщение.
+
+%FMT% *%CMD%* _%PLR%_ *waistamp* _unixtime_
+
+Разовое внесение такого ответа из времени до появления счетчика. Отметка, которая уже есть или старше 30 дней, пропускается.
 
 %FMT% *%CMD%* _%PLR%_ *show*
 
@@ -34,7 +42,11 @@ Delete rewards that are not yet awarded.</text>
 
 Встановити нагороду в зазначеній кількості квестових пунктів. Причина буде видна при повідомленні гравцю про нагороду. Повідомлення та переклад КП відбудеться відразу, якщо гравець у світі, інакше - при його наступному вході у світ.
 
-Нагорода в 0 КП з причиною -- це відповідь "так задумано" на повідомлення гравця. З третьої такої відповіді за 30 днів *помилка* спершу відправляє гравця до довідки та останньої зміни, а потім записує повідомлення як завжди, і пункт у Trello отримує префікс "WAI x N".
+Нагорода в 0 КП з причиною -- це відповідь "так задумано" на повідомлення гравця. З третьої такої відповіді за 30 днів *помилка* спершу відправляє гравця до довідки та останньої зміни, а потім записує повідомлення як завжди, і пункт у Trello отримує префікс "wN" (N відповідей). Рахується будь-яка нагорода в 0 КП з причиною, про що б не було повідомлення.
+
+%FMT% *%CMD%* _%PLR%_ *waistamp* _unixtime_
+
+Разове внесення такої відповіді з часу до появи лічильника. Позначка, яка вже є або старша за 30 днів, пропускається.
 
 %FMT% *%CMD%* _%PLR%_ *show*
 

@@ -1,3 +1,5 @@
+// Help 68 (helps/anatolia.xml) tells players these rows are kept no longer than a year
+// after their last visit: raising keep_days past 365 or turning apply off makes it false.
 {
     "apply": true,    // false: the boot pass only counts and logs "Host retention (dry run...)"; true: it dates, drops and saves
     "keep_days": 365  // addresses and web device ids are deleted this many days after last seen (below 180 = nothing written)

@@ -906,7 +906,7 @@
   }
  },
  "cost": {
-  "_doc": "Auto price of a prototype in silver (C++ item_auto_cost, fight_core/itemeconomy.cpp): min(measure.cost_cap, base + magic). magic = measure.cost_k x M x level, M = the sage base score / one M at the item level and slot (best of melee, caster). base = by type below + material.json price (silver per kg) x weight in kg; type_floor adds a flat floor per type. A non-take item costs 0. The boot price of a prototype is min(auto, its area-file cost): the model only ever lowers a price, and no <cost> stays 0. A scripted prototype the model finds no stats in keeps its area-file cost. docs/plans/weight-cost-sweep.md 3.4.",
+  "_doc": "Auto price of a prototype in silver (C++ item_auto_cost, fight_core/itemeconomy.cpp): min(measure.cost_cap, base + magic). magic = measure.cost_k x M x level, M = the sage base score / one M at the item level and slot (best of melee, caster). base = by type below + material.json price (silver per kg) x weight in kg; type_floor adds a flat floor per type. A non-take item costs 0. The boot price of a prototype is min(auto, its area-file cost): the model only ever lowers a price, and no <cost> stays 0. A scripted prototype with M 0 keeps its area-file cost (eggs) unless it is a recipe (priced by complexity) or its stats scored: affects, an armor's AC, a wieldable weapon's dice; a material or extra flag alone does not count. docs/plans/weight-cost-sweep.md 3.4.",
   "worn_types": ["armor", "clothing", "weapon", "jewelry", "treasure"],
   "worn_per_level": 14,
   "spell_per_level": 50,

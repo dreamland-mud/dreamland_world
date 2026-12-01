@@ -1,11 +1,17 @@
 // The account wall (accounts roadmap Phase 7.2), read by plug-ins/iomanager/accountwall.cpp
-// and by Fenia (global/onConnect/accountnag). From wall.deadline on, a mortal character
-// without an account links one in the nanny before it enters the world; the backdoor
-// refuses it. Characters are never deleted for this. Immortals are always exempt.
+// and by Fenia (global/onConnect/accountnag, newbie/nanny). From wall.deadline on, a mortal
+// character without an account links one in the nanny, after its password, before it
+// enters the world; the backdoor and the web resume refuse it. A brand-new character
+// plays its first session (creation to quit or droplink) and meets the wall at the next
+// login. Characters are never deleted for this. Immortals are always exempt.
 // After an edit on live: dl_config_reload config/accounts.
+// Kill switch: set "deadline" to "", reload, check .nanny.accountWallDeadline() is 0.
+// Deleting or breaking this file does NOT lower the wall on a reload (only at boot).
+// The date has copies a deadline move must follow: wall.label below, and the
+// "15 December 2026" sentence of help 5106 in all three languages (commands/account.xml).
 {
     "wall": {
-        "deadline": "2026-12-15",  // midnight server time; "" = no wall
+        "deadline": "2026-12-15",  // midnight server time (CET); "" = no wall
         // The date as players read it (the login reminder before the deadline).
         "label": {
             "en": "15 December",

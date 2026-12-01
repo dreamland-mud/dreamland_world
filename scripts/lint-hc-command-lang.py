@@ -36,8 +36,11 @@ WORLD = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 CATALOG = os.path.join(WORLD, 'config', 'translations')
 
 HC = re.compile(r'\{hc(.*?)\{x')
-# {hc'<command>'<label>{x -- the quoted part is what gets sent
+# {hc'<command>'<label>{x -- the web client sends <command> only when it fits
+# SAFE_HC_COMMANDS (mudjs src/manip.js), English shapes that start with these
+# words; any other quoted <command> is dropped and the label is sent instead.
 HC_QUOTED = re.compile(r"^'([^']*)'")
+SAFE_QUOTED = re.compile(r"^(path|vault|account switch|craft)( |$)")
 # Catalog sections whose {hc} links answer a nanny prompt, not the interpreter.
 NON_INTERPRETER_KEYS = ('newbie/nanny',)
 # {lE<english>{lR<russian>{lU<ukrainian> -- per-viewer-language literal switch
@@ -140,12 +143,14 @@ def first_token(link, lang):
     body = pick_lang(link, lang).strip()
     while len(body) > 1 and body[0] == '{':
         body = body[2:].strip()
-    # {hc'<cmd>'label{x: the reader sees only the label, and the web client
-    # sends <cmd> only for its English allowlisted shapes (mudjs
-    # SAFE_HC_COMMANDS: 'path 3001', 'vault get 1'), so its language is
-    # English by design: nothing to check (None).
-    if HC_QUOTED.match(body):
-        return None
+    # {hc'<cmd>'label{x: a safe <cmd> is English by design and the reader
+    # sees only the label, nothing to check (None). Otherwise the label is
+    # what gets sent.
+    m = HC_QUOTED.match(body)
+    if m:
+        if SAFE_QUOTED.match(m.group(1)):
+            return None
+        body = body[m.end():].strip()
     return body.split()[0] if body.split() else ''
 
 

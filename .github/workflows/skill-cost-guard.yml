@@ -1,0 +1,16 @@
+name: skill cost guard
+
+# Spell <mana> must equal the ruler in fight/skill_cost.json over the charge
+# prices in fight/spell_value.json. A price, class or XML edit that leaves a
+# spell off the ruler fails here: run `scripts/skill-cost.py --apply`.
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/skill-cost.py --check

@@ -14,7 +14,8 @@
 %FMT% *%CMD%* *list* _page_
 %FMT% *%CMD%* *find* _word_ _page_
 %FMT% *%CMD%* *filter* _type_ _page_
-On its own, *%CMD%* lists what you have stored, sorted by type. *put* moves an item from your {hh1015inventory{x into the vault -- worn gear is left alone -- and *get* brings one back by its row number or by name. Sweep everything in or out at once with *put %ALL%* or *get %ALL%*, or just one kind with the *%ALL%.*_word_ form, say *get %ALL%.potion*. *find* searches your stored items by name; *filter* narrows the list to a single item type. A long list comes in pages: add the page number, say *list 2*.
+%FMT% *%CMD%* *level* _level_|_from-to_ _page_
+On its own, *%CMD%* lists what you have stored, sorted by type. *put* moves an item from your {hh1015inventory{x into the vault -- worn gear is left alone -- and *get* brings one back by its row number or by name. Sweep everything in or out at once with *put %ALL%* or *get %ALL%*, or just one kind with the *%ALL%.*_word_ form, say *get %ALL%.potion*. *find* searches your stored items by name; *filter* narrows the list to a single item type, and *level* to a level: *level 30* shows level 30 and below, *level 30-50* a range. A long list comes in pages: add the page number, say *list 2*.
 
 Three kinds of item stay in your hands: =unique= items, anything with a running timer, and the quest master's hero rewards (girth, ring, weapon, bag, keyring). Stored items do not tick, so a timer would freeze half-spent, and the bookkeeping of uniques and hero rewards is not safe to bank yet. A few items simply refuse to be stored at all. And you must be standing at a bank for any of this to work.
 
@@ -32,7 +33,8 @@ In the web client the row numbers and the counts on the *By type* line are click
 %FMT% *%CMD%* *список* _страница_
 %FMT% *%CMD%* *найти* _слово_ _страница_
 %FMT% *%CMD%* *фильтр* _тип_ _страница_
-Без аргументов *%CMD%* показывает, что у тебя сложено, отсортированное по типу. *положить* убирает вещь из твоего {hh1015инвентаря{x в хранилище -- надетое остается на тебе, -- а *взять* достает ее обратно по номеру строки или по названию. Загрести все разом внутрь или наружу можно через *положить %ALL%* или *взять %ALL%*, а один вид -- через форму *%ALL%.*_слово_, например *взять %ALL%.зелье*. *найти* ищет сложенное по названию; *фильтр* сужает список до одного типа предметов. Длинный список идет страницами: добавь номер страницы, например *список 2*.
+%FMT% *%CMD%* *уровень* _уровень_|_от-до_ _страница_
+Без аргументов *%CMD%* показывает, что у тебя сложено, отсортированное по типу. *положить* убирает вещь из твоего {hh1015инвентаря{x в хранилище -- надетое остается на тебе, -- а *взять* достает ее обратно по номеру строки или по названию. Загрести все разом внутрь или наружу можно через *положить %ALL%* или *взять %ALL%*, а один вид -- через форму *%ALL%.*_слово_, например *взять %ALL%.зелье*. *найти* ищет сложенное по названию; *фильтр* сужает список до одного типа предметов, а *уровень* -- до уровня: *уровень 30* покажет 30 уровень и ниже, *уровень 30-50* -- промежуток. Длинный список идет страницами: добавь номер страницы, например *список 2*.
 
 Три вида вещей остаются у тебя в руках: =уникальные= предметы, все, у чего тикает таймер, и награды квестора (пояс, кольцо, оружие, сумка, связка ключей). Сложенное не тикает, поэтому таймер застыл бы на полдороге, а учет уникальных вещей и наград квестора пока небезопасно доверять хранилищу. Кое-что просто отказывается складываться. И чтобы все это работало, надо стоять в банке.
 
@@ -50,7 +52,8 @@ In the web client the row numbers and the counts on the *By type* line are click
 %FMT% *%CMD%* *список* _сторінка_
 %FMT% *%CMD%* *знайти* _слово_ _сторінка_
 %FMT% *%CMD%* *фільтр* _тип_ _сторінка_
-Без аргументів *%CMD%* показує, що в тебе складено, відсортоване за типом. *покласти* прибирає річ із твого {hh1015інвентарю{x до сховища -- вдягнене лишається на тобі, -- а *взяти* дістає її назад за номером рядка або за назвою. Загребти все разом усередину чи назовні можна через *покласти %ALL%* або *взяти %ALL%*, а один вид -- через форму *%ALL%.*_слово_, наприклад *взяти %ALL%.зілля*. *знайти* шукає складене за назвою; *фільтр* звужує список до одного типу предметів. Довгий список іде сторінками: додай номер сторінки, наприклад *список 2*.
+%FMT% *%CMD%* *рівень* _рівень_|_від-до_ _сторінка_
+Без аргументів *%CMD%* показує, що в тебе складено, відсортоване за типом. *покласти* прибирає річ із твого {hh1015інвентарю{x до сховища -- вдягнене лишається на тобі, -- а *взяти* дістає її назад за номером рядка або за назвою. Загребти все разом усередину чи назовні можна через *покласти %ALL%* або *взяти %ALL%*, а один вид -- через форму *%ALL%.*_слово_, наприклад *взяти %ALL%.зілля*. *знайти* шукає складене за назвою; *фільтр* звужує список до одного типу предметів, а *рівень* -- до рівня: *рівень 30* покаже 30 рівень і нижче, *рівень 30-50* -- проміжок. Довгий список іде сторінками: додай номер сторінки, наприклад *список 2*.
 
 Три види речей лишаються в тебе в руках: =унікальні= предмети, усе, у чого цокає таймер, і нагороди квестора (пояс, кільце, зброя, сумка, вʼязка ключів). Складене не цокає, тож таймер застиг би на півдорозі, а облік унікальних речей і нагород квестора поки небезпечно довіряти сховищу. Дещо просто відмовляється складатися. І щоб усе це працювало, треба стояти в банку.
 

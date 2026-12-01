@@ -140,9 +140,12 @@ def first_token(link, lang):
     body = pick_lang(link, lang).strip()
     while len(body) > 1 and body[0] == '{':
         body = body[2:].strip()
-    m = HC_QUOTED.match(body)
-    if m:
-        body = m.group(1)
+    # {hc'<cmd>'label{x: the reader sees only the label, and the web client
+    # sends <cmd> only for its English allowlisted shapes (mudjs
+    # SAFE_HC_COMMANDS: 'path 3001', 'vault get 1'), so its language is
+    # English by design: nothing to check (None).
+    if HC_QUOTED.match(body):
+        return None
     return body.split()[0] if body.split() else ''
 
 
@@ -173,7 +176,7 @@ def main():
                         continue
                     for link in HC.findall(val):
                         tok = first_token(link, lang)
-                        if tok.startswith('%'):
+                        if tok is None or tok.startswith('%'):
                             continue
                         if not tok:
                             findings.append(('NO-FORM', fn, key, lang, tok, link.strip()))

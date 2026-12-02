@@ -280,6 +280,30 @@
         <uaname>неспівати</uaname>
       </node>
       <node type="ConfigElement">
+        <bit table="config_flags">nochronicle</bit>
+        <msgOff l="en">The chronicle of the world may mention you, and you may see personal dreams.</msgOff>
+        <msgOff l="ru">Летопись мира может упомянуть тебя, и тебе могут сниться личные сны.</msgOff>
+        <msgOff l="ua">Літопис світу може згадати тебе, і тобі можуть снитися особисті сни.</msgOff>
+        <msgOn l="en">The chronicle of the world never mentions you, and you see no personal dreams.</msgOn>
+        <msgOn l="ru">Летопись мира тебя не упоминает, и личные сны тебе не снятся.</msgOn>
+        <msgOn l="ua">Літопис світу тебе не згадує, і особисті сни тобі не сняться.</msgOn>
+        <name>nochronicle</name>
+        <rname>нелетопись</rname>
+        <uaname>нелітопис</uaname>
+      </node>
+      <node type="ConfigElement">
+        <bit table="config_flags">translate</bit>
+        <msgOff l="en">Lines from other players in 'ooc' and 'ic' reach you as they were written.</msgOff>
+        <msgOff l="ru">Строки других игроков в каналах 'трепаться' и 'болтать' приходят к тебе как есть.</msgOff>
+        <msgOff l="ua">Рядки інших гравців у каналах 'базікати' й 'балакати' приходять до тебе як є.</msgOff>
+        <msgOn l="en">Lines from other players in 'ooc' and 'ic' also reach you machine-translated into your language.</msgOn>
+        <msgOn l="ru">Строки других игроков в каналах 'трепаться' и 'болтать' приходят к тебе еще и в машинном переводе на твой язык.</msgOn>
+        <msgOn l="ua">Рядки інших гравців у каналах 'базікати' й 'балакати' приходять до тебе ще й у машинному перекладі твоєю мовою.</msgOn>
+        <name>translate</name>
+        <rname>перевод</rname>
+        <uaname>переклад</uaname>
+      </node>
+      <node type="ConfigElement">
         <bit table="plr_flags">holylight</bit>
         <level>102</level>
         <msgOff l="en">Holy light is off.</msgOff>
@@ -336,14 +360,16 @@
     </node>
   </groups>
   <help id="1087" seealso="2133" level="-1" type="CommandHelp" labels="comm">
-    <extra l="en">compact autoassist autoloot autosac noautoblood nogrumble nocancel nobuff notransfer nofollow twohands damage brief autoexit shortflags affscore prompt screenreader nomusic color lines lang holylight noiac notelnet telnetga</extra>
-    <extra l="ru">компактно автопомощь автограбеж автожертва некровь неворчать неотменять неследовать двуручник урон кратко автовыходы краткофлаги аффектывсчет состояние незрячий непеть цвет строк язык боговзор</extra>
-    <extra l="ua">компактно автодопомога автограбунок автожертва некров небурчати невідміняти неслідувати дворучник шкода ушкодження пошкодження стисло автовиходи короткофлаги афективрахунок стан незрячий неспівати колір рядки мова боговзір</extra>
+    <extra l="en">compact autoassist autoloot autosac noautoblood nogrumble nocancel nobuff notransfer nofollow twohands damage brief autoexit shortflags affscore prompt screenreader nomusic nochronicle translate color lines lang holylight noiac notelnet telnetga</extra>
+    <extra l="ru">компактно автопомощь автограбеж автожертва некровь неворчать неотменять неследовать двуручник урон кратко автовыходы краткофлаги аффектывсчет состояние незрячий непеть нелетопись перевод цвет строк язык боговзор</extra>
+    <extra l="ua">компактно автодопомога автограбунок автожертва некров небурчати невідміняти неслідувати дворучник шкода ушкодження пошкодження стисло автовиходи короткофлаги афективрахунок стан незрячий неспівати нелітопис переклад колір рядки мова боговзір</extra>
     <text l="en">Write *%CMD%* to see all your settings, grouped by section. To change one, write *%CMD%* _option_ *%YES%*|*%NO%* -- for example, *%CMD%* _autoloot_ *%NO%* to stop looting items from {hh12corpses{x.
 
 A few useful ones: *autoassist* makes you join your {hh1378group{x's fights; *autoloot* and *autosac* deal with enemy corpses; *noautoblood* stops a vampire from drinking the blood of a fresh kill; *nogrumble* turns off the old-age grumbling in your speech; *nocancel* and *nofollow* keep others from cancelling your spells or following you; *brief* shortens room descriptions; *autoexit* lists the room's exits after every move; *shortflags* abbreviates item flags; *twohands* takes your shield off when you wield a two-handed weapon; *damage* switches damage to a percentage scale; *numbers* adds the exact damage of each hit in brackets, in either scale; *screenreader* turns on {hh2132screen-reader{x support.
 
 *nomusic* silences bards, gramophones and the 'music' channel for all characters of your account.
+
+*nochronicle* keeps all characters of your account out of the chronicle of the world and turns off their personal {hh2045dreams{x. *translate* also shows the 'ooc' and 'ic' lines of other players in a {hh5274machine translation{x into your language, for all characters of your account.
 
 *compact* removes the extra blank line before the {hh1012status line{x.
 
@@ -360,6 +386,8 @@ Toggles the specified option.</text>
 
 *непеть* заглушает бардов, граммофоны и канал 'петь' для всех персонажей твоего аккаунта.
 
+*нелетопись* убирает всех персонажей твоего аккаунта из летописи мира и выключает им личные {hh2045сны{x. *перевод* показывает строки других игроков в каналах 'трепаться' и 'болтать' еще и в {hh5274машинном переводе{x на твой язык, для всех персонажей твоего аккаунта.
+
 *компактно* убирает лишнюю пустую строку перед {hh1012строкой состояния{x.
 
 Некоторые опции принимают значение, а не да/нет: *цвет* (_вкл_|_выкл_|_мягкий_), *строк* ({hh17буфер прокрутки{x) и *язык* ({hh2122язык интерфейса{x).
@@ -374,6 +402,8 @@ Toggles the specified option.</text>
 Кілька корисних: *автодопомога* вступає в бій за твою {hh1378групу{x; *автограбунок* і *автожертва* розбираються з трупами ворогів; *некров* не дає вампірові випивати кров свіжої жертви; *небурчати* прибирає старече бурчання з твоїх слів; *невідміняти* і *неслідувати* захищають тебе від чужих відмін і стеження; *стисло* скорочує описи кімнат; *автовиходи* показують виходи з кімнати після кожного кроку; *короткофлаги* скорочують флаги на предметах; *дворучник* знімає щит, коли ти береш дворучну зброю; *шкода* перемикає шкоду на шкалу у відсотках; *цифри* додають у дужках точну шкоду кожного удару, в будь-якій шкалі; *незрячий* вмикає підтримку {hh2132читача екрана{x.
 
 *неспівати* глушить бардів, грамофони й канал 'співати' для всіх персонажів твого акаунта.
+
+*нелітопис* прибирає всіх персонажів твого акаунта з літопису світу й вимикає їм особисті {hh2045сни{x. *переклад* показує рядки інших гравців у каналах 'базікати' й 'балакати' ще й у {hh5274машинному перекладі{x твоєю мовою, для всіх персонажів твого акаунта.
 
 *компактно* прибирає зайвий порожній рядок перед {hh1012рядком стану{x.
 

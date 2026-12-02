@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<skill type="GenericSkill">
+  <affect type="DefaultAffectHandler">
+  </affect>
+  <beats>12</beats>
+  <command type="DefaultSkillCommand">
+    <argtype>undef</argtype>
+    <cat>class</cat>
+    <hint l="en">(Bruja) close your wounds with blood</hint>
+    <hint l="ru">(Бруджа) залечить раны кровью</hint>
+    <hint l="ua">(Бруджа) загоїти рани кровʼю</hint>
+    <name l="en">bloodmend</name>
+    <name l="ru">залечить</name>
+    <name l="ua">залікувати</name>
+    <order>player_only</order>
+    <position>fight</position>
+  </command>
+  <dammsg mg="m"></dammsg>
+  <group registry="skillGroup">vampiric</group>
+  <help id="5289" level="-1" type="SkillHelp">
+    <text l="en">%FMT% *%CMD%*
+
+=Blood mend= lets a vampire of the Bruja bloodline close its own wounds with its blood, in a fight or out of one. It costs blood, not mana, and the stronger the vampire, the more it heals. After a mending the blood needs a while to settle before the next one, and the {hh997affects{x list shows how long is left. A failed try costs only the time. With too little blood in you nothing happens: feed first.</text>
+    <text l="ru">%FMT% *%CMD%*
+
+=Заживление кровью= позволяет вампиру рода Бруджи закрыть собственные раны своей кровью, в бою и вне боя. Оно стоит крови, а не маны, и чем сильнее вампир, тем больше оно лечит. После заживления кровь должна какое-то время успокоиться, и в списке {hh997эффектов{x видно, сколько осталось. Неудачная попытка стоит только времени. Если крови в тебе слишком мало, ничего не выйдет: сначала поешь.</text>
+    <text l="ua">%FMT% *%CMD%*
+
+=Загоєння кровʼю= дає вампіру роду Бруджі закрити власні рани своєю кровʼю, у бою і поза боєм. Воно коштує крові, а не мани, і що сильніший вампір, то більше воно лікує. Після загоєння кров має якийсь час вгамуватися, і в списку {hh997впливів{x видно, скільки лишилося. Невдала спроба коштує тільки часу. Якщо крові в тобі замало, нічого не вийде: спершу поїж.</text>
+  </help>
+  <name l="en">blood mend</name>
+  <name l="ru">заживление кровью</name>
+  <name l="ua">загоєння кровʼю</name>
+  <subclasses>
+    <node name="bruja">
+      <level>44</level>
+    </node>
+  </subclasses>
+  <webColumn>cd</webColumn>
+  <webLabel l="en">Mend</webLabel>
+  <webLabel l="ru">Заживл</webLabel>
+  <webLabel l="ua">Загоєн</webLabel>
+</skill>

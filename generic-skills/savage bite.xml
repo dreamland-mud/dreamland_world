@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<skill type="GenericSkill">
+  <beats>12</beats>
+  <command type="DefaultSkillCommand">
+    <argtype>undef</argtype>
+    <cat>class</cat>
+    <hint l="en">(Bruja) bite a waking foe in a fight</hint>
+    <hint l="ru">(Бруджа) укусить врага в бою</hint>
+    <hint l="ua">(Бруджа) вкусити ворога в бою</hint>
+    <name l="en">maul</name>
+    <name l="ru">терзать</name>
+    <name l="ua">шматувати</name>
+    <order>player_only</order>
+    <position>fight</position>
+  </command>
+  <dammsg mg="m">звериный укус</dammsg>
+  <group registry="skillGroup">vampiric</group>
+  <help id="5287" level="-1" type="SkillHelp">
+    <text l="en">%FMT% *%CMD% _target_*
+
+=Savage bite= is how a vampire of the Bruja bloodline feeds in the middle of a fight: in the {hh836vampire shape{x, at a foe who is wide awake. With no target it goes for whoever you are fighting. It lands like a heavy blow of your weapon, but it is no ordinary blow: neither {hh576parry{x nor {hh754dodge{x can turn it, it has to beat the foe's armor on its own, and only a raised shield may now and then catch it. Each bite takes some of your moves. A bite that draws blood gives you back some health and a little blood, so a Bruja can fight on without a healer. Undead, golems and other bloodless bodies take the blow and give nothing back. A sleeping neck takes a quiet {hh626vampiric bite{x instead.</text>
+    <text l="ru">%FMT% *%CMD% _цель_*
+
+=Звериный укус= -- так вампир рода Бруджи кормится прямо в бою: в {hh836облике вампира{x, на враге, который не спит. Без цели он достается тому, с кем ты сражаешься. Он бьет как тяжелый удар твоим оружием, но это не обычный удар: ни {hh576парирование{x, ни {hh754уворот{x его не отводят, ему нужно самому пробить доспех врага, и лишь поднятый щит иногда может его поймать. Каждый укус отнимает часть твоей бодрости. Укус, пустивший кровь, возвращает немного здоровья и чуть-чуть крови, так что Бруджа может драться дальше без лекаря. Нежить, големы и прочие бескровные тела получают удар и ничего не отдают. Спящую шею кусают тихим {hh626укусом вампира{x.</text>
+    <text l="ua">%FMT% *%CMD% _ціль_*
+
+=Звірячий укус= -- так вампір роду Бруджі живиться просто в бою: у {hh836подобі вампіра{x, на ворогові, який не спить. Без цілі він дістається тому, з ким ти бʼєшся. Він бʼє як важкий удар твоєю зброєю, але це не звичайний удар: ні {hh576парирування{x, ні {hh754ухилення{x його не відводять, йому треба самому пробити обладунок ворога, і лише піднятий щит часом може його впіймати. Кожен укус забирає частину твоєї бадьорості. Укус, що пустив кров, повертає трохи здоровʼя і дещицю крові, тож Бруджа може битися далі без цілителя. Нежить, големи та інші безкровні тіла отримують удар і нічого не віддають. Сплячу шию кусають тихим {hh626укусом вампіра{x.</text>
+  </help>
+  <move>25</move>
+  <name l="en">savage bite</name>
+  <name l="ru">звериный укус</name>
+  <name l="ua">звірячий укус</name>
+  <subclasses>
+    <node name="bruja">
+      <level>40</level>
+    </node>
+  </subclasses>
+</skill>

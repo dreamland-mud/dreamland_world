@@ -860,7 +860,7 @@ You can copy a letter you have already started editing, or duplicate an existing
 *note copy* _number_ : copies an existing letter into the buffer
 *note fwd* _number_ : quote the specified letter (forward)
 
-Afterwards it is convenient to open the {hh1057web editor{x (webedit) and write there. When you are done, press the Save button and paste the content from the editor into the letter.
+Afterwards it is convenient to open the web editor (webedit) and write there. When you are done, press the Save button and paste the content from the editor into the letter.
 *webedit* : opens the editor
 *note paste* : transfers the editor text into the letter
 
@@ -885,7 +885,7 @@ You can also edit and write messages without the web editor:
 
 
 {CЧТЕНИЕ ВСЕХ СООБЩЕНИЙ{x
-При входе в мир тебя информируют o непрочитанных тобой сообщениях, и о тех редактируемых тобой сообщениях, которые еще не отправлены.
+При входе в мир тебя информируют о непрочитанных тобой сообщениях, и о тех редактируемых тобой сообщениях, которые еще не отправлены.
 *непрочитано*: показывает всю непрочитанную почту
 *непрочитано дальше*: читать следующее непрочитанное сообщение из каждого вида почты в хронологическом порядке
 
@@ -897,7 +897,7 @@ You can also edit and write messages without the web editor:
 *письмо читать*: прочитать следующее непрочитанное сообщение
 *письмо читать* _номер_: прочитать сообщение с указанным номером
 *письмо читать* #_номер_: прочитать сообщение по постоянному номеру. Он виден после # при чтении письма и одинаков у всех читателей. Так же работают копир, перенапр, непрочитаны и удалить.
-*письмо прочитаны*: пометить все сообщения это типа как прочитанные
+*письмо прочитаны*: пометить все сообщения этого типа как прочитанные
 *письмо непрочитаны*: пометить сообщения этого типа как непрочитанные
 *письмо непрочитаны* _номер_**: пометить как непрочитанные все, начиная с указанного номера
 *письмо удалить* _номер_: стереть написанное тобой сообщение
@@ -920,7 +920,7 @@ You can also edit and write messages without the web editor:
 *письмо копир* _номер_ : копирует уже существующее письмо в буфер
 *письмо перенапр* _номер_: процитировать указанное письмо (forward)
 
-После этого удобно сразу открыть {hh1057вебредактор{x (webedit) и писать в нем. По завершении работы надо нажать кнопку Сохранить и вставить содержимое редактора в письмо.
+После этого удобно сразу открыть вебредактор (webedit) и писать в нем. По завершении работы надо нажать кнопку Сохранить и вставить содержимое редактора в письмо.
 *вебредактор* : открывает редактор
 *письмо встав* : переносит текст редактора в письмо
 
@@ -931,7 +931,7 @@ You can also edit and write messages without the web editor:
 
 Можно редактировать и писать сообщения без веб-редактора:
 *письмо +* _строка_** : добавляет строку к концу сообщения
-*(note -- ,письмо -- )* : стирает последнюю написанную строку в сообщении
+*письмо -* : стирает последнюю написанную строку в сообщении
 </text>
     <text l="ua">У Світі Мрії є поштова система для спілкування між гравцями.
 
@@ -980,7 +980,7 @@ You can also edit and write messages without the web editor:
 *лист копір* _номер_ : копіює вже існуючий лист до буфера
 *лист перенапр* _номер_ : процитувати вказаний лист (forward)
 
-Після цього зручно відразу відкрити {hh1057вебредактор{x (webedit) і писати в ньому. Після завершення роботи натисни кнопку Зберегти і встав вміст редактора до листа.
+Після цього зручно відразу відкрити вебредактор (webedit) і писати в ньому. Після завершення роботи натисни кнопку Зберегти і встав вміст редактора до листа.
 *вебредактор* : відкриває редактор
 *лист встав* : переносить текст редактора до листа
 
@@ -991,7 +991,7 @@ You can also edit and write messages without the web editor:
 
 Можна редагувати і писати повідомлення без веб-редактора:
 *лист +* _рядок_** : додає рядок до кінця повідомлення
-*(note - ,лист - )* : стирає останній написаний рядок у повідомленні
+*лист -* : стирає останній написаний рядок у повідомленні
 </text>
     <title l="en">{CMessages:{x mail types, usage, commands</title>
     <title l="ru">{CСообщения:{x типы почты, использование, команды</title>
@@ -2457,14 +2457,14 @@ The exact damage of each hit, in brackets after the message, is a separate setti
     <extra l="ua">дамрол хітрол 'критичний промах' 'сила ударів'</extra>
     <keyword l="en">damroll hitroll</keyword>
     <keyword l="ru">точность урон</keyword>
-    <keyword l="ua">точність урон</keyword>
+    <keyword l="ua">точність урон влучність шкода</keyword>
     <text l="en">The accuracy and damage stats are measured in points and increase through {hh1015equipment{x, skills, and raising {hh41base stats{x.
 
 %A% {CDAMAGE{x (damroll, dr) affects the strength of your strike. The higher this value, the harder you will hit your enemy.
 
 %A% {CACCURACY{x (hitroll, hr) affects your ability to find weak spots in an opponent's {hh83defence{x. The higher this value, the less often you will miss the enemy.
 
-Accuracy also pierces {hh83armor{x: the higher it is, the less of your blow the enemy's armor stops. Against armor you are short of accuracy, every point counts, and past that each new point gives less and less.
+Accuracy also pierces armor: the higher it is, the less of your blow the enemy's armor stops. While you are short of accuracy, every point counts, and past that each new point gives less and less.
 
 Accuracy depends on luck. Even the most skilled warriors may sometimes get an unlucky twitch of the hand (called a =critical miss=), while hopeless fighters can by some miracle break through an opponent's defence (=critical hit=), even when accuracy was not sufficient.
 
@@ -2476,21 +2476,21 @@ Accuracy depends on luck. Even the most skilled warriors may sometimes get an un
 
 %A% {CТОЧНОСТЬ{x (hitroll, hr) влияет на твое умение находить в {hh83защите{x противника слабые места. Чем выше этот параметр, тем реже ты будешь промахиваться по врагу.
 
-Точность еще и пробивает {hh83броню{x: чем она выше, тем меньше твоего удара гасит броня врага. Пока точности мало, важно каждое очко, а дальше каждое новое дает все меньше.
+Точность еще и пробивает броню: чем она выше, тем меньше твоего удара гасит броня врага. Пока точности мало, важно каждое очко, а дальше каждое новое дает все меньше.
 
 Точность зависит от удачи. У самых умелых воинов очень редко тоже может дрогнуть рука (это называется =критический промах=), а бездарные бойцы могут чудом пробить защиту противника (=критическое попадание=), даже если точности было недостаточно.
 
 {hh169Хоббиты{x, самая удачливая раса Мира Мечты, превращают критический промах в попадание.
 </text>
-    <text l="ua">Параметри точності та урону вимірюються в очках і збільшуються за допомогою {hh1015екіпіровки{x, умінь та підвищення {hh41базових параметрів{x.
+    <text l="ua">Параметри влучності та шкоди вимірюються в очках і збільшуються за допомогою {hh1015екіпіровки{x, умінь та підвищення {hh41базових параметрів{x.
 
-%A% {CУРОН{x (damroll, dr) впливає на силу твого удару. Чим вищий цей показник, тим болячіше ти вдариш ворога.
+%A% {CШКОДА{x (damroll, dr) впливає на силу твого удару. Чим вищий цей показник, тим болючіше ти вдариш ворога.
 
-%A% {CТОЧНІСТЬ{x (hitroll, hr) впливає на твоє вміння знаходити в {hh83захисті{x противника слабкі місця. Чим вищий цей параметр, тим рідше ти промахуватимешся по ворогу.
+%A% {CВЛУЧНІСТЬ{x (hitroll, hr) впливає на твоє вміння знаходити в {hh83захисті{x противника слабкі місця. Чим вищий цей параметр, тим рідше ти промахуватимешся по ворогу.
 
-Точність ще й пробиває {hh83броню{x: чим вона вища, тим менше твого удару гасить броня ворога. Поки точності мало, важить кожне очко, а далі кожне нове дає дедалі менше.
+Влучність ще й пробиває броню: чим вона вища, тим менше твого удару гасить броня ворога. Поки влучності мало, важить кожне очко, а далі кожне нове дає дедалі менше.
 
-Точність залежить від удачі. У найвправніших воїнів дуже рідко теж може дригнути рука (це називається =критичний промах=), а бездарні бійці можуть дивом пробити захист противника (=критичне влучення=), навіть якщо точності було недостатньо.
+Влучність залежить від удачі. У найвправніших воїнів дуже рідко теж може здригнутися рука (це називається =критичний промах=), а бездарні бійці можуть дивом пробити захист противника (=критичне влучення=), навіть якщо влучності було недостатньо.
 
 {hh169Гобіти{x, найудачливіша раса Світу Мрії, перетворюють критичний промах на влучення.
 </text>
@@ -6464,7 +6464,7 @@ A long run of crimes, with no good deed in between, can change your ethos itself
     <keyword l="ua">'кола друїдів' 'коло друїдів'</keyword>
     <text l="en">A {hh192druid{x who can already {hh190grow a grove{x may take the initiation into the rank of =archdruid= from the Flaminica in the {hh2080Holy Grove{x.
 
-A {hh192druid{x of the highest rank, a Hierophant or a Flaminica, may go through the =Choice at the Wound=. The Flaminica in the {hh2080Holy Grove{x will not send you down in a hurry: come back to her when she calls. Under the grove lies the sealed Rift, and on it a single golden scale. Stand there, and one of the old voices answers you. There are three: the Mother's lions, the storm, and the dragon who lay down on the wound instead of striking.
+A druid of the highest rank, a Hierophant or a Flaminica, may go through the =Choice at the Wound=. The Flaminica in the Holy Grove will not send you down in a hurry: come back to her when she calls. Under the grove lies the sealed Rift, and on it a single golden scale. Stand there, and one of the old voices answers you. There are three: the Mother's lions, the storm, and the dragon who lay down on the wound instead of striking.
 
 They speak for the {hh5262Circle of Wrath{x, the {hh5263Circle of Storm{x and the {hh5264Circle of the Golden Scale{x. Each circle has a master somewhere in the world, and you must pass that master's test to join. A circle gives more strength in what it loves and closes what the other two live by: the pack, the storm and the wards. Only women walk the Circle of Wrath, and only the lawful may join the Circle of the Golden Scale.
 
@@ -6475,7 +6475,7 @@ The choice is made once and holds until your next life, so listen well before yo
 The legend says the star Cassandra fell into elven hands, and when the elves went their own way the dryads revived the circle in the Holy Grove. Three patrons were honored there, until Chaos tore the Rift open in the middle of the grove. The golden dragon lay upon it and sealed it with the druids' song, left one golden scale in the Wound and flew home to New Ofcol. The one circle became several, and the oldest dryad said: let each choose alone.</text>
     <text l="ru">{hh192Друид{x, который уже умеет {hh190растить рощу{x, может пройти у фламиники в {hh2080Священной Роще{x посвящение в =архидруиды=.
 
-{hh192Друид{x высшего ранга, иерофант или фламиника, может пройти =Выбор у Раны=. Фламиника в {hh2080Священной Роще{x не отправит тебя вниз в спешке: возвращайся к ней, когда она позовет. Под рощей лежит запечатанный Разрыв, а на нем одна золотая чешуя. Встань там, и один из старых голосов тебе ответит. Их три: львы Матери, буря и дракон, который лег на рану, вместо того чтобы ударить.
+Друид высшего ранга, иерофант или фламиника, может пройти =Выбор у Раны=. Фламиника в Священной Роще не отправит тебя вниз в спешке: возвращайся к ней, когда она позовет. Под рощей лежит запечатанный Разрыв, а на нем одна золотая чешуя. Встань там, и один из старых голосов тебе ответит. Их три: львы Матери, буря и дракон, который лег на рану, вместо того чтобы ударить.
 
 Они говорят за {hh5262Круг Гнева{x, {hh5263Круг Бури{x и {hh5264Круг Золотой Чешуи{x. У каждого круга есть наставник где-то в мире, и чтобы войти в круг, нужно пройти его испытание. Круг дает больше силы в том, что любит, и закрывает то, чем живут два других: стаю, бурю и обереги. Круг Гнева открыт только женщинам, а в Круг Золотой Чешуи войдет лишь законопослушный.
 
@@ -6486,7 +6486,7 @@ The legend says the star Cassandra fell into elven hands, and when the elves wen
 Предание гласит, что звезда Кассандра упала в руки эльфам, а когда эльфы пошли своей дорогой, дриады возродили круг в Священной Роще. Там чтили трех покровителей, пока посреди рощи Хаос не разорвал мир. Золотой дракон лег на Разрыв и запечатал его песней друидов, оставил в Ране одну золотую чешуйку и улетел домой, в Новый Офкол. Один круг стал несколькими, и старейшая дриада сказала: пусть каждый выбирает сам.</text>
     <text l="ua">{hh192Друїд{x, який уже вміє {hh190плекати гай{x, може пройти у фламініки в {hh2080Священному Гаю{x посвяту в =архідруїди=.
 
-{hh192Друїд{x найвищого рангу, ієрофант чи фламініка, може пройти =Вибір біля Рани=. Фламініка в {hh2080Священному Гаю{x не відправить тебе вниз у поспіху: повертайся до неї, коли вона покличе. Під гаєм лежить запечатаний Розрив, а на ньому одна золота луска. Стань там, і один зі старих голосів тобі відповість. Їх три: леви Матері, буря і дракон, що ліг на рану замість того, щоб ударити.
+Друїд найвищого рангу, ієрофант чи фламініка, може пройти =Вибір біля Рани=. Фламініка в Священному Гаю не відправить тебе вниз у поспіху: повертайся до неї, коли вона покличе. Під гаєм лежить запечатаний Розрив, а на ньому одна золота луска. Стань там, і один зі старих голосів тобі відповість. Їх три: леви Матері, буря і дракон, що ліг на рану замість того, щоб ударити.
 
 Вони говорять за {hh5262Коло Гніву{x, {hh5263Коло Бурі{x і {hh5264Коло Золотої Луски{x. У кожного кола є наставник десь у світі, і щоб увійти в коло, треба пройти його випробування. Коло дає більше сили в тому, що любить, і закриває те, чим живуть два інші: зграю, бурю й обереги. Коло Гніву відкрите лише жінкам, а до Кола Золотої Луски ввійде тільки законослухняний.
 

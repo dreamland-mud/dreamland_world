@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<skill type="GenericSkill">
+  <affect type="DefaultAffectHandler">
+    <removeCharSelf>Ты расслабляешься и выходишь из стойки чар.</removeCharSelf>
+  </affect>
+  <group registry="skillGroup">defensive</group>
+  <help id="5284" level="-1" type="SkillHelp">
+    <text l="en">%FMT% *stance spell*
+
+The =spell stance= is the {hh5231fencer{x's stance against magic: sword drawn close, mind shut. It raises his {hh2035saves{x against hostile spells and prayers, the more so the higher his level. The price: in a closed stance he {hh576parries{x and {hh754dodges{x worse and is easier to knock off his feet. How to take, drop and switch stances: {hh5282flow stance{x.</text>
+    <text l="ru">%FMT% *стойка чары*
+
+=Стойка чар= -- стойка {hh5231фехтовальщика{x против магии: меч у груди, разум закрыт. Она поднимает его {hh2035защиту от заклинаний{x и молитв, и тем сильнее, чем выше его уровень. Цена: в закрытой стойке он хуже {hh576парирует{x и {hh754уворачивается{x, и его легче сбить с ног. Как вставать в стойки, выходить из них и менять их: {hh5282стойка потока{x.</text>
+    <text l="ua">%FMT% *стійка чари*
+
+=Стійка чарів= -- стійка {hh5231фехтувальника{x проти магії: меч біля грудей, розум закритий. Вона підносить його {hh2035захист від заклять{x і молитов, і тим сильніше, чим вищий його рівень. Ціна: у закритій стійці він гірше {hh576парирує{x та {hh754ухиляється{x, і його легше збити з ніг. Як ставати в стійки, виходити з них і змінювати їх: {hh5282стійка потоку{x.</text>
+  </help>
+  <name l="en">spell stance</name>
+  <name l="ru">стойка чар</name>
+  <name l="ua">стійка чарів</name>
+  <subclasses>
+    <node name="fencer">
+      <level>34</level>
+    </node>
+  </subclasses>
+  <webColumn>enh</webColumn>
+  <webLabel l="en">Spell</webLabel>
+  <webLabel l="ru">Чары</webLabel>
+  <webLabel l="ua">Чари</webLabel>
+</skill>

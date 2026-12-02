@@ -37,10 +37,22 @@ CATALOG = os.path.join(WORLD, 'config', 'translations')
 
 HC = re.compile(r'\{hc(.*?)\{x')
 # {hc'<command>'<label>{x -- the web client sends <command> only when it fits
-# SAFE_HC_COMMANDS (mudjs src/manip.js), English shapes that start with these
-# words; any other quoted <command> is dropped and the label is sent instead.
+# SAFE_HC_COMMANDS; any other quoted <command> is dropped and the label is sent.
 HC_QUOTED = re.compile(r"^'([^']*)'")
-SAFE_QUOTED = re.compile(r"^(path|vault|account switch|craft)( |$)")
+# Mirror of SAFE_HC_COMMANDS in mudjs src/manip.js (branch dreamland), the one
+# copy the lints read (dreamland_tools lint-hc-lang.py loads it from here):
+# a new link shape goes into manip.js and here.
+SAFE_HC_COMMANDS = [re.compile(p, f) for p, f in (
+    (r'path [0-9]{1,7}', 0),
+    (r'vault (\*[a-z0-9]{1,20} )?(get [0-9]{1,5}|filter [a-z_]{1,20}( [0-9]{1,6})?|list [0-9]{1,6})',
+     re.I | re.A),
+    (r'vault (\*[a-z0-9]{1,20} )?find [\w.-]{1,30} [0-9]{1,6}', re.I),
+    (r'account switch [A-Za-z]{1,20}', 0),
+    (r'craft (show )?[0-9]{1,7}', 0),
+    (r'craft filter [a-z]{1,12}', 0),
+)]
+# a format placeholder in a source string stands for a runtime value
+PLACEHOLDER = re.compile(r'%(?:[0-9]+\$)?[-+ #0-9.]*([A-Za-z])')
 # Catalog sections whose {hc} links answer a nanny prompt, not the interpreter.
 NON_INTERPRETER_KEYS = ('newbie/nanny',)
 # {lE<english>{lR<russian>{lU<ukrainian> -- per-viewer-language literal switch
@@ -138,19 +150,31 @@ def pick_lang(link, lang):
     return out
 
 
-def first_token(link, lang):
-    """First word of a {hc} link body, after language switches and colour codes."""
-    body = pick_lang(link, lang).strip()
+def hc_safe(cmd):
+    """Would the web client send this quoted command? %d stands for a number,
+    any other placeholder for a word."""
+    sample = PLACEHOLDER.sub(lambda m: '1' if m.group(1) in 'di' else 'a', cmd)
+    return any(p.fullmatch(sample) for p in SAFE_HC_COMMANDS)
+
+
+def strip_codes(body):
+    body = body.strip()
     while len(body) > 1 and body[0] == '{':
         body = body[2:].strip()
+    return body
+
+
+def first_token(link, lang):
+    """First word of what a {hc} link sends, after language switches and colour codes."""
+    body = strip_codes(pick_lang(link, lang))
     # {hc'<cmd>'label{x: a safe <cmd> is English by design and the reader
     # sees only the label, nothing to check (None). Otherwise the label is
     # what gets sent.
     m = HC_QUOTED.match(body)
     if m:
-        if SAFE_QUOTED.match(m.group(1)):
+        if hc_safe(m.group(1)):
             return None
-        body = body[m.end():].strip()
+        body = strip_codes(body[m.end():])
     return body.split()[0] if body.split() else ''
 
 

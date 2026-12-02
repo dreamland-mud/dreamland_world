@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<skill type="GenericSkill">
+  <affect type="DefaultAffectHandler">
+  </affect>
+  <beats>12</beats>
+  <command type="DefaultSkillCommand">
+    <argtype>undef</argtype>
+    <cat>class</cat>
+    <hint l="en">(Bruja) burn blood for a burst of blows in a fight</hint>
+    <hint l="ru">(бруджа) сжечь кровь ради рывка в бою</hint>
+    <hint l="ua">(бруджа) спалити кров заради ривка в бою</hint>
+    <name l="en">celerity</name>
+    <name l="ru">ускориться</name>
+    <name l="ua">прискоритися</name>
+    <order>player_only</order>
+    <position>fight</position>
+  </command>
+  <dammsg mg="m"></dammsg>
+  <group registry="skillGroup">vampiric</group>
+  <help id="5290" level="-1" type="SkillHelp">
+    <text l="en">%FMT% *%CMD%*
+
+=Celerity= burns the blood of a vampire of the Bruja bloodline for speed. For a moment in a fight the world slows around you: on top of the round's own blows you strike your foe once more, and again for each of {hh665second attack{x to {hh2028fifth attack{x that comes up, as in a normal round, each from a random hand if you wield a {hh752second weapon{x. These are plain blows, and every defense answers them as usual. It costs blood, works only in a fight and needs a while before the next rush, and the {hh997affects{x list shows how long is left. A failed try costs only the time. A starving Bruja hits hardest, but has no blood to pay for it.</text>
+    <text l="ru">%FMT% *%CMD%*
+
+=Стремительность= сжигает кровь вампира рода Бруджи ради скорости. На миг в бою мир вокруг замедляется: поверх ударов самого раунда ты бьешь врага еще раз, и еще по разу за каждую сработавшую атаку от {hh665второй атаки{x до {hh2028пятой атаки{x, как в обычном раунде, каждый раз случайной рукой, если у тебя есть {hh752второе оружие{x. Это простые удары, и любая защита отвечает на них как обычно. Стремительность стоит крови, работает только в бою и требует времени до следующего рывка, а в списке {hh997эффектов{x видно, сколько осталось. Неудачная попытка стоит только времени. Голодная Бруджа бьет сильнее всех, но ей нечем за это заплатить.</text>
+    <text l="ua">%FMT% *%CMD%*
+
+=Стрімкість= спалює кров вампіра роду Бруджі заради швидкості. На мить у бою світ довкола сповільнюється: понад удари самого раунду ти бʼєш ворога ще раз, і ще по разу за кожну атаку, що спрацювала, від {hh665другої атаки{x до {hh2028пʼятої атаки{x, як у звичайному раунді, щоразу випадковою рукою, якщо в тебе є {hh752друга зброя{x. Це прості удари, і будь-який захист відповідає на них як завжди. Стрімкість коштує крові, працює тільки в бою і потребує часу до наступного ривка, а в списку {hh997впливів{x видно, скільки лишилося. Невдала спроба коштує тільки часу. Голодна Бруджа бʼє найсильніше, але їй нічим за це заплатити.</text>
+  </help>
+  <name l="en">celerity</name>
+  <name l="ru">стремительность</name>
+  <name l="ua">стрімкість</name>
+  <subclasses>
+    <node name="bruja">
+      <level>55</level>
+    </node>
+  </subclasses>
+  <webColumn>cd</webColumn>
+  <webLabel l="en">Celerity</webLabel>
+  <webLabel l="ru">Стремит</webLabel>
+  <webLabel l="ua">Стрімк</webLabel>
+</skill>

@@ -73,6 +73,27 @@
    "dam_div": 25,
    "thac": 20
   },
+  "stance": {
+   "_doc": "Held stances (command stance; skills flow, blade, spell stance): an affect of ticks duration on the fencer, renewed every fight round while the fencer's sword is in hand. Shifts are points at 100% skill, scaled by the stance's effective percent. guard: the fencer's parry, dodge and shield block. balance: the chance to keep one's feet. grip: off disarm against the fencer. throw: resist against push and hurl. rend: off rend against the fencer. riposte_free: riposte ignores its cooldown. saves_div: saves - level / saves_div on the affect. families: the mob moves each stance reads (tempo, not used yet).",
+   "ticks": 10,
+   "flow": { "guard": 10, "balance": -10, "riposte_free": 1 },
+   "blade": { "guard": -5, "balance": 20, "grip": 20, "throw": 30, "rend": 15 },
+   "spell": { "guard": -10, "balance": -10, "saves_div": 10 },
+   "families": {
+    "spell": ["cast", "castRoom", "castAny", "necro", "mage", "nuke", "debuff", "dispel", "fire", "deathMark"],
+    "blade": ["skill", "tool", "anyTool", "rend", "prone", "hurl", "disarmThrow", "push"],
+    "flow": ["hit", "strikes", "natural", "crush", "none"]
+   }
+  },
+  "tempo": {
+   "_doc": "The fencer's reading of the opponent: so far the fresh-switch bonus of the stances.",
+   "fresh_switch": {
+    "_doc": "A switch made after the previous stance was held held_secs seconds: the new stance's shifts (saves included) count mult_pct percent for within_secs seconds.",
+    "mult_pct": 150,
+    "within_secs": 3,
+    "held_secs": 6
+   }
+  },
   "weapon_refusal": {
    "en": "This takes one thrusting sword in hand, no shield and no second weapon. Not a katana.",
    "ru": "Для этого нужен один колющий меч в руке, без щита и без второго оружия. Не катана.",

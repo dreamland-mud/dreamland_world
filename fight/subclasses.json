@@ -88,6 +88,8 @@
   "shield": true,
   "one_handed": true,
   "banned_classes": ["polearm"],
+  "_doc": "block_bonus: shield block chance and its cap rise by this much for a sentinel with the subclass weapons in hand (dreamland_fenia utils/sentinel blockBonus, flat, no skill behind it); phalanx adds its own block_bonus on top.",
+  "block_bonus": 10,
   "con_scale": {
    "_doc": "Thorns damage and the counterbash double-charge chance grow with current con above base, up to cap: scale = min(cur_con, cap) - base, 0..8.",
    "base": 20,
@@ -95,18 +97,18 @@
   },
   "counterbash": {
    "_doc": "A successful shield block adds a charge, up to max. A block with max charges fires a free bash with the shield and empties them. bonus_pct: chance per point of con scale that one block adds two charges. The charges are an affect of duration ticks, renewed by every block, so they fade out of combat.",
-   "max": 3,
+   "max": 2,
    "bonus_pct": 6,
    "duration": 1
   },
   "thorns": {
    "_doc": "Damage to the attacker on a block: dice(skill level / dice_div, dice_size) x (8 + con scale) / 8, never lethal. shrug_pct: base chance (attacker's luck counts) to take none.",
-   "dice_div": 6,
+   "dice_div": 4,
    "dice_size": 4,
-   "shrug_pct": 25
+   "shrug_pct": 10
   },
   "phalanx": {
-   "_doc": "A one-handed spear and a shield: shield block chance + block_bonus (and its cap with it), thorns x thorns_pct / 100.",
+   "_doc": "A one-handed spear and a shield: shield block chance + block_bonus more on top of the sentinel block_bonus (and its cap with it), thorns x thorns_pct / 100.",
    "block_bonus": 10,
    "thorns_pct": 150
   },

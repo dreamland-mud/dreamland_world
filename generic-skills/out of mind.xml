@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<skill type="GenericSkill">
+  <affect type="DefaultAffectHandler">
+  </affect>
+  <beats>12</beats>
+  <command type="DefaultSkillCommand">
+    <argtype>undef</argtype>
+    <cat>class</cat>
+    <hint l="en">(Nosferat) step out of a fight and out of every mind</hint>
+    <hint l="ru">(Носферат) выйти из боя и из чужой памяти</hint>
+    <hint l="ua">(Носферат) вийти з бою і з чужої памʼяті</hint>
+    <name l="en">unsee</name>
+    <name l="ru">сгинуть</name>
+    <name l="ua">згинути</name>
+    <order>player_only</order>
+    <position>fight</position>
+  </command>
+  <dammsg mg="m"></dammsg>
+  <group registry="skillGroup">vampiric</group>
+  <help id="5295" level="-1" type="SkillHelp">
+    <text l="en">%FMT% *%CMD%*
+
+=Out of mind= is how a {hh144vampire{x of the Nosferat bloodline leaves a fight without leaving the room: it steps out of the fight where it stands, and out of the minds of those who fought it. You stop fighting and {hh798hide{x on the spot. Every creature fighting you stops too and forgets you, unless it is a {hh5134champion{x or stronger and can see the hidden. A player who fights you loses you only while unable to see the hidden, and the higher the strongest of them stands above you in level, the harder the trick. {hh540Detect hide{x and {hh554faerie fire{x answer it.
+
+It works only in a fight and only where you could hide: not while you glow, not on a mount, not in a field, a desert or the air. It costs mana and needs a while before the next try, and the {hh997affects{x list shows how long is left. A failed try costs the mana and the time.</text>
+    <text l="ru">%FMT% *%CMD%*
+
+=С глаз долой= -- так {hh144вампир{x рода Носферата уходит из боя, не уходя из комнаты: он выходит из боя там, где стоит, и из памяти тех, кто с ним сражался. Ты перестаешь сражаться и {hh798укрываешься{x на месте. Каждое существо, которое сражалось с тобой, тоже останавливается и забывает о тебе, если только это не {hh5134чемпион{x или кто-то сильнее, кто видит скрытое. Игрок, который сражается с тобой, теряет тебя, только пока не видит скрытое, и чем выше по уровню сильнейший из них, тем труднее уловка. {hh540Замечать скрытое{x и {hh554огонь фей{x против нее помогают.
+
+Это работает только в бою и только там, где можно укрыться: не когда ты светишься, не верхом, не в поле, в пустыне или в воздухе. Это стоит маны и требует времени до следующей попытки, а в списке {hh997эффектов{x видно, сколько осталось. Неудачная попытка стоит маны и времени.</text>
+    <text l="ua">%FMT% *%CMD%*
+
+=З очей геть= -- так {hh144вампір{x роду Носферата іде з бою, не йдучи з кімнати: він виходить із бою там, де стоїть, і з памʼяті тих, хто з ним бився. Ти перестаєш битися і {hh798укриваєшся{x на місці. Кожна істота, що билася з тобою, теж зупиняється і забуває про тебе, якщо тільки це не {hh5134чемпіон{x чи хтось сильніший, хто бачить приховане. Гравець, який бʼється з тобою, втрачає тебе, лише поки не бачить приховане, і що вищий за рівнем найсильніший із них, то важча хитрість. {hh540Знаходити приховане{x і {hh554фейський вогонь{x проти неї допомагають.
+
+Це працює тільки в бою і тільки там, де можна укритися: не коли ти світишся, не верхи, не в полі, пустелі чи повітрі. Це коштує мани і потребує часу до наступної спроби, а в списку {hh997впливів{x видно, скільки лишилося. Невдала спроба коштує мани і часу.</text>
+  </help>
+  <mana>60</mana>
+  <name l="en">out of mind</name>
+  <name l="ru">с глаз долой</name>
+  <name l="ua">з очей геть</name>
+  <subclasses>
+    <node name="nosferat">
+      <level>44</level>
+    </node>
+  </subclasses>
+  <webColumn>cd</webColumn>
+  <webLabel l="en">OutMind</webLabel>
+  <webLabel l="ru">СГлаз</webLabel>
+  <webLabel l="ua">ЗОчей</webLabel>
+</skill>

@@ -288,12 +288,20 @@
   "specialty": ["hide", "sneak", "detect hide", "invisibility", "improved invis", "out of mind", "secrets", "bonedagger", "eyes of the beast", "vampiric touch", "vampiric bite", "trip", "circle", "blindness", "weaken", "curse", "slow", "bat swarm", "sense life", "dodge"],
   "specialty_levels": 4,
   "cha_loss": 5,
-  "_doc": "Nosferat knobs (Fenia, read through .tmp.subclass.knob: the numbers default in code to the values here, the switches to off, so no one else changes). cha_loss: the face, bound by .tmp.subclass.sync once obfuscate exists. hide_any_light: hide takes no daylight or lamp penalty (skillcommand/hide/run); the night still helps. bite_from_dark: vampiric bite lands its draining hit on an awake target when neither side is fighting and the target cannot see the vampire (.tmp.vampire.fromDark). silent_sip: a sip never wakes a sleeping NPC (.tmp.vampire.sip); a sleeping player still wakes on the roll. out of mind (skillcommand/out of mind): out_of_mind_cooldown ticks before the next try; an NPC of fight tier weaker than out_of_mind_tier (3 = champion) is always fooled, a stronger one and a player only while they cannot see the hidden vampire; with a player among the foes the roll is skill + (own level - the highest foe player's level) x out_of_mind_level_mult.",
+  "_doc": "Nosferat knobs (Fenia, read through .tmp.subclass.knob: the numbers default in code to the values here, the switches to off, so no one else changes). cha_loss: the face, bound by .tmp.subclass.sync once obfuscate exists. hide_any_light: hide takes no daylight or lamp penalty (skillcommand/hide/run); the night still helps. bite_from_dark: vampiric bite lands its draining hit on an awake target when neither side is fighting and the target cannot see the vampire (.tmp.vampire.fromDark). silent_sip: a sip never wakes a sleeping NPC (.tmp.vampire.sip); a sleeping player still wakes on the roll. out of mind (skillcommand/out of mind): out_of_mind_cooldown ticks before the next try; an NPC of fight tier weaker than out_of_mind_tier (3 = champion) is always fooled, a stronger one and a player only while they cannot see the hidden vampire; with a player among the foes the roll is skill + (own level - the highest foe player's level) x out_of_mind_level_mult. secrets (utils/vampire, the page; one affect of type secrets on the Nosferat, its source the target): the page fills while the target cannot see the Nosferat and both stand in one room, one 4-second beat per player spec pulse on a roll of the skill (global/onSpec/secrets). secrets_mob_steps and secrets_player_steps = seconds watched for steps 1, 2 and 3 on a mob and on a player (missing: the page never fills). secrets_fade = ticks a page lasts after its last watched beat. secrets_watch_pct = base odds that a watched player feels steps 1 and 2, plus the mean of the player's int and wis less the Nosferat's dex, the player's luck helping; a sleeper who feels it wakes. secrets_sleeping_players = a page fills beside a sleeping player (on when missing). secrets_lockout = ticks a player stabbed by bonedagger is kept off every page. opener_health_pct = the health percent a waking player needs before the Nosferat's bonedagger or bite from the dark may open on it (.tmp.combat.healthyOpener: 70 for everyone else, backstab too). bonedagger_divs = the skill hit divisor of a stab on an empty page and on steps 1, 2 and 3 (0 = an ordinary blow, else (skill level / div + 1) x weapon damage + skill level).",
   "hide_any_light": true,
   "bite_from_dark": true,
   "silent_sip": true,
   "out_of_mind_cooldown": 1,
   "out_of_mind_tier": 3,
-  "out_of_mind_level_mult": 2
+  "out_of_mind_level_mult": 2,
+  "secrets_mob_steps": [4, 12, 30],
+  "secrets_player_steps": [10, 30, 60],
+  "secrets_fade": 3,
+  "secrets_watch_pct": 25,
+  "secrets_sleeping_players": true,
+  "secrets_lockout": 3,
+  "opener_health_pct": 70,
+  "bonedagger_divs": [0, 20, 10, 4]
  }
 }

@@ -2568,6 +2568,8 @@ Every character of the account can pray to be carried to the door of the home, s
 The gods no longer build homes by hand, see {hh11favours of the gods{x. Homes they built earlier still stand and work the same way. Their owners give and take back keys with *build* too, and the lock already knows whoever held a key to such a home.
 
 The owner of such a home changes it with *build* as well, standing inside, with no support or permit needed: room texts, plain doors between its rooms, its furniture. It gets no new rooms, and its street doors, special passages and anything that is not its furniture stay as they are. New furniture fits within the account's limits: nineteen pieces with support, three with a permit, none without. A fuller home can still swap one piece for another.
+
+A player with a home of their own can also add a public place for everyone to a suburb street, see {hh5294public places{x.
 </text>
     <text l="ru">Дом -- это твой собственный угол в пригороде одного из {hh29домашних городов{x: несколько комнат за запертой дверью с улицы, обставленных и описанных так, как хочешь ты.
 
@@ -2612,6 +2614,8 @@ The owner of such a home changes it with *build* as well, standing inside, with 
 Боги больше не строят дома своими руками, см. {hh11милости богов{x. Дома, которые они построили раньше, стоят на своих местах и устроены так же. Их хозяева тоже дают и забирают ключи командой *строить*, а тех, кто раньше держал ключ от такого дома, замок уже знает.
 
 Хозяин такого дома меняет его той же командой *строить*, стоя внутри, и без поддержки или разрешения: тексты комнат, простые двери между ними, обстановку. Комнат не прибавится, а двери на улицу, особые проходы и все, что не обстановка, остаются как есть. Новых вещей можно добавить в пределах аккаунта: девятнадцать с поддержкой, три с разрешением, без них ни одной. Если вещей уже больше, их можно заменять одну на другую.
+
+Игрок со своим домом может еще пристроить к улице пригорода общее место для всех, см. {hh5294общие места{x.
 </text>
     <text l="ua">Будинок -- це твій власний куток у передмісті одного з {hh29домашніх міст{x: кілька кімнат за замкненими дверима з вулиці, обставлених і описаних так, як хочеш ти.
 
@@ -2656,10 +2660,92 @@ The owner of such a home changes it with *build* as well, standing inside, with 
 Боги більше не будують будинки власноруч, дивись {hh11милості богів{x. Будинки, які вони збудували раніше, стоять на своїх місцях і влаштовані так само. Їхні господарі теж дають і забирають ключі командою *будувати*, а тих, хто раніше мав ключ від такого будинку, замок уже знає.
 
 Господар такого будинку змінює його тією ж командою *будувати*, стоячи всередині, і без підтримки чи дозволу: тексти кімнат, прості двері між ними, обстановку. Кімнат не побільшає, а двері на вулицю, особливі проходи й усе, що не обстановка, лишаються як є. Нових речей можна додати в межах акаунта: девʼятнадцять із підтримкою, три з дозволом, без них жодної. Якщо речей уже більше, їх можна замінювати одну на іншу.
+
+Гравець із власним будинком може ще прибудувати до вулиці передмістя спільне місце для всіх, дивись {hh5294спільні місця{x.
 </text>
     <title l="en">Personal houses</title>
     <title l="ru">Личные дома</title>
     <title l="ua">Особисті будинки</title>
+  </node>
+  <node id="5294" level="-1" type="Help" labels="society">
+    <extra l="en">'public places' 'public build' 'public builds' 'build public' 'build submit' commons</extra>
+    <extra l="ru">'общие места' 'строить общее' 'строить сдать' 'общая постройка'</extra>
+    <extra l="ua">'спільні місця' 'будувати спільне' 'будувати здати' 'спільна будова'</extra>
+    <keyword l="en">'public place'</keyword>
+    <keyword l="ru">'общее место'</keyword>
+    <keyword l="ua">'спільне місце'</keyword>
+    <text l="en">A =public place= is a small spot for everyone that a player adds to a street of a suburb in one of the {hh29home cities{x: a square, a tavern hall, a garden, a shrine. Once the gods open it, anyone can walk in, and its builder's name goes on the list of the area's authors.
+
+A public place is built by a player who already has a home of their own with furniture in it (see {hh50building{x) and whose {hh5106account{x is at least three months old and in good standing. An account works on one public place at a time.
+
+A public place has up to three rooms and ten pieces of furniture from the builders' catalog: benches, long tables, counters, lamp posts, wells, statues, signposts, flowerbeds, altar stones, and some home pieces such as chairs, rugs and fountains. It has no chests or wardrobes, no key and no creatures, and it is never a safe room.
+
+%FMT% *build public*
+What a public place is and how to start one, or where yours stands.
+
+%FMT% *build public here*
+%FMT% *build public here* _direction_
+Stand on a street of a suburb. Without a direction the command lists the sides the place can open to from here. With a direction it picks that side and keeps the spot for an hour.
+
+%FMT% *build public* _words_
+Describe the place: the rooms, what stands in them, the mood. Inside your public place, *build* _words_ changes it, starting from the room you stand in. The draft, *build apply* and *build cancel* work as for a home, and the builders count these drafts apart from home drafts.
+
+%FMT% *build submit*
+Send the finished place to the gods. From then on it does not change. The gods open it to everyone, send it back with a note on what to fix, or turn it down. Their word comes as a note in the game and to the mail, Telegram or Discord linked to the account.
+
+Until the gods open it, only your account and the gods can walk in. A place sent back can be changed and sent again. A place turned down goes to the archive, and the account can start a new one a month later. A place that nobody changes or sends for a month goes to the archive too, with a reminder a week before. So does a place whose builder was deleted with nobody left on the account.
+
+Once open, a place belongs to the game: it no longer changes, and its builder earns an achievement.
+</text>
+    <text l="ru">=Общее место= -- небольшой уголок для всех, который игрок пристраивает к улице пригорода одного из {hh29домашних городов{x: площадь, зал таверны, сад, святилище. Когда боги его откроют, зайти туда может кто угодно, а имя строителя попадает в список авторов зоны.
+
+Общее место строит игрок, у которого уже есть свой дом с обстановкой (см. {hh50строительство{x), а его {hh5106аккаунту{x не меньше трех месяцев и за ним нет нарушений. Аккаунт строит одно общее место за раз.
+
+В общем месте до трех комнат и десяти предметов обстановки из каталога строителей: скамьи, длинные столы, стойки, фонарные столбы, колодцы, статуи, указатели, клумбы, алтарные камни и кое-что из домашнего, например стулья, ковры и фонтаны. Сундуков и шкафов, ключа и существ в нем нет, и безопасной комнатой оно не бывает.
+
+%FMT% *строить общее*
+Что такое общее место и как его начать, или как обстоят дела с твоим.
+
+%FMT% *строить общее здесь*
+%FMT% *строить общее здесь* _сторона_
+Встань на улице пригорода. Без стороны команда покажет, в какие стороны отсюда можно пристроить место. Со стороной -- выберет ее и запомнит место на час.
+
+%FMT% *строить общее* _слова_
+Опиши место: комнаты, что в них стоит, какое в них настроение. Внутри своего общего места его меняют командой *строить* _слова_, начиная с комнаты, где стоишь. Набросок, *строить принять* и *строить отменить* работают как для дома, а наброски общего места строители считают отдельно от набросков дома.
+
+%FMT% *строить сдать*
+Отправить готовое место богам. С этого момента оно не меняется. Боги откроют его для всех, вернут с запиской, что поправить, или отклонят. Их решение придет запиской в игре и на почту, в Telegram или Discord, привязанные к аккаунту.
+
+Пока боги его не открыли, войти туда могут только твой аккаунт и боги. Возвращенное место можно поправить и отправить снова. Отклоненное уходит в архив, а новое аккаунт может начать через месяц. Место, которое месяц никто не меняет и не отправляет, тоже уходит в архив, а за неделю до этого приходит напоминание. Так же уходит место, чей строитель удален, а на аккаунте никого не осталось.
+
+Открытое место принадлежит игре: оно больше не меняется, а его строитель получает достижение.
+</text>
+    <text l="ua">=Спільне місце= -- невеликий куточок для всіх, який гравець прибудовує до вулиці передмістя одного з {hh29домашніх міст{x: майдан, зала таверни, сад, святилище. Коли боги його відкриють, зайти туди може будь-хто, а імʼя будівника потрапляє до списку авторів зони.
+
+Спільне місце будує гравець, який уже має власний будинок з обстановкою (дивись {hh50будівництво{x), а його {hh5106акаунту{x щонайменше три місяці і за ним немає порушень. Акаунт будує одне спільне місце за раз.
+
+У спільному місці до трьох кімнат і десяти предметів обстановки з каталогу будівельників: лави, довгі столи, стійки, ліхтарні стовпи, криниці, статуї, вказівники, клумби, вівтарні камені й дещо з домашнього, наприклад стільці, килими та фонтани. Скринь і шаф, ключа та істот у ньому немає, і безпечною кімнатою воно не буває.
+
+%FMT% *будувати спільне*
+Що таке спільне місце і як його почати, або як справи з твоїм.
+
+%FMT% *будувати спільне тут*
+%FMT% *будувати спільне тут* _сторона_
+Стань на вулиці передмістя. Без сторони команда покаже, в які боки звідси можна прибудувати місце. Зі стороною -- обере її та запамʼятає місце на годину.
+
+%FMT% *будувати спільне* _слова_
+Опиши місце: кімнати, що в них стоїть, який у них настрій. Усередині свого спільного місця його змінюють командою *будувати* _слова_, починаючи з кімнати, де стоїш. Начерк, *будувати прийняти* і *будувати скасувати* працюють як для будинку, а начерки спільного місця будівельники рахують окремо від начерків будинку.
+
+%FMT% *будувати здати*
+Надіслати готове місце богам. Відтепер воно не змінюється. Боги відкриють його для всіх, повернуть із запискою, що виправити, або відхилять. Їхнє рішення прийде запискою в грі та на пошту, у Telegram чи Discord, привʼязані до акаунта.
+
+Поки боги його не відкрили, увійти туди можуть лише твій акаунт і боги. Повернуте місце можна виправити й надіслати знову. Відхилене йде до архіву, а нове акаунт може почати через місяць. Місце, яке місяць ніхто не змінює й не надсилає, теж іде до архіву, а за тиждень до цього приходить нагадування. Так само йде місце, чий будівник видалений, а на акаунті нікого не лишилося.
+
+Відкрите місце належить грі: воно більше не змінюється, а його будівник отримує досягнення.
+</text>
+    <title l="en">Public places</title>
+    <title l="ru">Общие места</title>
+    <title l="ua">Спільні місця</title>
   </node>
   <node id="53" level="0" type="Help" labels="items">
     <keyword l="en">objflag</keyword>

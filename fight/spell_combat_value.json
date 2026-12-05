@@ -8,6 +8,8 @@
   "_round_attacks": 4.0,
   "_doc_demonfire": "demonfire carries riders a tier-2 nuke price misses, so it gets an override: tier-2 damage at L50 325 x _save_factor 0.75 = 244, plus per cast: blind 84 (fire branch 0.5 x blindness 187 x 0.9 for the 0-3 tick duration), gear heat 14 (fire branch 0.5 x heating 90 x 0.3: about 1.2 items at power 6 against heating's ~3 at power 8), curse 38 (negative branch 0.5 x 75: saves +level/8+1 and hitroll -level/10-1, priced with web/confuse). Total 380. Code: dreamland_fenia/spell/demonfire/runVict, .tmp.mob.effectFireBy.",
 
+  "_doc_colour_spray": "colour spray = tier-3 damage at L50 250 x _save_factor 0.75 = 188, plus a blindness cast on a failed save (about 0.5 x blindness 187 = 94, blindness keeps its own save). Total 280. Code: dreamland_fenia/spell/colour spray/runVict.",
+
   "overrides": {
     "harm": 187,
     "lightning breath": 417,
@@ -19,6 +21,7 @@
     "poison": 120,
     "heating": 90,
     "demonfire": 380,
+    "colour spray": 280,
 
     "ray of truth": 130,
     "dispel evil": 100,

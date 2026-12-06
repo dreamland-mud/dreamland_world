@@ -149,6 +149,8 @@
    "protection evil": [[-1000, -350], [350, 1000]],
    "protection good": [[-1000, -350], [350, 1000]]
   },
+  "_doc_vampire_sun_m": "vampire_sun_m: gear sage only, vampire profession. Dark shroud is the only shield that keeps the sun off a vampire (update.cpp is_bright_for_vampire), and sanctuary, stardust and dark shroud exclude each other (sanctuary checkActors). So a worn dark shroud adds this many M for a vampire with no shield held outside the slot (10% if it casts dark shroud itself), and a sanctuary bit or a stardust/sanctuary worn buff costs it when the vampire keeps a shroud up or could cast one. Not scaled by max hp. Kit 2026-12-06: 1.0.",
+  "vampire_sun_m": 1.0,
   "materials_ref_level": 50,
   "first_life_only": [
    812,

@@ -285,7 +285,7 @@
   "circle_skill": "thaumaturgy",
   "specialty": ["vampiric blast", "energy drain", "sonic resonance", "blood boil", "mind wrack", "mental knife", "insanity", "blindness", "slow", "weaken", "curse", "shielding", "dispel affects", "dominate", "attract other", "animate dead"],
   "specialty_levels": 4,
-  "_doc": "Tremire knobs (Fenia, read through .tmp.subclass.knob; where a skill names a default in code it is today's value). blood_price: the curse, blood each specialty skill costs when cast or used (.tmp.vampire.payPrice): a spell pays at the cast, before its own rolls, dominate once its own refusals pass, and an item's combat proc pays nothing. blood_boil_blood: what blood boil costs in all, its blood price included (spell/blood boil). Blood communion: the damage_spells deal damage_pct while the vampire has practiced damage_skill; each one that lands gives back dealt / communion_heal_div health and, from warm blood (neither bloodless nor cold-blooded), communion_blood blood (.tmp.vampire.bloodDamage). Curses never pay back. bond_bonus_levels and tithe_pct: the bond of the order, inert until the trial (quest 5415, utils/lawsleeps) sets subclass_bond on the bound road. free_bonus_levels: the specialty levels of the freedom road instead, read while subclass_free is set (.tmp.subclass.free); the trial sets one of the two, never both (Kit 2026-12-03: bound +3 with the tithe, free +2 without).",
+  "_doc": "Tremire knobs (Fenia, read through .tmp.subclass.knob; where a skill names a default in code it is today's value). blood_price: the curse, blood each specialty skill costs when cast or used (.tmp.vampire.payPrice): a spell pays at the cast, before its own rolls, dominate once its own refusals pass, and an item's combat proc pays nothing. blood_boil_blood: what blood boil costs in all, its blood price included (spell/blood boil). Blood communion: the damage_spells deal damage_pct while the vampire has practiced damage_skill; each one that lands gives back dealt / communion_heal_div health and, from warm blood (neither bloodless nor cold-blooded), communion_blood blood (.tmp.vampire.bloodDamage). Curses never pay back. bond_bonus_levels and tithe_pct: the bond of the order, inert until the trial (quest 5415, utils/lawsleeps) sets subclass_bond on the bound road. free_bonus_levels: the specialty levels of the freedom road instead, read while subclass_free is set (.tmp.subclass.free); the trial sets one of the two, never both (Kit 2026-12-03: bound +3 with the tithe, free +2 without). ring_blood: blood the quest-reward ring gives back each time its mana proc fires, halved against a player, warm (utils/questreward).",
   "blood_price": 1,
   "blood_boil_blood": 2,
   "damage_pct": 140,
@@ -293,6 +293,7 @@
   "damage_skill": "blood communion",
   "communion_heal_div": 5,
   "communion_blood": 1,
+  "ring_blood": 2,
   "bond_bonus_levels": 3,
   "free_bonus_levels": 2,
   "tithe_pct": 10

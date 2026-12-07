@@ -8,6 +8,10 @@
   "_round_attacks": 4.0,
   "_doc_demonfire": "demonfire carries riders a tier-2 nuke price misses, so it gets an override: tier-2 damage at L50 325 x _save_factor 0.75 = 244, plus per cast: blind 84 (fire branch 0.5 x blindness 187 x 0.9 for the 0-3 tick duration), gear heat 14 (fire branch 0.5 x heating 90 x 0.3: about 1.2 items at power 6 against heating's ~3 at power 8), curse 38 (negative branch 0.5 x 75: saves +level/8+1 and hitroll -level/10-1, priced with web/confuse). Total 380. Code: dreamland_fenia/spell/demonfire/runVict, .tmp.mob.effectFireBy.",
 
+  "_doc_fear": "fear = tier-2 damage at L50 325 x _save_factor 0.75 = 244, but the whole cast (damage too) is skipped on a target that cannot be feared (undead, constructs, tier 1-2 bosses, samurai, mental-immune, drunk) or is already feared: x0.8 immune share (estimate) x0.95 wasted repeats = 185. Plus on a failed save (0.5 x 0.8 not immune) about 160: hitroll and damroll -max(2,L/8) (priced near curse 75 plus the damroll side), +20 beats vs players, and the fright itself (a feared player flees on every hit, a feared mob stops tracking) = 65. Total 250. Code: dreamland_fenia/spell/fear/runVict, fight_core/damage.cpp checkRetreat.",
+
+  "_doc_magic_concentrate": "magic concentrate = a self buff for L/10+1 ticks: ranged magic nukes (20 spells, magic missile and fireball lead) gain spell level x A0/(1+rooms/12), x1.20 in the same room at L50 and weaker with distance; mana regen is halved while it lasts. About +17% on a ~200 nuke = 34, x0.36 (share of in-fight offensive casts that are boostable nukes, immortals.log 2026-11-01..12-07) x0.75 uptime (the proc only fires while the buff is down) = 9 per round, 90 per cast, halved for the mana regen cost = 45. Code: skills_impl/defaultspell.cpp getSpellLevel, updates/update_params.cpp.",
+
   "_doc_colour_spray": "colour spray = tier-3 damage at L50 250 x _save_factor 0.75 = 188, plus a blindness cast on a failed save (about 0.5 x blindness 187 = 94, blindness keeps its own save). Total 280. Code: dreamland_fenia/spell/colour spray/runVict.",
 
   "overrides": {
@@ -22,6 +26,7 @@
     "heating": 90,
     "demonfire": 380,
     "colour spray": 280,
+    "fear": 250,
 
     "ray of truth": 130,
     "dispel evil": 100,
@@ -42,6 +47,7 @@
     "calm": 56,
 
     "frenzy": 205,
+    "magic concentrate": 45,
     "master healing": 187,
     "superior heal": 142,
     "heal": 97,

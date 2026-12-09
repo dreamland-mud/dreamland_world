@@ -291,11 +291,12 @@
   },
 
   "rush": {
-   "_doc": "Affect nicotine rush, ticks long, bits from the detect_flags and affect_flags tables. Any tobacco gives it once per real day (record field fd). The Songs butt (object butt) gives it once per game day on its own stamp (field gd). Organic.",
+   "_doc": "Affect nicotine rush, ticks long, bits from the detect_flags and affect_flags tables. Any tobacco gives it once per real day (record field fd). The Songs butt (object butt) gives it once per game day on its own stamp (field gd); a true vampire, who cannot smoke, gets the same rush on that stamp by biting the Songs old man (mob smoker), with no dose. Organic.",
    "ticks": 10,
    "detect": "invis hidden acute_vision",
    "affect": "flying",
-   "butt": 6728
+   "butt": 6728,
+   "smoker": 6705
   },
 
   "withdrawal": {

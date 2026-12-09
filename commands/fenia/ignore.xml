@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Command type="CommandElement">
+  <aliases l="en"></aliases>
+  <aliases l="ru">игнор</aliases>
+  <aliases l="ua">ігнор</aliases>
+  <cat>comm</cat>
+  <extra>keep_hide ghost afk</extra>
+  <help id="5304" level="-1" type="CommandHelp" labels="comm">
+    <extra l="en">mute block blacklist</extra>
+    <extra l="ru">заглушить блок блокировать 'черный список'</extra>
+    <extra l="ua">заглушити блок блокувати 'чорний список'</extra>
+    <text l="en">%FMT% *%CMD%*
+%FMT% *%CMD%* _name_
+
+=Ignoring= a player means you stop hearing them. Their words on the {hh1059general channels{x and their tells and replies no longer reach you, and neither do those of any other character on the same {hh5106account{x. What they say in the same room as you still reaches you: you can always walk away.
+
+Without a name the command lists everyone you ignore, with a link next to each name that lets you hear them again. Typing a name that is already on the list takes it off.
+
+The one you ignore is not told: a tell from them simply does not get through, the same as to someone in deaf mode. You cannot ignore yourself or the gods, and the list holds up to thirty names. It stays with you after a {hh1064remort{x.
+
+To turn down all the noise at once rather than one voice, use {hh1081quiet or deaf mode{x.
+</text>
+    <text l="ru">%FMT% *%CMD%*
+%FMT% *%CMD%* _имя_
+
+=Игнорировать= игрока значит перестать его слышать. Его слова в {hh1059общих каналах{x, его личные сообщения и ответы больше до тебя не доходят, как и слова любого другого персонажа того же {hh5106аккаунта{x. То, что он говорит в одной комнате с тобой, ты по-прежнему слышишь: от него всегда можно уйти.
+
+Без имени команда показывает всех, кого ты игнорируешь, и рядом с каждым именем ссылку, которая позволит снова его слышать. Если набрать имя, которое уже есть в списке, оно из списка уйдет.
+
+Тот, кого ты игнорируешь, об этом не узнает: его личное сообщение просто не дойдет, как не доходит до того, кто включил глухоту. Нельзя игнорировать себя и богов, а в списке помещается до тридцати имен. Он остается с тобой и после {hh1064перерождения{x.
+
+Чтобы приглушить сразу весь шум, а не один голос, есть режимы {hh1081тишины и глухоты{x.
+</text>
+    <text l="ua">%FMT% *%CMD%*
+%FMT% *%CMD%* _імʼя_
+
+=Ігнорувати= гравця означає перестати його чути. Його слова в {hh1059загальних каналах{x, його особисті повідомлення та відповіді більше до тебе не доходять, як і слова будь-якого іншого персонажа того ж {hh5106акаунта{x. Те, що він каже в одній кімнаті з тобою, ти й далі чуєш: від нього завжди можна піти.
+
+Без імені команда показує всіх, кого ти ігноруєш, і поруч з кожним імʼям посилання, яке дозволить знову його чути. Якщо набрати імʼя, яке вже є у списку, воно зі списку зникне.
+
+Той, кого ти ігноруєш, про це не дізнається: його особисте повідомлення просто не дійде, як не доходить до того, хто увімкнув глухоту. Не можна ігнорувати себе й богів, а у списку вміщується до тридцяти імен. Він залишається з тобою й після {hh1064переродження{x.
+
+Щоб приглушити одразу весь шум, а не один голос, є режими {hh1081тиші та глухоти{x.
+</text>
+  </help>
+  <hint l="en">stop hearing one player on channels and in tells</hint>
+  <hint l="ru">перестать слышать одного игрока в каналах и личных сообщениях</hint>
+  <hint l="ua">перестати чути одного гравця в каналах та особистих повідомленнях</hint>
+  <name l="en">ignore</name>
+  <name l="ru">игнорировать</name>
+  <name l="ua">ігнорувати</name>
+  <order>player_only</order>
+  <position>sleep</position>
+</Command>

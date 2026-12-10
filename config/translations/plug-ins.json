@@ -3618,10 +3618,6 @@
    "en": "{yLevel of all skills changed by {m",
    "ua": "{yРівень усіх умінь змінено на {m"
   },
-  "{yУровень всех заклинаний изменен на {m": {
-   "en": "{yLevel of all spells changed by {m",
-   "ua": "{yРівень усіх заклять змінено на {m"
-  },
   "У %1$C2 иммунитет к": {
    "en": "%1$^C1 is immune to",
    "ua": "%1$^C1 має імунітет до"
@@ -3673,6 +3669,14 @@
   "Задержки от всех умений у тебя на {C%d%%{x короче (это предел, без него было бы %d%%).": {
    "en": "Your skill lag is {C%d%%{x shorter (that is the cap, it would be %d%% without it).",
    "ua": "Затримки від усіх умінь у тебе на {C%d%%{x коротші (це межа, без неї було б %d%%)."
+  },
+  "{yУровень всех заклинаний изменен на {m%1$d{y: цель того же уровня устоит перед ними на {m%2$s%%{y реже.{x": {
+   "en": "{yLevel of all spells changed by {m%1$d{y: a target of the same level resists them {m%2$s%%{y less often.{x",
+   "ua": "{yРівень усіх заклять змінено на {m%1$d{y: ціль того самого рівня встоїть перед ними на {m%2$s%%{y рідше.{x"
+  },
+  "{yУровень всех заклинаний изменен на {m%1$d{y: цель того же уровня устоит перед ними на {m%2$s%%{y чаще.{x": {
+   "en": "{yLevel of all spells changed by {m%1$d{y: a target of the same level resists them {m%2$s%%{y more often.{x",
+   "ua": "{yРівень усіх заклять змінено на {m%1$d{y: ціль того самого рівня встоїть перед ними на {m%2$s%%{y частіше.{x"
   }
  },
  "plug-ins/comm/alias.cpp": {
@@ -7070,14 +7074,6 @@
    "en": "Saves versus spells %d.",
    "ua": "Захист від заклять %d."
   },
-  "Шанс устоять перед заклинанием твоего уровня: %1$d%%.": {
-   "en": "Chance to resist a spell of your level: %1$d%%.",
-   "ua": "Шанс встояти перед закляттям твого рівня: %1$d%%."
-  },
-  "Точность: {C%1$d{x  Урон: {C%2$d{x  Шанс устоять перед заклинанием твоего уровня: {C%3$d%%{x\n\r": {
-   "en": "Accuracy: {C%1$d{x  Damage: {C%2$d{x  Chance to resist a spell of your level: {C%3$d%%{x\n\r",
-   "ua": "Точність: {C%1$d{x  Шкода: {C%2$d{x  Шанс встояти перед закляттям твого рівня: {C%3$d%%{x\n\r"
-  },
   "Защита от укола {W%d{x, от удара {W%d{x, от разрезания {W%d{x, от экзотики {W%d{x.\n\r": {
    "en": "Protection from piercing {W%d{x, from blunt {W%d{x, from slashing {W%d{x, from exotic {W%d{x.\n\r",
    "ua": "Захист від колючої {W%d{x, від тупої {W%d{x, від ріжучої {W%d{x, від екзотичної {W%d{x.\n\r"
@@ -7393,6 +7389,14 @@
   "Трусость ": {
    "en": "Wimpy    ",
    "ua": "Боягузтво"
+  },
+  "Точность: {C%1$d{x  Урон: {C%2$d{x  Шанс устоять перед заклинанием твоего уровня: {C%3$d%%{x, не ниже {C%4$d%%{x\n\r": {
+   "en": "Accuracy: {C%1$d{x  Damage: {C%2$d{x  Chance to resist a spell of your level: {C%3$d%%{x, never below {C%4$d%%{x\n\r",
+   "ua": "Точність: {C%1$d{x  Шкода: {C%2$d{x  Шанс встояти перед закляттям твого рівня: {C%3$d%%{x, не нижче {C%4$d%%{x\n\r"
+  },
+  "Шанс устоять перед заклинанием твоего уровня: %1$d%%, не ниже %2$d%% против сильнейшего мага.": {
+   "en": "Chance to resist a spell of your level: %1$d%%, never below %2$d%% against the strongest caster.",
+   "ua": "Шанс встояти перед закляттям твого рівня: %1$d%%, не нижче %2$d%% проти найсильнішого мага."
   }
  },
  "plug-ins/comm/search.cpp": {
@@ -15165,6 +15169,18 @@
   "У тебя пока плохо получается {y%1$s{x. Потрать на это сессии практики у гильдмастера: {y{hcпрактиковать{x.": {
    "en": "You are still bad at {y%1$s{x. Spend practice sessions on it with your guildmaster: {y{hcpractice{x.",
    "ua": "У тебе поки що погано виходить {y%1$s{x. Витрать на це сесії практики в гільдмайстра: {y{hcпрактикувати{x."
+  },
+  "Уровень этого заклинания у тебя: {C%1$d{x.": {
+   "en": "Your level for this spell: {C%1$d{x.",
+   "ua": "Рівень цього закляття в тебе: {C%1$d{x."
+  },
+  "Уровень этого заклинания у тебя: {C%1$d{x, на %2$d выше твоего. Противник твоего уровня устоит перед ним на {C%3$s%%{x реже.": {
+   "en": "Your level for this spell: {C%1$d{x, %2$d above your own. A foe of your level resists it {C%3$s%%{x less often.",
+   "ua": "Рівень цього закляття в тебе: {C%1$d{x, на %2$d вище за твій. Супротивник твого рівня встоїть перед ним на {C%3$s%%{x рідше."
+  },
+  "Уровень этого заклинания у тебя: {C%1$d{x, на %2$d ниже твоего. Противник твоего уровня устоит перед ним на {C%3$s%%{x чаще.": {
+   "en": "Your level for this spell: {C%1$d{x, %2$d below your own. A foe of your level resists it {C%3$s%%{x more often.",
+   "ua": "Рівень цього закляття в тебе: {C%1$d{x, на %2$d нижче за твій. Супротивник твого рівня встоїть перед ним на {C%3$s%%{x частіше."
   }
  },
  "plug-ins/skills_impl/ccast.cpp": {

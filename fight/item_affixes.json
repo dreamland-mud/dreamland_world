@@ -381,8 +381,9 @@
     "magic": true,
     "tier": 2,
     "slots": {
-     "head": 1.5
+     "head": 1
     },
+    "slots_only": true,
     "nouns": [
      "колдовства"
     ],
@@ -402,6 +403,10 @@
     "value": "level",
     "mod": 1,
     "tier": 1,
+    "slots": {
+     "head": 1
+    },
+    "slots_only": true,
     "nouns": [
      "мастерства"
     ],
@@ -803,6 +808,11 @@
  },
  "skill_group": {
   "tier": 3,
+  "_slots": "Group levels roll on helmets only (PK balance P1, Kit 2026-12-10).",
+  "slots": {
+   "head": 1
+  },
+  "slots_only": true,
   "values": [
    {
     "value": "defensive",
@@ -927,11 +937,6 @@
    {
     "value": "protective",
     "mod": 1,
-    "slots": {
-     "shield": 1.5,
-     "body": 1.25,
-     "about": 1.25
-    },
     "nouns": [
      "стража"
     ],
@@ -961,9 +966,6 @@
    {
     "value": "combat",
     "mod": 1,
-    "slots": {
-     "hands": 1.25
-    },
     "nouns": [
      "бойца"
     ],
@@ -1059,6 +1061,10 @@
     "value": "skillgroup",
     "mod": 1,
     "tier": 2,
+    "slots": {
+     "head": 1
+    },
+    "slots_only": true,
     "nouns": [
      "умения"
     ],
@@ -1631,6 +1637,8 @@
  },
  "immunes": {
   "tier": 1,
+  "_no_craft": "Crafts and refits never roll an immunity (PK balance P1, Kit 2026-12-10).",
+  "no_craft": true,
   "conflictsWith": "same_section",
   "values": [
    {

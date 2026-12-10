@@ -6,7 +6,10 @@
  "span": 50,
  "_span": "svs part weight: ceiling - base. svs closes 95% of it at r = 3.",
  "per_level": 3,
- "_per_level": "percent per level of victim minus cast level, added after the curve.",
+ "_per_level": "percent per level of victim minus cast level, added after the curve. With edge_span and edge_tau set it applies only when the victim is above the caster.",
+ "edge_span": 36,
+ "edge_tau": 12,
+ "_edge": "Soft edge (PK balance P4, Kit 2026-12-10): a caster edge = cast level - victim level above 0 cuts the save by edge_span x (1 - e^(-edge / edge_tau)) instead of per_level x edge. Slope at zero is edge_span / edge_tau = 3, the cap is edge_span. Either knob missing or out of range (span >= 0, tau > 0): the linear per_level line both ways.",
  "floor": 5,
  "ceiling": 90,
  "tau": 0.45,
@@ -28,12 +31,16 @@
  },
 
  "dispel": {
-  "_doc": "savesDispel under model 1: save = base + per_level x (affect level - dispel level), clipped min..max. Permanent affects (duration -2) never dispel, duration -1 counts 5 levels higher. Own debuff = an affect whose sources list the dispeller, sitting on somebody outside the dispeller's group (dispel affects on an enemy you put to sleep; your own sleep or calm on a groupmate is not penalised): the dispel part of the chance is scaled by own_debuff_pct. Only affects with a recorded source (Fenia af.source = ch) can be own debuffs.",
+  "_doc": "savesDispel under model 1: save = base + per_level x (affect level - dispel level), clipped min..max. With edge_span and edge_tau: save = base +- edge_span x (1 - e^(-|diff| / edge_tau)), sign of diff, rounded, same clip. checkDispel rolls once per affect type against its strongest non-permanent entry. A held roll wears every non-permanent entry of the type: fail_wear_player levels when a player dispels, else 1 level on a fail_wear_npc_pct roll, floor 1. Permanent affects (duration -2) never dispel, duration -1 counts 5 levels higher. Own debuff = an affect whose sources list the dispeller, sitting on somebody outside the dispeller's group (dispel affects on an enemy you put to sleep; your own sleep or calm on a groupmate is not penalised): the dispel part of the chance is scaled by own_debuff_pct. Only affects with a recorded source (Fenia af.source = ch) can be own debuffs.",
   "base": 50,
   "per_level": 4,
   "min": 10,
   "max": 90,
-  "own_debuff_pct": 50
+  "own_debuff_pct": 50,
+  "edge_span": 40,
+  "edge_tau": 10,
+  "fail_wear_player": 2,
+  "fail_wear_npc_pct": 50
  },
 
  "boss_reroll": {

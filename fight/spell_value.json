@@ -10,7 +10,7 @@
   "pvp": "Kit weighs PK too: spell resistance and similar are priced for PvP, not only PvE",
   "edit": "Kit edits values in the artifact https://claude.ai/artifact/FNB18r6xaUD5editrNkFrY; sync with scripts/spell-value/spell-value.py --merge",
   "tool": "scripts/spell-value/spell-value.py (--skills / --spells); skill dl-spell-value",
-  "skills": "Non-spell skills (generic, clan, racial, card, craft, and affect-only basic skills such as set bonuses and tattoo gifts) are the records with charge null: a skill is no consumable. type 'skill' = a usable skill; an affect-only basic skill keeps a spell type (buff, malediction, utility) and grant null. worn = the skill's own affect kept permanently on the wearer (null: no lasting affect on its user, e.g. bash, kick, passives); grant = the skill at learned 100 from an item, the gear sage's char-less base value (ga_grantsValue, target 0) x the share of the 13 played professions that lack it at L50: skills in ga_grantDefs mirror the C++, the rest use its closest frame (attacks ga_bestMeleeNuke damage + victim lag, extra attacks GK_EXTRA, parry/dodge/blocks GK_AVOID, self-buffs GK_BUFF, pets GK_PET, utility GK_FIXED). Model numbers are mapped onto Kit's scale with the same per-family maps as the spells (sv_rescale.py), so src is 'rescaled'. excluded is true for every skill (no magic item use). Generator: scripts/spell-value/gen/skill_value.py (facts gen/skill_facts.py, frames gen/skill_model.py); estimates are flagged in note."
+  "skills": "Non-spell skills (generic, clan, racial, card, craft, and affect-only basic skills such as set bonuses and tattoo gifts) are the records with charge null: a skill is no consumable. type 'skill' = a usable skill; an affect-only basic skill keeps a spell type (buff, malediction, utility) and grant null. worn = the skill's own affect kept permanently on the wearer (null: no lasting affect on its user, e.g. bash, kick, passives); grant = the skill at learned 100 from an item, the gear sage's char-less base value (ga_grantsValue, target 0) x the share of the 13 played professions that lack it at L50; own = the same value before that share, i.e. what the skill is worth to its user (fight/skill_cost.json prices one use from it, so a skill every class knows, like kick, is not free): skills in ga_grantDefs mirror the C++, the rest use its closest frame (attacks ga_bestMeleeNuke damage + victim lag, extra attacks GK_EXTRA, parry/dodge/blocks GK_AVOID, self-buffs GK_BUFF, pets GK_PET, utility GK_FIXED). Model numbers are mapped onto Kit's scale with the same per-family maps as the spells (sv_rescale.py), so src is 'rescaled'. excluded is true for every skill (no magic item use). Generator: scripts/spell-value/gen/skill_value.py (facts gen/skill_facts.py, frames gen/skill_model.py); estimates are flagged in note."
  },
  "spells": {
   "ace in sleeves": {
@@ -7524,7 +7524,8 @@
    "rarity": "rare",
    "effect": "ranged aim: missile hit chance x3 and missile damage x2 (bow, throwing)",
    "note": "estimate: doubles a bow/throw user's missile damage: ~2x the bow grant (10 PvE, 25 PvP) for ranged users",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "ahuramazda shroud": {
    "ru": "покров Ахурамазды",
@@ -7547,7 +7548,8 @@
    "rarity": "unique",
    "effect": "res poison and disease (Ahuramazda tattoo gift)",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "alala courage": {
    "ru": "отвага Алалы",
@@ -7570,7 +7572,8 @@
    "rarity": "unique",
    "effect": "hitroll +L/10+5, saves -L/10 (Alala tattoo gift)",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "allanon watchfulness": {
    "ru": "наблюдательность Алланона",
@@ -7593,7 +7596,8 @@
    "rarity": "unique",
    "effect": "detect acute vision, hidden and improved invis (Allanon tattoo gift)",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "altar": {
    "ru": "алтарь",
@@ -7614,7 +7618,8 @@
    "rarity": "unique",
    "effect": "altar marker (no effect)",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "ambush": {
    "ru": "засада",
@@ -7629,17 +7634,20 @@
    "charge": null,
    "grant": 0.0,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.0
    },
    "rarity": "rare",
    "effect": "camouflaged opener on a victim that cannot see you: one weapon hit at x3; worth nothing without camouflage",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.0
   },
   "ancient rage": {
    "ru": "древняя ярость",
@@ -7662,7 +7670,8 @@
    "rarity": "unique",
    "effect": "Khuzdul word: hitroll and damroll +L/6..L/5 each for L/3 ticks, refused while active",
    "note": "price predates the 11-18 rework (both stats, L/3 ticks); reprice on next regen",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "arcadian brew": {
    "ru": "арканское варево",
@@ -7683,7 +7692,8 @@
    "rarity": "unique",
    "effect": "turns water in a vessel or fountain into booze for a while",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "area attack": {
    "ru": "круговая атака",
@@ -7699,17 +7709,20 @@
    "charge": null,
    "grant": 1.753,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 1.299
+    "grant": 1.299,
+    "own": 1.299
    },
    "rarity": "unique",
    "effect": "each round also strikes one more enemy in the room (more past skill level 70) while fighting a group",
    "note": "estimate: extra hit on a second enemy; ~0.3 of fights have one (aoe_targets 1.3)",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.522
   },
   "ares amok": {
    "ru": "безумие Ареса",
@@ -7732,7 +7745,8 @@
    "rarity": "unique",
    "effect": "Ares tattoo gift: damroll +L/2 but defensive group -L/4",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "armor use": {
    "ru": "использование брони",
@@ -7745,17 +7759,20 @@
    "charge": null,
    "grant": 0.0,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.0
    },
    "rarity": "unique",
    "effect": "Artificer kit (steam jacket, multitool) bonuses and self-refit",
    "note": "only the Artificer kit carries it",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.0
   },
   "arrow": {
    "ru": "стрела",
@@ -7776,7 +7793,8 @@
    "rarity": "unique",
    "effect": "arrow weapon class (ammunition)",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "artificer pierce": {
    "ru": "пробитая броня",
@@ -7797,7 +7815,8 @@
    "rarity": "unique",
    "effect": "multitool pick: armor class worse for a couple of ticks",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "ashigaru": {
    "ru": "асигару",
@@ -7812,17 +7831,20 @@
    "charge": null,
    "grant": 2.681,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 1.9984
+    "grant": 1.9984,
+    "own": 2.1649
    },
    "rarity": "unique",
    "effect": "summons an ashigaru foot soldier follower (body/head/weapon/shield gear only), one at a time, with a cooldown",
    "note": "estimate: equippable fighter pet, like ancestral spirits share 0.2",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 2.97
   },
   "assassinate": {
    "ru": "свернуть шею",
@@ -7837,17 +7859,20 @@
    "charge": null,
    "grant": 0.682,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.2555
+    "grant": 0.2555,
+    "own": 0.2555
    },
    "rarity": "unique",
    "effect": "opener with both hands free on an unhurt victim not in a fight: ~8% neck snap (instakill, NPC cap 15%), else level+damroll bash damage",
    "note": "estimate: instakill 8% x 2000 + miss damage; cond 0.5: both hands must be free",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.676
   },
   "athena wisdom": {
    "ru": "мудрость Афины",
@@ -7870,7 +7895,8 @@
    "rarity": "unique",
    "effect": "Athena tattoo gift: one chosen spell at +100 learned until the next day",
    "note": "estimate: +100 on one known spell",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "axe": {
    "ru": "топор",
@@ -7887,17 +7913,20 @@
    "charge": null,
    "grant": 0.17,
    "src": {
-    "grant": "kit"
+    "grant": "kit",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.0181
    },
    "rarity": "rare",
    "effect": "axe proficiency: swing an axe at full dice (unskilled 20%)",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.091
   },
   "azazel curse": {
    "ru": "проклятие Азазеля",
@@ -7918,7 +7947,8 @@
    "rarity": "unique",
    "effect": "Azazel pact: a curse on the bargainer",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "azazel fire": {
    "ru": "пламя Азазеля",
@@ -7939,7 +7969,8 @@
    "rarity": "unique",
    "effect": "Azazel pact: fire gift",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "azazel heal": {
    "ru": "здоровье Азазеля",
@@ -7960,7 +7991,8 @@
    "rarity": "unique",
    "effect": "Azazel pact: healing gift",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "azazel word": {
    "ru": "слово Азазеля",
@@ -7981,7 +8013,8 @@
    "rarity": "unique",
    "effect": "Azazel pact marker",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "backguard": {
    "ru": "настороженность",
@@ -8004,7 +8037,8 @@
    "rarity": "unique",
    "effect": "vigilance: blocks strangle, blackjack and vampiric touch from behind",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "backstab": {
    "ru": "удар в спину",
@@ -8019,17 +8053,20 @@
    "charge": null,
    "grant": 0.796,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.3218
+    "grant": 0.3218,
+    "own": 0.3486
    },
    "rarity": "unique",
    "effect": "opener on an unaware victim (>=70% hp) with a pierce weapon: one hit at (L/10+1) x weapon damage + L",
    "note": "skill_one_hit div 10 at L50 = 6 x hit + 50; cond 0.3: pierce weapon in hand",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.75
   },
   "bandage": {
    "ru": "повязка",
@@ -8043,17 +8080,20 @@
    "grant": 0.435,
    "src": {
     "worn": "rescaled",
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": 0.1587,
     "charge": null,
-    "grant": 0.1111
+    "grant": 0.1111,
+    "own": 0.1111
    },
    "rarity": "unique",
    "effect": "bandage wounds: faster hp and move regen while it holds (stops bleeding with bandage+)",
    "note": "estimate: regen gain +L/20 a tick and heal",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.401
   },
   "bash": {
    "ru": "толчок",
@@ -8072,17 +8112,20 @@
    "charge": null,
    "grant": 1.4,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 1.2397
+    "grant": 1.2397,
+    "own": 2.0145
    },
    "rarity": "unique",
    "effect": "shield/body bash: damroll/2 + dice(L/2, size x 2), knocks the victim down (2.5 s lag)",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 2.039
   },
   "bash door": {
    "ru": "выбить дверь",
@@ -8102,17 +8145,20 @@
    "charge": null,
    "grant": 0.133,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.021
+    "grant": 0.021,
+    "own": 0.039
    },
    "rarity": "rare",
    "effect": "charges a locked door open (strength and size), may hurt you on failure",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.247
   },
   "bear call": {
    "ru": "медведи",
@@ -8128,17 +8174,20 @@
    "charge": null,
    "grant": 2.105,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 1.6029
+    "grant": 1.6029,
+    "own": 1.8943
    },
    "rarity": "unique",
    "effect": "summons two bears in the wild, kept a week, partly equippable, two at a time",
    "note": "estimate: two pets in nature only; share like golems 0.25, x0.7 wild-only",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 2.563
   },
   "beast hold": {
    "ru": "хватка",
@@ -8159,7 +8208,8 @@
    "rarity": "unique",
    "effect": "a beast's grip holds you in place",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "beast strike": {
    "ru": "звериный удар",
@@ -8180,7 +8230,8 @@
    "rarity": "unique",
    "effect": "natural attacks of beasts (gore, rake, maul, trample)",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "beer armor": {
    "ru": "пивная броня",
@@ -8203,7 +8254,8 @@
    "rarity": "unique",
    "effect": "beer film from an Arcadi keg: AC better",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "berserk": {
    "ru": "берсерк",
@@ -8221,17 +8273,20 @@
    "grant": 1.496,
    "src": {
     "worn": "rescaled",
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": 1.4675,
     "charge": null,
-    "grant": 0.7902
+    "grant": 0.7902,
+    "own": 1.0273
    },
    "rarity": "rare",
    "effect": "rage: hp +2L now, hitroll/damroll +L/5 (+L/10 below 25% hp), AC +10L/12 (worse), defensive group -L/15, berserk bit for 1..L/6 ticks",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.5
   },
   "blackjack": {
    "ru": "оглушить",
@@ -8246,17 +8301,20 @@
    "charge": null,
    "grant": 0.761,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.3015
+    "grant": 0.3015,
+    "own": 0.3266
    },
    "rarity": "unique",
    "effect": "opener: knocks the victim out (sleep 1 tick) and hits for damroll + dice(L,4); sets up the backstab",
    "note": "estimate: damage 191 + sleep 150 (MALED_EST)",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.732
   },
   "blacksmith": {
    "ru": "мастерство кузнеца",
@@ -8269,17 +8327,20 @@
    "charge": null,
    "grant": 0.266,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.065
+    "grant": 0.065,
+    "own": 0.065
    },
    "rarity": "unique",
    "effect": "blacksmithing craft skill",
    "note": "estimate: economy (learn x0.15)",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.266
   },
   "blasting": {
    "ru": "подрывное дело",
@@ -8292,17 +8353,20 @@
    "charge": null,
    "grant": 0.534,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.1689
+    "grant": 0.1689,
+    "own": 0.1689
    },
    "rarity": "unique",
    "effect": "Artificer craft: blasting powder, bombs and mines",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.607
   },
   "bleeding": {
    "ru": "кровотечение",
@@ -8323,7 +8387,8 @@
    "rarity": "unique",
    "effect": "torn wound: hp loss every round for five rounds",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "blind fighting": {
    "ru": "бой вслепую",
@@ -8342,17 +8407,20 @@
    "charge": null,
    "grant": 0.93,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.4856
+    "grant": 0.4856,
+    "own": 0.7892
    },
    "rarity": "rare",
    "effect": "fights blind with smaller to-hit and parry/dodge losses",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.012
   },
   "blindness dust": {
    "ru": "облако пыли",
@@ -8367,17 +8435,20 @@
    "charge": null,
    "grant": 1.047,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.7189
+    "grant": 0.7189,
+    "own": 0.7789
    },
    "rarity": "unique",
    "effect": "room cloud: blinds every non-group enemy that fails a save",
    "note": "estimate: blindness override 187 per target, once per fight",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.006
   },
   "blink": {
    "ru": "мерцание",
@@ -8394,17 +8465,20 @@
    "charge": null,
    "grant": 2.512,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 2.3359
+    "grant": 2.3359,
+    "own": 3.0366
    },
    "rarity": "rare",
    "effect": "learned/2 % (+20 hasted) to blink away from a melee blow that gets past the shield, level/5 mana per blink",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 2.939
   },
   "bloodlet": {
    "ru": "кровопускание",
@@ -8419,17 +8493,20 @@
    "charge": null,
    "grant": 0.152,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.024
+    "grant": 0.024,
+    "own": 0.026
    },
    "rarity": "unique",
    "effect": "vampire wounds itself to rouse the blood thirst (form prerequisite)",
    "note": "estimate: vampire-only setup step",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.164
   },
   "bloodthirst": {
    "ru": "жажда крови",
@@ -8443,17 +8520,20 @@
    "grant": 1.333,
    "src": {
     "worn": "rescaled",
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": 0.7354,
     "charge": null,
-    "grant": 0.5148
+    "grant": 0.5148,
+    "own": 0.5148
    },
    "rarity": "unique",
    "effect": "blood rage: hitroll/damroll +L/7+1, AC +L (worse), attacks anything near, 2+L/18 ticks",
    "note": "estimate: worn: -40 points for the bloodthirst bit (you attack everything near you)",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.488
   },
   "blue arrow": {
    "ru": "голубая стрела",
@@ -8468,17 +8548,20 @@
    "charge": null,
    "grant": 0.281,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.09
+    "grant": 0.09,
+    "own": 0.0975
    },
    "rarity": "unique",
    "effect": "craft shocking arrows (recipe + ingredients): a hit paralyses briefly and damages gear",
    "note": "estimate: ammo craft for bow users only",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.286
   },
   "bonedagger": {
    "ru": "костяной нож",
@@ -8491,17 +8574,20 @@
    "charge": null,
    "grant": 0.974,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.7252
+    "grant": 0.7252,
+    "own": 0.7252
    },
    "rarity": "unique",
    "effect": "Nosferat stab with a dagger in hand, sized by the page on the victim: an ordinary blow on an empty page, then (L/20+1), (L/10+1), (L/4+1) x weapon damage + L; spends the page",
    "note": "estimate: priced at a full page (30 s unseen beside a mob): skill_one_hit div 4 at L50 = 13 x hit + 50, once a fight; cond 0.3 dagger in hand; builder number (V6b), Kit ranks it in V11",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.974
   },
   "boss ward": {
    "ru": "заслон владыки",
@@ -8522,7 +8608,8 @@
    "rarity": "unique",
    "effect": "boss AI ward",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "bow": {
    "ru": "лук",
@@ -8539,17 +8626,20 @@
    "charge": null,
    "grant": 0.608,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.2124
+    "grant": 0.2124,
+    "own": 0.2761
    },
    "rarity": "rare",
    "effect": "shoot arrows from a bow at a target up to rooms away (bow, quiver, arrows)",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.692
   },
   "brewing": {
    "ru": "зельеварение",
@@ -8564,17 +8654,20 @@
    "charge": null,
    "grant": 0.263,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.06
+    "grant": 0.06,
+    "own": 0.065
    },
    "rarity": "unique",
    "effect": "brews potions at the Higher Tower alchemy device from vials and components",
    "note": "estimate: economy craft",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.266
   },
   "burn": {
    "ru": "ожог",
@@ -8595,7 +8688,8 @@
    "rarity": "unique",
    "effect": "burn damage marker",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "bushido": {
    "ru": "бусидо",
@@ -8616,7 +8710,8 @@
    "rarity": "unique",
    "effect": "marker of the samurai way (kaeshi, iaido, fudoshin, zanshin)",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "butcher": {
    "ru": "разделать",
@@ -8631,17 +8726,20 @@
    "charge": null,
    "grant": 0.152,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.024
+    "grant": 0.024,
+    "own": 0.026
    },
    "rarity": "rare",
    "effect": "cuts steaks from an edible corpse",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.164
   },
   "caltraps": {
    "ru": "шипы",
@@ -8657,17 +8755,20 @@
    "charge": null,
    "grant": 0.756,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.2986
+    "grant": 0.2986,
+    "own": 0.3529
    },
    "rarity": "rare",
    "effect": "throws caltraps: the victim limps -- slowed, dex/hitroll/damroll down",
    "note": "estimate: slow est 112 per landing",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.753
   },
   "camouflage": {
    "ru": "замаскироваться",
@@ -8684,17 +8785,20 @@
    "grant": 1.429,
    "src": {
     "worn": "rescaled",
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": 1.2994,
     "charge": null,
-    "grant": 0.3848
+    "grant": 0.3848,
+    "own": 0.4548
    },
    "rarity": "rare",
    "effect": "hides in forest/field/mountain: invisible there to anyone without acute vision",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.458
   },
   "camouflage move": {
    "ru": "камуфляж в движении",
@@ -8710,17 +8814,20 @@
    "charge": null,
    "grant": 0.0,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.0
    },
    "rarity": "rare",
    "effect": "moves through nature while camouflaged",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.0
   },
   "camp": {
    "ru": "лагерь",
@@ -8735,17 +8842,20 @@
    "charge": null,
    "grant": 0.3,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.1199
+    "grant": 0.1199,
+    "own": 0.1299
    },
    "rarity": "unique",
    "effect": "sets a camp fire in the wild: everyone there regains hp and mana faster",
    "note": "estimate: room regen, wild only",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.306
   },
   "card vision": {
    "ru": "видения картежника",
@@ -8758,17 +8868,20 @@
    "charge": null,
    "grant": 0.164,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.026
+    "grant": 0.026,
+    "own": 0.026
    },
    "rarity": "unique",
    "effect": "card player reads more from a map",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.164
   },
   "carpenter": {
    "ru": "мастерство плотника",
@@ -8781,17 +8894,20 @@
    "charge": null,
    "grant": 0.266,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.065
+    "grant": 0.065,
+    "own": 0.065
    },
    "rarity": "unique",
    "effect": "carpentry craft skill",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.266
   },
   "cavalry": {
    "ru": "кавалерия",
@@ -8804,17 +8920,20 @@
    "charge": null,
    "grant": 0.327,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.1624
+    "grant": 0.1624,
+    "own": 0.1624
    },
    "rarity": "unique",
    "effect": "ride and fight on a trained Knight's horse",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.327
   },
   "circle": {
    "ru": "круговой удар",
@@ -8829,17 +8948,20 @@
    "charge": null,
    "grant": 1.055,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.7359
+    "grant": 0.7359,
+    "own": 0.7973
    },
    "rarity": "rare",
    "effect": "with a pierce weapon, while nobody hits you: (L/40+1) x hit + L",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.017
   },
   "clanrecall": {
    "ru": "кланвозврат",
@@ -8852,17 +8974,20 @@
    "charge": null,
    "grant": 0.286,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0975
+    "grant": 0.0975,
+    "own": 0.0975
    },
    "rarity": "unique",
    "effect": "prays to be moved to the clan hall (cooldown)",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.286
   },
   "claw": {
    "ru": "когти",
@@ -8875,17 +9000,20 @@
    "charge": null,
    "grant": 0.891,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.4076
+    "grant": 0.4076,
+    "own": 0.4076
    },
    "rarity": "unique",
    "effect": "claw rip (clawed races): damroll + dice(L, 20)",
    "note": "needs claws, cond 0.2",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.787
   },
   "cleave": {
    "ru": "рассечь",
@@ -8901,17 +9029,20 @@
    "charge": null,
    "grant": 0.792,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.3194
+    "grant": 0.3194,
+    "own": 0.346
    },
    "rarity": "unique",
    "effect": "opener on an unhurt victim with a slashing weapon: a heavy cut with a chance to kill outright",
    "note": "estimate: weaker than backstab (~4 x hit) + ~5% instakill; cond 0.5 slash weapon",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.748
   },
   "clumsiness": {
    "ru": "неуклюжесть",
@@ -8932,7 +9063,8 @@
    "rarity": "unique",
    "effect": "defensive skills -30 learned for 10 ticks",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "concentrate": {
    "ru": "сосредоточиться",
@@ -8950,17 +9082,20 @@
    "grant": 1.478,
    "src": {
     "worn": "rescaled",
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": 1.0855,
     "charge": null,
-    "grant": 0.7598
+    "grant": 0.7598,
+    "own": 0.7598
    },
    "rarity": "rare",
    "effect": "before a fight: hitroll/damroll +L/8, fightmaster group +L/15, for L/8+-1 ticks",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.497
   },
   "confiscate": {
    "ru": "конфисковать",
@@ -8973,17 +9108,20 @@
    "charge": null,
    "grant": 0.0,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.0
    },
    "rarity": "unique",
    "effect": "Ruler: confiscate a share of a player's inventory",
    "note": "clan law tool",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.0
   },
   "corrosion": {
    "ru": "коррозия",
@@ -9004,7 +9142,8 @@
    "rarity": "unique",
    "effect": "acid corrosion: an item's AC worse",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "counter": {
    "ru": "обратить атаку",
@@ -9020,17 +9159,20 @@
    "charge": null,
    "grant": 0.527,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.1649
+    "grant": 0.1649,
+    "own": 0.1949
    },
    "rarity": "rare",
    "effect": "when someone opens a fight on you, turns the opening blow back at them for double damage",
    "note": "estimate: only on a murder opener: mostly PvP",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.628
   },
   "cow calm": {
    "ru": "коровья невозмутимость",
@@ -9051,7 +9193,8 @@
    "rarity": "unique",
    "effect": "hitroll/damroll -L/10, calm",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "cow inspiration": {
    "ru": "коровье вдохновение",
@@ -9074,7 +9217,8 @@
    "rarity": "unique",
    "effect": "hitroll +L/10, saves -L/10 for 8+L ticks",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "cow lust": {
    "ru": "коровье бешенство",
@@ -9095,7 +9239,8 @@
    "rarity": "unique",
    "effect": "mad cow lust",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "creativity": {
    "ru": "жажда творить",
@@ -9118,7 +9263,8 @@
    "rarity": "unique",
    "effect": "thirst to create: enchants, sharpen and bless items work better",
    "note": "estimate: economy only",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "critical strike": {
    "ru": "критический удар",
@@ -9136,17 +9282,20 @@
    "charge": null,
    "grant": 2.91,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 2.7067
+    "grant": 2.7067,
+    "own": 2.7067
    },
    "rarity": "rare",
    "effect": "learned/10 % (+5 hasted, + level lead) of landed melee hits strike a vital point: +40..500% damage, may blind or stun",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 2.619
   },
   "cross block": {
    "ru": "скрестить клинки",
@@ -9165,17 +9314,20 @@
    "charge": null,
    "grant": 1.29,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.4429
+    "grant": 0.4429,
+    "own": 0.5758
    },
    "rarity": "unique",
    "effect": "with two weapons, catches a blow between the blades: learned/3 (samurai x1.5)",
    "note": "estimate: needs two weapons, cond 0.3",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.49
   },
   "crush": {
    "ru": "раздавить",
@@ -9188,17 +9340,20 @@
    "charge": null,
    "grant": 3.15,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 2.6732
+    "grant": 2.6732,
+    "own": 2.6732
    },
    "rarity": "unique",
    "effect": "body crush: damroll + dice(L, size x 2), knocks down (2.5 s)",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 2.705
   },
   "crusify": {
    "ru": "распятие",
@@ -9213,17 +9368,20 @@
    "charge": null,
    "grant": 0.236,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0374
+    "grant": 0.0374,
+    "own": 0.0405
    },
    "rarity": "unique",
    "effect": "anti-paladin corpse sacrifice ritual: the dark gods pay back mana",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.251
   },
   "curl": {
    "ru": "сворачиваться клубком",
@@ -9236,17 +9394,20 @@
    "charge": null,
    "grant": 0.164,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.026
+    "grant": 0.026,
+    "own": 0.026
    },
    "rarity": "unique",
    "effect": "felar curls up in sleep and heals a little better",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.164
   },
   "dagger": {
    "ru": "кинжал",
@@ -9273,17 +9434,20 @@
    "charge": null,
    "grant": 0.35,
    "src": {
-    "grant": "kit"
+    "grant": "kit",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.0
    },
    "rarity": "rare",
    "effect": "dagger proficiency",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.0
   },
   "deathblow": {
    "ru": "смертоносная сила",
@@ -9296,17 +9460,20 @@
    "charge": null,
    "grant": 1.368,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.574
+    "grant": 0.574,
+    "own": 0.574
    },
    "rarity": "unique",
    "effect": "learned/10 % of hits vs mobs (/8 magic mobs, /6 players) deal +33..67% (clan level 2)",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.49
   },
   "deforestation": {
    "ru": "обезлесение",
@@ -9327,7 +9494,8 @@
    "rarity": "unique",
    "effect": "destroyed trees in a room",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "demonic mantle": {
    "ru": "демоническая мантия",
@@ -9348,7 +9516,8 @@
    "rarity": "unique",
    "effect": "rainbow quest demon mantle",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "detect hide": {
    "ru": "замечать скрытое",
@@ -9365,17 +9534,20 @@
    "grant": 0.445,
    "src": {
     "worn": "rescaled",
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": 0.1964,
     "charge": null,
-    "grant": 0.1163
+    "grant": 0.1163,
+    "own": 0.1374
    },
    "rarity": "unique",
    "effect": "detect hidden creatures and exits",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.468
   },
   "diggings": {
    "ru": "раскопки",
@@ -9396,7 +9568,8 @@
    "rarity": "unique",
    "effect": "pits left by digging in a room",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "dirt kicking": {
    "ru": "бросок грязью",
@@ -9415,17 +9588,20 @@
    "charge": null,
    "grant": 0.939,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.5036
+    "grant": 0.5036,
+    "own": 0.8184
    },
    "rarity": "unique",
    "effect": "kicks dirt in the eyes: blind (hitroll -L/10+1) for the round, 1..L damage",
    "note": "blindness override 187 + 1..L damage, once per fight (locked while blind)",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.029
   },
   "disarm": {
    "ru": "обезоружить",
@@ -9446,17 +9622,20 @@
    "charge": null,
    "grant": 0.538,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.1715
+    "grant": 0.1715,
+    "own": 0.3716
    },
    "rarity": "rare",
    "effect": "knocks the enemy's weapon away: it hits weaker and parries worse",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.765
   },
   "dismiss": {
    "ru": "отстранение",
@@ -9469,17 +9648,20 @@
    "charge": null,
    "grant": 0.0,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.0
    },
    "rarity": "unique",
    "effect": "Ruler: dismiss another Ruler",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.0
   },
   "dodge": {
    "ru": "уворот",
@@ -9502,17 +9684,20 @@
    "charge": null,
    "grant": 1.477,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.7582
+    "grant": 0.7582,
+    "own": 2.464
    },
    "rarity": "unique",
    "effect": "dodges a melee blow: learned/2 base, +-dex/size/haste, agile +10, casters -10, costs moves",
    "note": "estimate: typical chance at 100% vs a mob",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 2.385
   },
   "dominate": {
    "ru": "доминировать",
@@ -9527,17 +9712,20 @@
    "charge": null,
    "grant": 3.046,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 2.2898
+    "grant": 2.2898,
+    "own": 2.7061
    },
    "rarity": "unique",
    "effect": "charms a creature by will (vampire): it follows and obeys",
    "note": "charm, like charm person",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 3.321
   },
   "double kick": {
    "ru": "двойной удар копытами",
@@ -9550,17 +9738,20 @@
    "charge": null,
    "grant": 0.758,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.3
+    "grant": 0.3,
+    "own": 0.3
    },
    "rarity": "unique",
    "effect": "centaur: a second hoof kick at kick/2 %",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.711
   },
   "dual backstab": {
    "ru": "двойной удар в спину",
@@ -9575,17 +9766,20 @@
    "charge": null,
    "grant": 0.262,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0477
+    "grant": 0.0477,
+    "own": 0.0516
    },
    "rarity": "unique",
    "effect": "a second backstab right after a landed one",
    "note": "needs backstab (thieves): cond 0.05 for a non-thief",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.231
   },
   "dwarkin mastery": {
    "ru": "мастерство Дворкина",
@@ -9608,7 +9802,8 @@
    "rarity": "unique",
    "effect": "Dwarkin tattoo gift: two chosen skills at +100 learned until the next day",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "endure": {
    "ru": "выносливость",
@@ -9624,17 +9819,20 @@
    "grant": 1.136,
    "src": {
     "worn": "rescaled",
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": 0.4278,
     "charge": null,
-    "grant": 0.2764
+    "grant": 0.2764,
+    "own": 0.2995
    },
    "rarity": "rare",
    "effect": "meditation against magic: saving spell -(L/20 + learned/20 + 1) for L/4 ticks",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.2
   },
   "enter card": {
    "ru": "войти в карту",
@@ -9647,17 +9845,20 @@
    "charge": null,
    "grant": 1.418,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.3573
+    "grant": 0.3573,
+    "own": 0.3573
    },
    "rarity": "unique",
    "effect": "reach the person on a card",
    "note": "estimate: travel to a char, half mist walk",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.418
   },
   "envenom": {
    "ru": "отравить",
@@ -9672,17 +9873,20 @@
    "charge": null,
    "grant": 0.707,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.2699
+    "grant": 0.2699,
+    "own": 0.2924
    },
    "rarity": "rare",
    "effect": "poisons a weapon, food or drink",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.705
   },
   "escape": {
    "ru": "побег",
@@ -9698,17 +9902,20 @@
    "charge": null,
    "grant": 1.494,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.5397
+    "grant": 0.5397,
+    "own": 0.5847
    },
    "rarity": "rare",
    "effect": "flees a fight in a chosen direction",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.513
   },
   "exotic": {
    "ru": "экзотическое оружие",
@@ -9721,17 +9928,20 @@
    "charge": null,
    "grant": 0.0,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.0
    },
    "rarity": "unique",
    "effect": "exotic weapon proficiency: everyone swings exotics at level x (int-17) %, a grant adds nothing",
    "note": "ExoticSkill learned comes from level+int, available() false",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.0
   },
   "eyes of the beast": {
    "ru": "глаза зверя",
@@ -9744,17 +9954,20 @@
    "charge": null,
    "grant": 0.4,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.2794
+    "grant": 0.2794,
+    "own": 0.2794
    },
    "rarity": "unique",
    "effect": "Nosferat: a rat beside a named target in this area (beyond it only the player on the page) shows its room and its exact health, mana and senses; alone, who walks above the drains of this area and who fights. City and inside rooms only",
    "note": "estimate: eyes of intrigue (0.27) plus the area report, the doc estimate 0.42; builder number (V6c), Kit ranks it in V11",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.4
   },
   "face tattoo": {
    "ru": "татуировка на лице",
@@ -9767,17 +9980,20 @@
    "charge": null,
    "grant": 0.164,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.026
+    "grant": 0.026,
+    "own": 0.026
    },
    "rarity": "unique",
    "effect": "tattoo the face",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.164
   },
   "fade": {
    "ru": "спрятаться",
@@ -9791,17 +10007,20 @@
    "grant": 1.484,
    "src": {
     "worn": "rescaled",
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": 1.2994,
     "charge": null,
-    "grant": 0.7696
+    "grant": 0.7696,
+    "own": 0.9095
    },
    "rarity": "rare",
    "effect": "hide even in daylight (Invaders)",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.5
   },
   "faery blessing": {
    "ru": "благословение фей",
@@ -9824,7 +10043,8 @@
    "rarity": "unique",
    "effect": "sanctuary and saves -10 for an hour (faerie ring quest)",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "fetch card": {
    "ru": "достать карту",
@@ -9837,17 +10057,20 @@
    "charge": null,
    "grant": 0.164,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.026
+    "grant": 0.026,
+    "own": 0.026
    },
    "rarity": "unique",
    "effect": "fetch a card from the deck",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.164
   },
   "fifth attack": {
    "ru": "пятая атака",
@@ -9862,17 +10085,20 @@
    "charge": null,
    "grant": 1.791,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 1.3855
+    "grant": 1.3855,
+    "own": 1.3855
    },
    "rarity": "unique",
    "effect": "one more 32% chance to strike each round (and an off-hand roll)",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.565
   },
   "find object": {
    "ru": "слухи",
@@ -9887,17 +10113,20 @@
    "charge": null,
    "grant": 0.263,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.06
+    "grant": 0.06,
+    "own": 0.065
    },
    "rarity": "unique",
    "effect": "bribe a town local to learn where an item lies (gold per level)",
    "note": "estimate: like locate object QoL",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.266
   },
   "fine": {
    "ru": "штраф",
@@ -9910,17 +10139,20 @@
    "charge": null,
    "grant": 0.0,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.0
    },
    "rarity": "unique",
    "effect": "Ruler: fine a player",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.0
   },
   "flail": {
    "ru": "цеп",
@@ -9939,17 +10171,20 @@
    "charge": null,
    "grant": 0.0,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.0
    },
    "rarity": "rare",
    "effect": "flail proficiency",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.0
   },
   "flaming stone": {
    "ru": "обжигающий камень",
@@ -9962,17 +10197,20 @@
    "charge": null,
    "grant": 0.232,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0422
+    "grant": 0.0422,
+    "own": 0.0422
    },
    "rarity": "unique",
    "effect": "fire giant stones burn on hit",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.189
   },
   "forest fighting": {
    "ru": "лесной бой",
@@ -9987,17 +10225,20 @@
    "charge": null,
    "grant": 1.77,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 1.338
+    "grant": 1.338,
+    "own": 1.4495
    },
    "rarity": "rare",
    "effect": "in nature rooms: extra attacks at the end of the round (100%, then /3), better defenses",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.596
   },
   "fourth attack": {
    "ru": "четвертая атака",
@@ -10012,17 +10253,20 @@
    "charge": null,
    "grant": 1.744,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 1.279
+    "grant": 1.279,
+    "own": 1.3855
    },
    "rarity": "rare",
    "effect": "one more 32% chance to strike each round (and an off-hand roll)",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.565
   },
   "freezing stone": {
    "ru": "обмораживающий камень",
@@ -10035,17 +10279,20 @@
    "charge": null,
    "grant": 0.232,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0422
+    "grant": 0.0422,
+    "own": 0.0422
    },
    "rarity": "unique",
    "effect": "frost giant stones freeze and weaken on hit",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.189
   },
   "frostbite": {
    "ru": "укус зимы",
@@ -10066,7 +10313,8 @@
    "rarity": "unique",
    "effect": "frostbite and weakness",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "fudoshin": {
    "ru": "фудосин",
@@ -10081,17 +10329,20 @@
    "charge": null,
    "grant": 0.783,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.1998
+    "grant": 0.1998,
+    "own": 0.2165
    },
    "rarity": "unique",
    "effect": "below half hp, ordinary weapon blows hit up to 20% harder (at 10% hp)",
    "note": "estimate: ~+8% damage while below half, ~1/4 of fight time",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.821
   },
   "golden eye": {
    "ru": "глаз-алмаз",
@@ -10106,17 +10357,20 @@
    "charge": null,
    "grant": 0.228,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.036
+    "grant": 0.036,
+    "own": 0.039
    },
    "rarity": "rare",
    "effect": "tells lock pickability and which key fits",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.247
   },
   "grab": {
    "ru": "захват",
@@ -10132,17 +10386,20 @@
    "charge": null,
    "grant": 1.142,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.9094
+    "grant": 0.9094,
+    "own": 1.0748
    },
    "rarity": "unique",
    "effect": "throw over shoulder: damroll/2 + dice(L/2, str-20), 1 s lag",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.197
   },
   "gratitude": {
    "ru": "благодарность",
@@ -10163,7 +10420,8 @@
    "rarity": "unique",
    "effect": "gratitude for a request",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "grave": {
    "ru": "копание могилы",
@@ -10178,17 +10436,20 @@
    "charge": null,
    "grant": 0.259,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.054
+    "grant": 0.054,
+    "own": 0.0585
    },
    "rarity": "unique",
    "effect": "vampire hides underground from enemies and sunlight, regaining strength faster",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.262
   },
   "green arrow": {
    "ru": "зеленая стрела",
@@ -10203,17 +10464,20 @@
    "charge": null,
    "grant": 0.281,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.09
+    "grant": 0.09,
+    "own": 0.0975
    },
    "rarity": "unique",
    "effect": "craft poisoned arrows: a hit poisons and weakens",
    "note": "estimate: ammo craft",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.286
   },
   "grip": {
    "ru": "хватка",
@@ -10229,17 +10493,20 @@
    "charge": null,
    "grant": 0.453,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0825
+    "grant": 0.0825,
+    "own": 0.0975
    },
    "rarity": "rare",
    "effect": "firm grip that resists disarm and weapon cleave",
    "note": "estimate: counters disarm (132 PvP)",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.436
   },
   "guard": {
    "ru": "охранять",
@@ -10252,17 +10519,20 @@
    "charge": null,
    "grant": 0.5,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0975
+    "grant": 0.0975,
+    "own": 0.0975
    },
    "rarity": "unique",
    "effect": "Knight guards a groupmate, taking the attacks meant for him",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.436
   },
   "guard call": {
    "ru": "стража",
@@ -10275,17 +10545,20 @@
    "charge": null,
    "grant": 3.313,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 2.7061
+    "grant": 2.7061,
+    "own": 2.7061
    },
    "rarity": "unique",
    "effect": "summons two city guards, kept a week, fully equippable",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 3.321
   },
   "haggle": {
    "ru": "торговля",
@@ -10310,17 +10583,20 @@
    "charge": null,
    "grant": 0.038,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.006
+    "grant": 0.006,
+    "own": 0.039
    },
    "rarity": "unique",
    "effect": "better shop prices when buying and selling",
    "note": "estimate: economy",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.247
   },
   "hand block": {
    "ru": "блок руками",
@@ -10335,17 +10611,20 @@
    "charge": null,
    "grant": 0.66,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.1734
+    "grant": 0.1734,
+    "own": 0.1878
    },
    "rarity": "unique",
    "effect": "with empty hands, blocks blows with the hands: learned/3 (ninja learned/2)",
    "note": "estimate: empty hands only, cond 0.1",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.673
   },
   "hand to hand": {
    "ru": "рукопашный бой",
@@ -10372,17 +10651,20 @@
    "charge": null,
    "grant": 0.0,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.0
    },
    "rarity": "unique",
    "effect": "bare-hand fighting proficiency",
    "note": "native to every profession at L1",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.0
   },
   "hara kiri": {
    "ru": "харакири",
@@ -10397,17 +10679,20 @@
    "charge": null,
    "grant": 0.0,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.0
    },
    "rarity": "rare",
    "effect": "ritual suicide that clears samurai shame",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.0
   },
   "hazukure": {
    "ru": "хадзукурэ",
@@ -10428,7 +10713,8 @@
    "rarity": "unique",
    "effect": "samurai shame after fleeing: combat arts off and his skills fumble until hara kiri",
    "note": "a penalty state, not a gain",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "heat": {
    "ru": "пожар",
@@ -10449,7 +10735,8 @@
    "rarity": "unique",
    "effect": "room on fire",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "herbs": {
    "ru": "травы",
@@ -10467,17 +10754,20 @@
    "charge": null,
    "grant": 0.5,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.099
+    "grant": 0.099,
+    "own": 0.1429
    },
    "rarity": "unique",
    "effect": "finds local herbs that heal and, for nature casters, cure poison/disease/blindness",
    "note": "estimate: heal at will out of combat, like refresh/cure QoL",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.586
   },
   "hide": {
    "ru": "укрыться",
@@ -10494,17 +10784,20 @@
    "grant": 0.231,
    "src": {
     "worn": "rescaled",
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": 0.078,
     "charge": null,
-    "grant": 0.0462
+    "grant": 0.0462,
+    "own": 0.0546
    },
    "rarity": "rare",
    "effect": "hides in shadows: unseen until you act",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.275
   },
   "holy attack": {
    "ru": "священная атака",
@@ -10517,17 +10810,20 @@
    "charge": null,
    "grant": 1.477,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.7577
+    "grant": 0.7577,
+    "own": 0.7577
    },
    "rarity": "unique",
    "effect": "a good striker's blows on an evil foe: +50% at learned %",
    "note": "estimate: good char x evil victim ~0.14 of hits",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.497
   },
   "holy craft": {
    "ru": "священное искусство",
@@ -10540,17 +10836,20 @@
    "charge": null,
    "grant": 0.5,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.1268
+    "grant": 0.1268,
+    "own": 0.1268
    },
    "rarity": "unique",
    "effect": "good caster vs evil victim: spells harder to resist",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.567
   },
   "holy remedy": {
    "ru": "священное лекарство",
@@ -10563,17 +10862,20 @@
    "charge": null,
    "grant": 0.413,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0752
+    "grant": 0.0752,
+    "own": 0.0752
    },
    "rarity": "unique",
    "effect": "healing and curing prayers sometimes cast as if higher level",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.337
   },
   "hunger": {
    "ru": "голод",
@@ -10594,7 +10896,8 @@
    "rarity": "unique",
    "effect": "hunger: saps strength and slows",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "iaido": {
    "ru": "иайдо",
@@ -10609,17 +10912,20 @@
    "charge": null,
    "grant": 0.5,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.1479
+    "grant": 0.1479,
+    "own": 0.1602
    },
    "rarity": "unique",
    "effect": "when someone opens a fight on you with a sword in hand: 2/3 chance the first blow never lands and you cut back hard",
    "note": "estimate: one avoided hit + a heavy cut per engagement; cond 0.4 sword",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.6
   },
   "improved benediction": {
    "ru": "улучшенное благословение",
@@ -10634,17 +10940,20 @@
    "charge": null,
    "grant": 0.368,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0669
+    "grant": 0.0669,
+    "own": 0.0725
    },
    "rarity": "unique",
    "effect": "strengthens the paladin's prayers and blessings",
    "note": "estimate: spell-level style bonus on benedictions",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.324
   },
   "improved maladiction": {
    "ru": "улучшенное проклятие",
@@ -10660,17 +10969,20 @@
    "charge": null,
    "grant": 0.379,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.069
+    "grant": 0.069,
+    "own": 0.0815
    },
    "rarity": "unique",
    "effect": "strengthens your curses (and the spectral blade's)",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.365
   },
   "incandescent": {
    "ru": "накал",
@@ -10691,7 +11003,8 @@
    "rarity": "unique",
    "effect": "red-hot item hurts its owner",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "incite the mob": {
    "ru": "натравить толпу",
@@ -10704,17 +11017,20 @@
    "charge": null,
    "grant": 0.357,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.065
+    "grant": 0.065,
+    "own": 0.065
    },
    "rarity": "unique",
    "effect": "Battlerager priest: the zone's guards run to attack a branded sorcerer",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.291
   },
   "jail": {
    "ru": "тюрьма",
@@ -10727,17 +11043,20 @@
    "charge": null,
    "grant": 0.0,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.0
    },
    "rarity": "unique",
    "effect": "Ruler: set a jail sentence",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.0
   },
   "jeweler": {
    "ru": "мастерство ювелира",
@@ -10750,17 +11069,20 @@
    "charge": null,
    "grant": 0.266,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.065
+    "grant": 0.065,
+    "own": 0.065
    },
    "rarity": "unique",
    "effect": "jeweler craft skill: drill sockets",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.266
   },
   "joker": {
    "ru": "джокер",
@@ -10773,17 +11095,20 @@
    "charge": null,
    "grant": 0.573,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.1916
+    "grant": 0.1916,
+    "own": 0.1916
    },
    "rarity": "unique",
    "effect": "a deadly joke can kill the victim with one blow",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.625
   },
   "judge": {
    "ru": "судить",
@@ -10796,17 +11121,20 @@
    "charge": null,
    "grant": 0.0,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.0
    },
    "rarity": "unique",
    "effect": "Ruler: read and change a player's lawfulness",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.0
   },
   "kaeshi": {
    "ru": "каэси",
@@ -10821,17 +11149,20 @@
    "charge": null,
    "grant": 0.405,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0959
+    "grant": 0.0959,
+    "own": 0.1039
    },
    "rarity": "unique",
    "effect": "after a parry with a sword or dagger, a free return cut (learned/10 %, at most one per 3 s)",
    "note": "estimate: ~0.4 parries a round x 10%",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.389
   },
   "katana": {
    "ru": "катана",
@@ -10846,17 +11177,20 @@
    "charge": null,
    "grant": 0.266,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.065
+    "grant": 0.065,
+    "own": 0.065
    },
    "rarity": "unique",
    "effect": "samurai forges his own katana (a unique soul sword), long cooldown",
    "note": "estimate: needs the samurai bond to matter",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.266
   },
   "key forgery": {
    "ru": "подделка ключей",
@@ -10871,17 +11205,20 @@
    "charge": null,
    "grant": 0.263,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.06
+    "grant": 0.06,
+    "own": 0.065
    },
    "rarity": "unique",
    "effect": "forges a lockpick for a given lock from a blank",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.266
   },
   "kick": {
    "ru": "пинок",
@@ -10908,17 +11245,20 @@
    "charge": null,
    "grant": 0.0,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.6
    },
    "rarity": "unique",
    "effect": "kick: damroll/2 + dice(L/2, size/2), extra with hooves or bare feet",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.9
   },
   "kind cognition": {
    "ru": "познание Кинд",
@@ -10941,7 +11281,8 @@
    "rarity": "unique",
    "effect": "Kind tattoo gift: spell level +2",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "knife": {
    "ru": "пырнуть ножом",
@@ -10956,17 +11297,20 @@
    "charge": null,
    "grant": 0.5,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0993
+    "grant": 0.0993,
+    "own": 0.1076
    },
    "rarity": "unique",
    "effect": "stab a victim who is not fighting yet with a knife or dagger: a hit stronger than a normal blow",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.481
   },
   "lance": {
    "ru": "пика",
@@ -10979,17 +11323,20 @@
    "charge": null,
    "grant": 0.0,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.0
    },
    "rarity": "unique",
    "effect": "lance proficiency and the mounted joust",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.0
   },
   "lash": {
    "ru": "хлестать",
@@ -11008,17 +11355,20 @@
    "charge": null,
    "grant": 0.53,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.1664
+    "grant": 0.1664,
+    "own": 0.2704
    },
    "rarity": "unique",
    "effect": "whip lash: extra damage and a chance to trip",
    "note": "estimate: whip only, cond 0.15",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.688
   },
   "lay hands": {
    "ru": "наложение рук",
@@ -11033,17 +11383,20 @@
    "charge": null,
    "grant": 0.5,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.1221
+    "grant": 0.1221,
+    "own": 0.1587
    },
    "rarity": "unique",
    "effect": "paladin heals someone by laying on hands",
    "note": "estimate: heal per cooldown, like aid",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.599
   },
   "leadership": {
    "ru": "лидерство",
@@ -11062,17 +11415,20 @@
    "charge": null,
    "grant": 0.275,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.08
+    "grant": 0.08,
+    "own": 0.1299
    },
    "rarity": "common",
    "effect": "group xp +25% while you lead 2+ players",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.306
   },
   "leo vigilance": {
    "ru": "бдительность Лео",
@@ -11095,7 +11451,8 @@
    "rarity": "unique",
    "effect": "Leo tattoo gift: detect fade or improved invis",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "lion call": {
    "ru": "львы",
@@ -11111,17 +11468,20 @@
    "charge": null,
    "grant": 2.826,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 2.0983
+    "grant": 2.0983,
+    "own": 2.2732
    },
    "rarity": "unique",
    "effect": "summons two lions in the wild (as bear call)",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 3.054
   },
   "lloth snare": {
    "ru": "тенета Ллот",
@@ -11142,7 +11502,8 @@
    "rarity": "unique",
    "effect": "Lloth web snare",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "lore": {
    "ru": "легенды",
@@ -11164,17 +11525,20 @@
    "charge": null,
    "grant": 0.257,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.05
+    "grant": 0.05,
+    "own": 0.1299
    },
    "rarity": "rare",
    "effect": "identify an item from myths and legends",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.306
   },
   "mace": {
    "ru": "булава",
@@ -11195,17 +11559,20 @@
    "charge": null,
    "grant": 0.22,
    "src": {
-    "grant": "kit"
+    "grant": "kit",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.8409
    },
    "rarity": "rare",
    "effect": "mace proficiency",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.5
   },
   "make arrow": {
    "ru": "изготовление стрел",
@@ -11220,17 +11587,20 @@
    "charge": null,
    "grant": 0.265,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.063
+    "grant": 0.063,
+    "own": 0.0682
    },
    "rarity": "unique",
    "effect": "craft arrows for a bow",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.268
   },
   "make bow": {
    "ru": "изготовление лука",
@@ -11245,17 +11615,20 @@
    "charge": null,
    "grant": 0.265,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.063
+    "grant": 0.063,
+    "own": 0.0682
    },
    "rarity": "unique",
    "effect": "craft a bow in a wood",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.268
   },
   "manacles": {
    "ru": "кандалы",
@@ -11268,17 +11641,20 @@
    "charge": null,
    "grant": 0.0,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.0
    },
    "rarity": "unique",
    "effect": "Ruler: manacle a criminal",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.0
   },
   "mastering bow": {
    "ru": "мастер стрельбы",
@@ -11293,17 +11669,20 @@
    "charge": null,
    "grant": 0.718,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.2761
+    "grant": 0.2761,
+    "own": 0.2761
    },
    "rarity": "rare",
    "effect": "bow damage up and shot modes (headshot blind/stun, leg slow, rapid fire)",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.692
   },
   "mastering pound": {
    "ru": "мастерство рукопашного боя",
@@ -11318,17 +11697,20 @@
    "charge": null,
    "grant": 1.22,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.3247
+    "grant": 0.3247,
+    "own": 0.3247
    },
    "rarity": "unique",
    "effect": "bare-hand blows hit much harder and can stun or paralyse",
    "note": "estimate: bare hands only, cond 0.1",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.315
   },
   "mastering spell": {
    "ru": "мастерство заклинателя",
@@ -11341,17 +11723,20 @@
    "charge": null,
    "grant": 1.33,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.5104
+    "grant": 0.5104,
+    "own": 0.5104
    },
    "rarity": "rare",
    "effect": "+2.5 spell levels on average (Shalafi)",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.488
   },
   "mastering staff": {
    "ru": "мастерство посоха",
@@ -11364,17 +11749,20 @@
    "charge": null,
    "grant": 1.509,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.8118
+    "grant": 0.8118,
+    "own": 0.8118
    },
    "rarity": "unique",
    "effect": "staff blows +25% at learned %, and ~1 hit in 20 casts the imbued staff's offensive spell",
    "note": "estimate: staff wielders, cond 0.3",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.499
   },
   "mastering sword": {
    "ru": "мастерство катаны",
@@ -11389,17 +11777,20 @@
    "charge": null,
    "grant": 1.11,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.2706
+    "grant": 0.2706,
+    "own": 0.2706
    },
    "rarity": "unique",
    "effect": "katana blows +50% at 100% (only the samurai's katana)",
    "note": "katana-only, cond 0.05",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.068
   },
   "mental attack": {
    "ru": "ментальная атака",
@@ -11420,7 +11811,8 @@
    "rarity": "unique",
    "effect": "Shalafi mental attack marker",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "misogi": {
    "ru": "мисоги",
@@ -11436,17 +11828,20 @@
    "grant": 1.227,
    "src": {
     "worn": "rescaled",
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": 0.8936,
     "charge": null,
-    "grant": 0.3358
+    "grant": 0.3358,
+    "own": 0.3638
    },
    "rarity": "unique",
    "effect": "purification trance by water: heal_gain and mana_gain +400 for 5+L/10 ticks, but hp/mana/move drop to 1",
    "note": "estimate: worn: the +400 regen holds only in the sleeping trance, ~0.3 of the time; grant: a 10-tick rest from 1 hp, a fast full refill between fights, est 40 points",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.483
   },
   "mortal strike": {
    "ru": "смертельный удар",
@@ -11459,17 +11854,20 @@
    "charge": null,
    "grant": 0.507,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.1533
+    "grant": 0.1533,
+    "own": 0.1533
    },
    "rarity": "unique",
    "effect": "your opening blow kills outright at 1 + learned/30 % (+ level lead / 2)",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.595
   },
   "nerve": {
    "ru": "нервы",
@@ -11484,17 +11882,20 @@
    "charge": null,
    "grant": 0.437,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0796
+    "grant": 0.0796,
+    "own": 0.0862
    },
    "rarity": "rare",
    "effect": "presses a nerve: victim str -(L/20 + learned/20 + 1) for L/20 ticks, boosts hand-to-hand stuns",
    "note": "estimate: weak debuff like confuse 75",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.386
   },
   "nicotine rush": {
    "ru": "никотиновый приход",
@@ -11517,7 +11918,8 @@
    "rarity": "unique",
    "effect": "one random sense (invis, hidden, imp invis, acute vision or fade) for L/30 ticks",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "nofate development": {
    "ru": "разработка НоФейт",
@@ -11538,7 +11940,8 @@
    "rarity": "unique",
    "effect": "NoFate tattoo cooldown",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "panthers": {
    "ru": "пантеры",
@@ -11551,17 +11954,20 @@
    "charge": null,
    "grant": 3.313,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 2.7061
+    "grant": 2.7061,
+    "own": 2.7061
    },
    "rarity": "unique",
    "effect": "summons two panthers that rip bellies, strength by clan rank",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 3.321
   },
   "parry": {
    "ru": "парирование",
@@ -11584,17 +11990,20 @@
    "charge": null,
    "grant": 1.552,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.8848
+    "grant": 0.8848,
+    "own": 2.8755
    },
    "rarity": "rare",
    "effect": "parries a melee blow with the weapon: 60% base at 100%, weapon and profile factors",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 2.783
   },
   "peek": {
    "ru": "подглядывание",
@@ -11609,17 +12018,20 @@
    "charge": null,
    "grant": 0.152,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.024
+    "grant": 0.024,
+    "own": 0.026
    },
    "rarity": "unique",
    "effect": "look into a victim's inventory",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.164
   },
   "peek card": {
    "ru": "заглянуть в карту",
@@ -11632,17 +12044,20 @@
    "charge": null,
    "grant": 0.26,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0552
+    "grant": 0.0552,
+    "own": 0.0552
    },
    "rarity": "unique",
    "effect": "locate the person on a card",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.26
   },
   "perception": {
    "ru": "восприимчивость",
@@ -11660,17 +12075,20 @@
    "charge": null,
    "grant": 0.171,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.027
+    "grant": 0.027,
+    "own": 0.039
    },
    "rarity": "rare",
    "effect": "senses hidden exits and spots traps",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.247
   },
   "perfume": {
    "ru": "благоухание",
@@ -11691,7 +12109,8 @@
    "rarity": "unique",
    "effect": "perfume smell",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "pick lock": {
    "ru": "взлом замка",
@@ -11706,17 +12125,20 @@
    "charge": null,
    "grant": 0.3,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.1199
+    "grant": 0.1199,
+    "own": 0.1299
    },
    "rarity": "rare",
    "effect": "picks locks with a lockpick",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.306
   },
   "pneumatic post": {
    "ru": "пневмопочта",
@@ -11729,17 +12151,20 @@
    "charge": null,
    "grant": 0.164,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.026
+    "grant": 0.026,
+    "own": 0.026
    },
    "rarity": "unique",
    "effect": "Artificer capsule mail through brass pipes",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.164
   },
   "poison smoke": {
    "ru": "ядовитый дым",
@@ -11754,17 +12179,20 @@
    "charge": null,
    "grant": 0.632,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.2263
+    "grant": 0.2263,
+    "own": 0.2452
    },
    "rarity": "unique",
    "effect": "room cloud of poison on every non-group enemy that fails a save",
    "note": "estimate: poison 120 per target, once per fight",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.668
   },
   "polearm": {
    "ru": "алебарда",
@@ -11781,17 +12209,20 @@
    "charge": null,
    "grant": 1.269,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.4069
+    "grant": 0.4069,
+    "own": 1.5642
    },
    "rarity": "rare",
    "effect": "polearm proficiency",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.653
   },
   "poured liquid": {
    "ru": "вылитая жидкость",
@@ -11812,7 +12243,8 @@
    "rarity": "unique",
    "effect": "liquid poured on you",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "pull card": {
    "ru": "вытянуть из карты",
@@ -11825,17 +12257,20 @@
    "charge": null,
    "grant": 0.306,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.1299
+    "grant": 0.1299,
+    "own": 0.1299
    },
    "rarity": "unique",
    "effect": "pull the person on a card to you",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.306
   },
   "push": {
    "ru": "выталкивание",
@@ -11850,17 +12285,20 @@
    "charge": null,
    "grant": 0.5,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.091
+    "grant": 0.091,
+    "own": 0.091
    },
    "rarity": "unique",
    "effect": "pushes a victim out of the room in a direction",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.407
   },
   "rainbow shield": {
    "ru": "радужный щит",
@@ -11881,7 +12319,8 @@
    "rarity": "unique",
    "effect": "birthday/rainbow quest shield",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "rear kick": {
    "ru": "удар задними копытами",
@@ -11894,17 +12333,20 @@
    "charge": null,
    "grant": 0.357,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.065
+    "grant": 0.065,
+    "own": 0.065
    },
    "rarity": "unique",
    "effect": "centaur kicks those who sneak up behind (strangle, blackjack, touch)",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.291
   },
   "recall": {
    "ru": "возврат",
@@ -11931,17 +12373,20 @@
    "charge": null,
    "grant": 0.0,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.0
    },
    "rarity": "unique",
    "effect": "prays to be taken home (half the moves)",
    "note": "native to every profession at L1",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.0
   },
   "red arrow": {
    "ru": "красная стрела",
@@ -11956,17 +12401,20 @@
    "charge": null,
    "grant": 0.281,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.09
+    "grant": 0.09,
+    "own": 0.0975
    },
    "rarity": "unique",
    "effect": "craft fire arrows: blind and ignite gear",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.286
   },
   "remove tattoo": {
    "ru": "вывести татуировку",
@@ -11979,17 +12427,20 @@
    "charge": null,
    "grant": 0.164,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.026
+    "grant": 0.026,
+    "own": 0.026
    },
    "rarity": "unique",
    "effect": "remove a tattoo",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.164
   },
   "rescue": {
    "ru": "спасти",
@@ -12007,17 +12458,20 @@
    "charge": null,
    "grant": 0.371,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0675
+    "grant": 0.0675,
+    "own": 0.0975
    },
    "rarity": "unique",
    "effect": "pulls a groupmate out of a fight and takes the hits",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.436
   },
   "resistance": {
    "ru": "сопротивляемость",
@@ -12031,17 +12485,20 @@
    "grant": 1.61,
    "src": {
     "worn": "rescaled",
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": 1.4055,
     "charge": null,
-    "grant": 0.9839
+    "grant": 0.9839,
+    "own": 0.9839
    },
    "rarity": "unique",
    "effect": "damage from weapons, prayers and dragon breath -40% for L/6 ticks",
    "note": "estimate: -40% (0.8 of sanctuary halving) on the physical ~83% of incoming damage (1 - opp_active_share)",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.5
   },
   "sacrifice": {
    "ru": "жертвоприношение",
@@ -12062,7 +12519,8 @@
    "rarity": "unique",
    "effect": "corpse sacrifice marker",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "sconce": {
    "ru": "канделябр",
@@ -12075,17 +12533,20 @@
    "charge": null,
    "grant": 0.5,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.1437
+    "grant": 0.1437,
+    "own": 0.1437
    },
    "rarity": "unique",
    "effect": "stuns the victim with a sconce to the head",
    "note": "estimate: sleep-like knockout 150",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.587
   },
   "scrolls": {
    "ru": "свитки",
@@ -12109,17 +12570,20 @@
    "charge": null,
    "grant": 0.057,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.009
+    "grant": 0.009,
+    "own": 0.039
    },
    "rarity": "unique",
    "effect": "read magic scrolls",
    "note": "estimate: opens scroll use",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.247
   },
   "search stones": {
    "ru": "искать камни",
@@ -12132,17 +12596,20 @@
    "charge": null,
    "grant": 0.164,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.026
+    "grant": 0.026,
+    "own": 0.026
    },
    "rarity": "unique",
    "effect": "find throwing stones underfoot",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.164
   },
   "second attack": {
    "ru": "вторая атака",
@@ -12169,17 +12636,20 @@
    "charge": null,
    "grant": 0.0,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 2.1216
    },
    "rarity": "unique",
    "effect": "one more 49% chance to strike each round (and an off-hand roll)",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 2.053
   },
   "second weapon": {
    "ru": "второе оружие",
@@ -12199,17 +12669,20 @@
    "charge": null,
    "grant": 1.694,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 1.1657
+    "grant": 1.1657,
+    "own": 2.1649
    },
    "rarity": "rare",
    "effect": "wield a second weapon: an off-hand blow each round and with every extra attack",
    "note": "estimate: ~0.7 off-hand hits a round at off-hand weight ~0.7",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 2.095
   },
   "second wind": {
    "ru": "второе дыхание",
@@ -12222,17 +12695,20 @@
    "charge": null,
    "grant": 0.856,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.3573
+    "grant": 0.3573,
+    "own": 0.3573
    },
    "rarity": "unique",
    "effect": "Battlerager below 1/5 hp: some health and all moves come back at once",
    "note": "estimate: like the proposed second wind heal",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.757
   },
   "sense life": {
    "ru": "чувствовать жизнь",
@@ -12249,17 +12725,20 @@
    "grant": 0.203,
    "src": {
     "worn": "rescaled",
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": 0.068,
     "charge": null,
-    "grant": 0.0403
+    "grant": 0.0403,
+    "own": 0.0476
    },
    "rarity": "unique",
    "effect": "sense life forms even in darkness",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.24
   },
   "set amazon": {
    "ru": "амазонка",
@@ -12282,7 +12761,8 @@
    "rarity": "unique",
    "effect": "amazon set bonus: hit +30, hitroll +4, damroll +2, dex +2, haste, fightmaster level +3",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "set ashigaru": {
    "ru": "асигару",
@@ -12305,7 +12785,8 @@
    "rarity": "unique",
    "effect": "ashigaru set bonus: hitroll/damroll +L/20, res bash, regeneration, swim",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "set berserker": {
    "ru": "ярость берсерка",
@@ -12328,7 +12809,8 @@
    "rarity": "unique",
    "effect": "berserker set bonus: hit +60, hitroll +6, damroll +4, str +2, regeneration",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "set bulwark": {
    "ru": "бастион",
@@ -12351,7 +12833,8 @@
    "rarity": "unique",
    "effect": "bulwark set bonus: hit +80, res weapon, con +3, sanctuary, saves -5",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "set davy jones": {
    "ru": "награда Дэви Джонса",
@@ -12374,7 +12857,8 @@
    "rarity": "unique",
    "effect": "davy jones set bonus: hitroll +11, damroll +5, hit +250, mana +100, move +100, ac -100, saving_spell -30, dex +4, int +2, wis +2, con +2, cha +3",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "set defender": {
    "ru": "защитник",
@@ -12397,7 +12881,8 @@
    "rarity": "unique",
    "effect": "defender set bonus: hit +120, ac -250, con +2, res energy, res sound, defensive level +3",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "set fathers": {
    "ru": "отцовское наследство",
@@ -12420,7 +12905,8 @@
    "rarity": "unique",
    "effect": "fathers set bonus: hit +20, hitroll +1, damroll +1, saves -1",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "set gloomstalker": {
    "ru": "охотник мрака",
@@ -12443,7 +12929,8 @@
    "rarity": "unique",
    "effect": "gloomstalker set bonus: hit +20, hitroll +3, damroll +10, dex +3, camouflage, infrared",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "set grove warden": {
    "ru": "страж рощи",
@@ -12466,7 +12953,8 @@
    "rarity": "unique",
    "effect": "grove warden set bonus: hit +100, haste, regeneration, hitroll +5, res negative, res light, damroll +5, dex +3, str +2, saves -8",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "set hoplite": {
    "ru": "гоплит",
@@ -12489,7 +12977,8 @@
    "rarity": "unique",
    "effect": "hoplite set bonus: hitroll +10, haste",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "set master scout": {
    "ru": "мастер камуфляжа",
@@ -12512,7 +13001,8 @@
    "rarity": "unique",
    "effect": "master scout set bonus: no bonus of its own (behaviors/set master scout: eqset.equip only)",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "set master thief": {
    "ru": "мастер воровства",
@@ -12535,7 +13025,8 @@
    "rarity": "unique",
    "effect": "master thief set bonus: hitroll +6, damroll +4, hit +50, move +200, dex +5",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "set morris dancer": {
    "ru": "танцор морриса",
@@ -12558,7 +13049,8 @@
    "rarity": "unique",
    "effect": "morris dancer set bonus: hitroll +4, damroll +6, hit +30, mana +40, cha +5",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "set myrmidon": {
    "ru": "мирмидонянин",
@@ -12581,7 +13073,8 @@
    "rarity": "unique",
    "effect": "myrmidon set bonus: str +1, int +1, wis +1, dex +1, con +1, ac -30, saves -3",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "set myrvale noriva": {
    "ru": "мирвейл Норива",
@@ -12604,7 +13097,8 @@
    "rarity": "unique",
    "effect": "myrvale noriva set bonus: slevel +4, res weapon, res spell, hit +75, regeneration, saves -10, beats -5",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "set pixie": {
    "ru": "доспехи пикси",
@@ -12627,7 +13121,8 @@
    "rarity": "unique",
    "effect": "pixie set bonus: dex +4, haste, infrared, flying, int +4, wis +4, str -4, con -4, hitroll +14, damroll +14, mana +77, saves -20",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "set secret of sidhe": {
    "ru": "секрет Сидхов",
@@ -12650,7 +13145,8 @@
    "rarity": "unique",
    "effect": "secret of sidhe set bonus: hitroll +10, damroll +20, hp +150, protection from the other align, res iron, vuln holy/negative",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "set shevale reykaris": {
    "ru": "шивейл Рейкарис",
@@ -12673,7 +13169,8 @@
    "rarity": "unique",
    "effect": "shevale reykaris set bonus: slevel +4, res weapon, res spell, hit +75, saves -10, beats -5",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "set travellers joy": {
    "ru": "отрада путешественника",
@@ -12696,7 +13193,8 @@
    "rarity": "unique",
    "effect": "travellers joy set bonus: hitroll +8, damroll +12, hit +35, dex +2, str +2, con +2",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "set undying chieftain": {
    "ru": "бессмертный вождь",
@@ -12719,7 +13217,8 @@
    "rarity": "unique",
    "effect": "undying chieftain set bonus: damroll +8, str +3, regeneration",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "set white dove": {
    "ru": "танцы в джинсах",
@@ -12742,7 +13241,8 @@
    "rarity": "unique",
    "effect": "white dove set bonus: hit +20, move +60, cha +3, saves -2",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "set wood nymph": {
    "ru": "оберег древесных нимф",
@@ -12765,7 +13265,8 @@
    "rarity": "unique",
    "effect": "wood nymph set bonus: saves -10, flying",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "set wooden soldier": {
    "ru": "деревянный солдат",
@@ -12788,7 +13289,8 @@
    "rarity": "unique",
    "effect": "wooden soldier set bonus: hit +80, res charm, hitroll +4, damroll +3, str +1, con +1, saves -4",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "settraps": {
    "ru": "ловушка",
@@ -12804,17 +13306,20 @@
    "charge": null,
    "grant": 0.5,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.091
+    "grant": 0.091,
+    "own": 0.091
    },
    "rarity": "unique",
    "effect": "sets a poisoned dart trap in a room for enemies in PK range or mobs that follow you",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.407
   },
   "shadow shroud": {
    "ru": "призрачный покров",
@@ -12837,7 +13342,8 @@
    "rarity": "unique",
    "effect": "Invader cloak secret: softens every blow from good attackers",
    "note": "estimate: cast with shadow cloak only",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "shapeshift": {
    "ru": "перекинуться",
@@ -12852,17 +13358,20 @@
    "charge": null,
    "grant": 0.585,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.1987
+    "grant": 0.1987,
+    "own": 0.2349
    },
    "rarity": "unique",
    "effect": "druid takes a sacred animal form (bear/lizard/wolverine) during a channel, 3 times a day",
    "note": "estimate: druid-only forms",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.66
   },
   "sharp claws": {
    "ru": "острые когти",
@@ -12875,17 +13384,20 @@
    "charge": null,
    "grant": 0,
    "src": {
-    "grant": "kit"
+    "grant": "kit",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.0
    },
    "rarity": "unique",
    "effect": "felar bare-handed plain swings sometimes rake with claws (slash) instead of punching",
    "note": "Kit: priced at 0",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.0
   },
   "shield block": {
    "ru": "блок щитом",
@@ -12912,17 +13424,20 @@
    "charge": null,
    "grant": 0.0,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 1.1094
    },
    "rarity": "unique",
    "effect": "takes a melee blow on the shield: learned/2 x profile (melee x1.1, caster x0.6)",
    "note": "estimate: needs a shield, cond 0.5",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.5
   },
   "shield cleave": {
    "ru": "расколоть щит",
@@ -12944,17 +13459,20 @@
    "charge": null,
    "grant": 0.316,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0575
+    "grant": 0.0575,
+    "own": 0.1496
    },
    "rarity": "rare",
    "effect": "notches and splits the enemy's shield with an edged weapon",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.592
   },
   "shoulder tattoo": {
    "ru": "татуировка на плече",
@@ -12967,17 +13485,20 @@
    "charge": null,
    "grant": 0.164,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.026
+    "grant": 0.026,
+    "own": 0.026
    },
    "rarity": "unique",
    "effect": "tattoo the shoulder",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.164
   },
   "sidhe armor": {
    "ru": "броня сидхов",
@@ -13000,7 +13521,8 @@
    "rarity": "unique",
    "effect": "elves resist their iron vulnerability",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "slice": {
    "ru": "отсекание части тела",
@@ -13016,17 +13538,20 @@
    "charge": null,
    "grant": 0.316,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0575
+    "grant": 0.0575,
+    "own": 0.0575
    },
    "rarity": "unique",
    "effect": "severs an enemy limb with a chopping axe/sword/polearm (and anything worn on it)",
    "note": "estimate: regrow est 100",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.257
   },
   "smash": {
    "ru": "врезать",
@@ -13041,17 +13566,20 @@
    "charge": null,
    "grant": 2.784,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 2.3626
+    "grant": 2.3626,
+    "own": 2.5595
    },
    "rarity": "rare",
    "effect": "blow to the head: damroll + dice(L/2, size x 2), daze 1-4 s + wait 1-2 s, grounds flyers",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 2.59
   },
   "smithing": {
    "ru": "ремонт",
@@ -13067,17 +13595,20 @@
    "charge": null,
    "grant": 0.228,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.036
+    "grant": 0.036,
+    "own": 0.039
    },
    "rarity": "unique",
    "effect": "repairs damaged gear at a campfire or forge with scrap metal",
    "note": "estimate: economy (learn x0.15)",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.247
   },
   "sneak": {
    "ru": "подкрадывание",
@@ -13094,17 +13625,20 @@
    "grant": 0.363,
    "src": {
     "worn": "rescaled",
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": 0.1269,
     "charge": null,
-    "grant": 0.0752
+    "grant": 0.0752,
+    "own": 0.0889
    },
    "rarity": "unique",
    "effect": "moves without a sound",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.366
   },
   "soothe": {
    "ru": "укротить",
@@ -13120,17 +13654,20 @@
    "charge": null,
    "grant": 0.152,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.024
+    "grant": 0.024,
+    "own": 0.039
    },
    "rarity": "rare",
    "effect": "calms an aggressive animal",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.247
   },
   "soul lust": {
    "ru": "жажда душ",
@@ -13153,7 +13690,8 @@
    "rarity": "unique",
    "effect": "Invader cloak secret: blows vs good enemies land surer and harder",
    "note": "estimate: cast with shadow cloak only",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "spear": {
    "ru": "копье",
@@ -13174,17 +13712,20 @@
    "charge": null,
    "grant": 0.12,
    "src": {
-    "grant": "kit"
+    "grant": "kit",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.0
    },
    "rarity": "rare",
    "effect": "spear proficiency (and throwing spears)",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.0
   },
   "spell craft": {
    "ru": "искусство заклинателя",
@@ -13203,17 +13744,20 @@
    "charge": null,
    "grant": 1.24,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.3574
+    "grant": 0.3574,
+    "own": 0.5162
    },
    "rarity": "rare",
    "effect": "casts at full spell level, giving back the class penalty",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.488
   },
   "spellbane": {
    "ru": "клятва ярости",
@@ -13227,17 +13771,20 @@
    "grant": 2.504,
    "src": {
     "worn": "rescaled",
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": 0.2284,
     "charge": null,
-    "grant": 2.3289
+    "grant": 2.3289,
+    "own": 2.3289
    },
    "rarity": "unique",
    "effect": "aura of rage: deflects learned% x zeal (67 outside the clan) of hostile spells, saving spell -L/12+1, detect magic, L/3 ticks; bounces friendly spells too",
    "note": "estimate: grant: deflects 67% (outsider zeal) of hostile spells = the spell share of mob damage (opp_active_share 0.17), PvP ~half of a duel is magic; also bounces friendly buffs (unpriced); worn: the deflect needs the skill learned",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 2.254
   },
   "squire": {
    "ru": "оруженосец",
@@ -13250,17 +13797,20 @@
    "charge": null,
    "grant": 1.954,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 1.4988
+    "grant": 1.4988,
+    "own": 2.1649
    },
    "rarity": "unique",
    "effect": "summons a squire (footman rescues, friar heals)",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 2.97
   },
   "staff": {
    "ru": "посох",
@@ -13280,17 +13830,20 @@
    "charge": null,
    "grant": 0.04,
    "src": {
-    "grant": "kit"
+    "grant": "kit",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.0
    },
    "rarity": "unique",
    "effect": "staff (weapon) proficiency",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.0
   },
   "staves": {
    "ru": "посохи",
@@ -13338,17 +13891,20 @@
    "charge": null,
    "grant": 0.263,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.06
+    "grant": 0.06,
+    "own": 0.065
    },
    "rarity": "unique",
    "effect": "steals gold or an item",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.266
   },
   "steam automaton": {
    "ru": "паровой автоматон",
@@ -13361,17 +13917,20 @@
    "charge": null,
    "grant": 2.923,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 2.1649
+    "grant": 2.1649,
+    "own": 2.1649
    },
    "rarity": "unique",
    "effect": "Artificer builds a steam automaton follower",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 2.97
   },
   "steam compass": {
    "ru": "паровой компас",
@@ -13384,17 +13943,20 @@
    "charge": null,
    "grant": 0.266,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.065
+    "grant": 0.065,
+    "own": 0.065
    },
    "rarity": "unique",
    "effect": "Artificer multitool compass points the way to a creature or item",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.266
   },
   "steam loupe": {
    "ru": "паровая лупа",
@@ -13407,17 +13969,20 @@
    "charge": null,
    "grant": 0.306,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.1299
+    "grant": 0.1299,
+    "own": 0.1299
    },
    "rarity": "unique",
    "effect": "Artificer multitool loupe: identify an item",
    "note": "estimate: like lore",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.306
   },
   "strangle": {
    "ru": "придушить",
@@ -13432,17 +13997,20 @@
    "charge": null,
    "grant": 0.5,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.1326
+    "grant": 0.1326,
+    "own": 0.1437
    },
    "rarity": "unique",
    "effect": "opener: strangles an unaware victim into a deep stupor for a few ticks",
    "note": "estimate: sleep est 150",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.587
   },
   "stuck item": {
    "ru": "застрявший предмет",
@@ -13463,7 +14031,8 @@
    "rarity": "unique",
    "effect": "an arrow or thrown weapon stuck in you",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "suspect": {
    "ru": "повестка",
@@ -13476,17 +14045,20 @@
    "charge": null,
    "grant": 0.0,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.0
    },
    "rarity": "unique",
    "effect": "Ruler: summons a player to court",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.0
   },
   "swim": {
    "ru": "плавание",
@@ -13509,7 +14081,8 @@
    "rarity": "unique",
    "effect": "swim",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "sword": {
    "ru": "меч",
@@ -13532,17 +14105,20 @@
    "charge": null,
    "grant": 0.5,
    "src": {
-    "grant": "kit"
+    "grant": "kit",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0271
+    "grant": 0.0271,
+    "own": 0.0
    },
    "rarity": "rare",
    "effect": "sword proficiency",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.0
   },
   "synesthesia": {
    "ru": "синестезия",
@@ -13563,7 +14139,8 @@
    "rarity": "unique",
    "effect": "colours shift in some rooms",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "tail": {
    "ru": "хвост",
@@ -13576,17 +14153,20 @@
    "charge": null,
    "grant": 0.536,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.1703
+    "grant": 0.1703,
+    "own": 0.1703
    },
    "rarity": "unique",
    "effect": "tail sweep: damroll + 20 + dice(1, size x 20), knocks down (2 s)",
    "note": "tailed creatures only, cond 0.1",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.608
   },
   "tameshigiri": {
    "ru": "тамэсигири",
@@ -13601,17 +14181,20 @@
    "charge": null,
    "grant": 1.001,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.6277
+    "grant": 0.6277,
+    "own": 0.68
    },
    "rarity": "unique",
    "effect": "opener cut at one target or a sweep at the whole room (unseen included)",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.947
   },
   "target": {
    "ru": "выбор цели",
@@ -13626,17 +14209,20 @@
    "charge": null,
    "grant": 0.494,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.09
+    "grant": 0.09,
+    "own": 0.0975
    },
    "rarity": "unique",
    "effect": "switch your attacks to a chosen enemy in a group fight",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.436
   },
   "temper": {
    "ru": "закалить",
@@ -13651,17 +14237,20 @@
    "charge": null,
    "grant": 0.264,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0625
+    "grant": 0.0625,
+    "own": 0.0677
    },
    "rarity": "unique",
    "effect": "tempers a sword at a campfire: hitroll/damroll up for a while",
    "note": "estimate: like enchant weapon on swords",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.268
   },
   "testskill": {
    "ru": "тестовое умение",
@@ -13674,17 +14263,20 @@
    "charge": null,
    "grant": 0.0,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.0
    },
    "rarity": "rare",
    "effect": "debug skill",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.0
   },
   "third attack": {
    "ru": "третья атака",
@@ -13706,17 +14298,20 @@
    "charge": null,
    "grant": 1.344,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.5329
+    "grant": 0.5329,
+    "own": 1.3855
    },
    "rarity": "rare",
    "effect": "one more 32% chance to strike each round (and an off-hand roll)",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.565
   },
   "thirst": {
    "ru": "жажда",
@@ -13737,7 +14332,8 @@
    "rarity": "unique",
    "effect": "thirst: saps strength and slows",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "throwing weapon": {
    "ru": "метательное оружие",
@@ -13764,17 +14360,20 @@
    "charge": null,
    "grant": 0.0,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.3228
    },
    "rarity": "rare",
    "effect": "throws a weapon or stones at a target, even rooms away",
    "note": "estimate: ranged missile ~ one hit; cond 0.3 carries throwables",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.729
   },
   "tirna freedom": {
    "ru": "свобода Тирны",
@@ -13797,7 +14396,8 @@
    "rarity": "unique",
    "effect": "Tirna tattoo gift: one chosen skill at +100 learned until the next day",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "track": {
    "ru": "выслеживание",
@@ -13812,17 +14412,20 @@
    "charge": null,
    "grant": 0.272,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.075
+    "grant": 0.075,
+    "own": 0.0812
    },
    "rarity": "unique",
    "effect": "track a foe by marks on the ground",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.276
   },
   "trip": {
    "ru": "подножка",
@@ -13841,17 +14444,20 @@
    "charge": null,
    "grant": 1.177,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.9796
+    "grant": 0.9796,
+    "own": 1.5919
    },
    "rarity": "unique",
    "effect": "trip: dice(L/2, victim size) and 1.5 s down",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.611
   },
   "trophy": {
    "ru": "трофей",
@@ -13864,17 +14470,20 @@
    "charge": null,
    "grant": 0.29,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.1039
+    "grant": 0.1039,
+    "own": 0.1039
    },
    "rarity": "unique",
    "effect": "cut a body part off a corpse and sew a cape with small bonuses",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.29
   },
   "truesight": {
    "ru": "истинное зрение",
@@ -13888,17 +14497,20 @@
    "grant": 1.272,
    "src": {
     "worn": "rescaled",
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": 0.5891,
     "charge": null,
-    "grant": 0.4123
+    "grant": 0.4123,
+    "own": 0.4123
    },
    "rarity": "unique",
    "effect": "detect hidden, invisible and improved invisible for L/2+5 ticks",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.485
   },
   "turlok fury": {
    "ru": "ярость Турлока",
@@ -13921,7 +14533,8 @@
    "rarity": "unique",
    "effect": "Turlok tattoo gift: level +1",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "vampire": {
    "ru": "вампиризм",
@@ -13936,17 +14549,20 @@
    "charge": null,
    "grant": 0.0,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.0
    },
    "rarity": "unique",
    "effect": "vampire form: bigger and stronger, stalking, immune to dark energy; needs initiation",
    "note": "vampire-only (initiation), nothing for anyone else",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.0
   },
   "vampiric bite": {
    "ru": "укус вампира",
@@ -13961,17 +14577,20 @@
    "charge": null,
    "grant": 0.152,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.024
+    "grant": 0.024,
+    "own": 0.026
    },
    "rarity": "unique",
    "effect": "bites a sleeping victim's neck to feed the blood thirst",
    "note": "estimate: vampire feeding",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.164
   },
   "vampiric touch": {
    "ru": "прикосновение вампира",
@@ -13986,17 +14605,20 @@
    "charge": null,
    "grant": 0.291,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0531
+    "grant": 0.0531,
+    "own": 0.0575
    },
    "rarity": "unique",
    "effect": "touch that drops the victim into a nightmare sleep (sets up the bite)",
    "note": "estimate: sleep est 150",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.257
   },
   "vanish": {
    "ru": "исчезновение",
@@ -14011,17 +14633,20 @@
    "charge": null,
    "grant": 1.469,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.4798
+    "grant": 0.4798,
+    "own": 0.5197
    },
    "rarity": "rare",
    "effect": "flash and vanish to a random room of the zone, even from a fight",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.486
   },
   "varda blessing": {
    "ru": "благословение Варды",
@@ -14044,7 +14669,8 @@
    "rarity": "unique",
    "effect": "Varda tattoo gift: res iron (and a stardust cast)",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "wands": {
    "ru": "жезлы",
@@ -14066,17 +14692,20 @@
    "charge": null,
    "grant": 0.095,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.015
+    "grant": 0.015,
+    "own": 0.039
    },
    "rarity": "unique",
    "effect": "use magic wands",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.247
   },
   "wanted": {
    "ru": "розыск",
@@ -14089,17 +14718,20 @@
    "charge": null,
    "grant": 0.0,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0
+    "grant": 0.0,
+    "own": 0.0
    },
    "rarity": "unique",
    "effect": "Ruler: declare a player outlaw",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.0
   },
   "war drums": {
    "ru": "боевые барабаны",
@@ -14113,17 +14745,20 @@
    "grant": 1.246,
    "src": {
     "worn": "rescaled",
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": 0.8071,
     "charge": null,
-    "grant": 0.3672
+    "grant": 0.3672,
+    "own": 0.3672
    },
    "rarity": "unique",
    "effect": "group in the room: hitroll/damroll +L/10 for 1 tick; low caster mobs flee",
    "note": "estimate: 1-tick buff recast each fight (uptime 0.7 x 0.5), group x1.3",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.483
   },
   "warcry": {
    "ru": "боевой клич",
@@ -14141,17 +14776,20 @@
    "grant": 1.056,
    "src": {
     "worn": "rescaled",
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": 0.4008,
     "charge": null,
-    "grant": 0.259
+    "grant": 0.259,
+    "own": 0.2648
    },
    "rarity": "rare",
    "effect": "battle cry: hitroll +L/8, saves -L/20 for 1..L/2+1 ticks (not with bless)",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 1.042
   },
   "weapon cleave": {
    "ru": "расколоть оружие",
@@ -14173,17 +14811,20 @@
    "charge": null,
    "grant": 0.5,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.121
+    "grant": 0.121,
+    "own": 0.3147
    },
    "rarity": "rare",
    "effect": "notches and splits the enemy's weapon with an edged weapon",
    "note": "estimate: like disarm but permanent",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.723
   },
   "whip": {
    "ru": "хлыст",
@@ -14205,17 +14846,20 @@
    "charge": null,
    "grant": 0.503,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.1356
+    "grant": 0.1356,
+    "own": 0.0271
    },
    "rarity": "rare",
    "effect": "whip proficiency",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.137
   },
   "white arrow": {
    "ru": "белая стрела",
@@ -14230,17 +14874,20 @@
    "charge": null,
    "grant": 0.281,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.09
+    "grant": 0.09,
+    "own": 0.0975
    },
    "rarity": "unique",
    "effect": "craft freezing arrows: cold damage and weakness",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.286
   },
   "winters touch": {
    "ru": "прикосновение зимы",
@@ -14256,17 +14903,20 @@
    "charge": null,
    "grant": 0.436,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.0793
+    "grant": 0.0793,
+    "own": 0.0937
    },
    "rarity": "unique",
    "effect": "chill touch frost lingers on the weapon: frostbite and weakness on its victims",
    "note": "estimate: needs chill touch",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.419
   },
   "witch brand": {
    "ru": "клеймо колдуна",
@@ -14287,7 +14937,8 @@
    "rarity": "unique",
    "effect": "Battlerager brand on a sorcerer: guards keep joining the hunt",
    "note": "",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": null
   },
   "wrist tattoo": {
    "ru": "татуировка на запястье",
@@ -14300,17 +14951,20 @@
    "charge": null,
    "grant": 0.164,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.026
+    "grant": 0.026,
+    "own": 0.026
    },
    "rarity": "unique",
    "effect": "tattoo a wrist",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.164
   },
   "zanshin": {
    "ru": "дзансин",
@@ -14325,17 +14979,20 @@
    "charge": null,
    "grant": 0.33,
    "src": {
-    "grant": "rescaled"
+    "grant": "rescaled",
+    "own": "rescaled"
    },
    "model": {
     "worn": null,
     "charge": null,
-    "grant": 0.06
+    "grant": 0.06,
+    "own": 0.065
    },
    "rarity": "unique",
    "effect": "strikes the last foe when he comes back into the room unseen",
    "note": "estimate",
-   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+   "exclude_reason": "skill, not a spell: no charge, never in a magic item pool",
+   "own": 0.291
   }
  }
 }

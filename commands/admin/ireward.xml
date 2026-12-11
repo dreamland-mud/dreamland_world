@@ -15,6 +15,10 @@ Record a "working as intended" answer to the player's report. The Trello tooling
 
 One-off backfill of such an answer from before the counter existed. A stamp that is already there or older than 30 days is skipped.
 
+%FMT% *%CMD%* _%PLR%_ *fixstamp* [_unixtime_]
+
+Record a paid fix of the player's report, the same way: the Trello tooling sends it after a close with a qp reward on the Bugs or Typos card. With 10 or more "working as intended" answers in 30 days and more than 3 of them per paid fix, *bug* takes one report a day. *nobug* bars bug reports outright.
+
 %FMT% *%CMD%* _%PLR%_ *show*
 
 Show rewards that are set but not yet awarded.
@@ -33,6 +37,10 @@ Delete rewards that are not yet awarded.</text>
 %FMT% *%CMD%* _%PLR%_ *waistamp* _unixtime_
 
 Разовое внесение такого ответа из времени до появления счетчика. Отметка, которая уже есть или старше 30 дней, пропускается.
+
+%FMT% *%CMD%* _%PLR%_ *fixstamp* [_unixtime_]
+
+Записать оплаченное исправление по сообщению игрока, так же: инструменты Trello отправляют его после закрытия с наградой в кп на карточке Bugs или Typos. При 10 и больше ответах "так задумано" за 30 дней и больше 3 таких ответов на одно оплаченное исправление *ошибка* принимает одно сообщение в сутки. *nobug* запрещает сообщать об ошибках совсем.
 
 %FMT% *%CMD%* _%PLR%_ *show*
 
@@ -53,6 +61,10 @@ Delete rewards that are not yet awarded.</text>
 %FMT% *%CMD%* _%PLR%_ *waistamp* _unixtime_
 
 Разове внесення такої відповіді з часу до появи лічильника. Позначка, яка вже є або старша за 30 днів, пропускається.
+
+%FMT% *%CMD%* _%PLR%_ *fixstamp* [_unixtime_]
+
+Записати оплачене виправлення за повідомленням гравця, так само: інструменти Trello надсилають його після закриття з нагородою в КП на картці Bugs або Typos. При 10 і більше відповідях "так задумано" за 30 днів і більше ніж 3 таких відповідях на одне оплачене виправлення *помилка* приймає одне повідомлення на добу. *nobug* забороняє повідомляти про помилки зовсім.
 
 %FMT% *%CMD%* _%PLR%_ *show*
 

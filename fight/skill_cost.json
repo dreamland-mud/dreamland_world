@@ -1,10 +1,10 @@
 {
- "_doc": "Skill and spell cost ruler. level_curve is read by plug-ins/fight/fight.cpp (skill_cost_curve, BasicSkill::getMana and getMoves): the <mana> and <move> in skill XML are the price at ref_level, and a player below it pays cost x (level + add) / (ref_level + add), rounded up, so the cost stays about the same share of a bar that grows with level. open_above_ref false keeps the cost flat from ref_level up; true raises it past ref_level by the same formula. NPCs and charmed pets pay the configured cost. Reflex move costs that scale by hand (per-hit moves, dodge, parry, blocks through moveCostDiscount) use move_add and never rise above ref_level. Reload: config reload of fight/skill_cost. Design: docs/systems/SKILL_COST_NORMALIZATION.md. ruler/classes/spells/keep are read only by scripts/skill-cost/skill-cost.py (dreamland_tools), never by the engine: cost at ref_level = K[class] x (M / p_ref) ^ exp, rounded half up to step, clamped to [floor, cap], M = the spell's charge in fight/spell_value.json. The tool writes that number into <mana> of the spell XML. spells = frequency class per spell, keep = spells the ruler leaves alone and why.",
+ "_doc": "Skill and spell cost ruler. level_curve is read by plug-ins/fight/fight.cpp (skill_cost_curve, BasicSkill::getMana and getMoves): the <mana> and <move> in skill XML are the price at ref_level, and a player below it pays cost x (level + add) / (ref_level + add), rounded up, so the cost stays about the same share of a bar that grows with level. open_above_ref false keeps the cost flat from ref_level up; true raises it past ref_level by the same formula. NPCs and charmed pets ride the same curve; caster NPC mana above L50 in fight/mob_tiers.json is scaled by the same factor. Reflex move costs that scale by hand (per-hit moves, dodge, parry, blocks through moveCostDiscount) use move_add and never rise above ref_level. Reload: config reload of fight/skill_cost. Design: docs/systems/SKILL_COST_NORMALIZATION.md. ruler/classes/spells/keep are read only by scripts/skill-cost/skill-cost.py (dreamland_tools), never by the engine: cost at ref_level = K[class] x (M / p_ref) ^ exp, rounded half up to step, clamped to [floor, cap], M = the spell's charge in fight/spell_value.json. The tool writes that number into <mana> of the spell XML. spells = frequency class per spell, keep = spells the ruler leaves alone and why.",
  "level_curve": {
   "ref_level": 50,
   "mana_add": 15,
   "move_add": 15,
-  "open_above_ref": false
+  "open_above_ref": true
  },
  "ruler": {
   "p_ref": 0.25,

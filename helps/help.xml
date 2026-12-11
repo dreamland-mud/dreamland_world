@@ -4011,20 +4011,27 @@ There are other bonuses from newcomer status -- but it eventually ends once you 
     <title l="ru">Новички</title>
     <title l="ua">Новачки</title>
   </node>
-  <node id="2128" seealso="86" level="-1" type="Help" labels="world">
-    <extra l="en">boats drowning underwater</extra>
-    <extra l="ru">акваланг глубоководье каноэ лодка мелководье плавание плавучесть плот плыть 'под водой' ялик река утонуть утопление плоскодонка</extra>
-    <extra l="ua">аквалюнг глибоководдя каное човен мілководдя плавання плавучість пліт плисти 'під водою' ялик річка утопитися утоплення плоскодонка</extra>
+  <node id="2128" seealso="86 5310" level="-1" type="Help" labels="world">
+    <extra l="en">boats drowning underwater sea</extra>
+    <extra l="ru">акваланг глубоководье каноэ лодка мелководье плавание плавучесть плот плыть 'под водой' ялик река утонуть утопление плоскодонка море</extra>
+    <extra l="ua">аквалюнг глибоководдя каное човен мілководдя плавання плавучість пліт плисти 'під водою' ялик річка утопитися утоплення плоскодонка море</extra>
     <keyword l="en">swimming water</keyword>
     <keyword l="ru">плавать вода</keyword>
     <keyword l="ua">плавати вода</keyword>
     <text l="en">The world has many rivers, lakes, and seas that cannot be crossed on foot. Diving to the bottom of a lake or getting through a flooded tunnel is not so simple either. Water has three {hh86terrain types{x: =shallows= (passable without a boat), =deep water=, and =underwater=.
 
 {CDEEP WATER{x
-%A% find a {hh65boat{x: for example, pick up a dinghy in {hh1439Gnome Village{x or buy a canoe from a sailor in {hh1392Midgaard{x. Most boats just need to be carried in your {hh1015inventory{x, and some can be {hh990worn{x.
-%A% learn to fly: cast {hh575fly{x on yourself, drink a {hh121potion{x of flight, or use a magical item with this spell
-%A% learn to swim: your character cannot swim on their own, this ability is granted by certain items in the world
-%A% get a water or flying mount: some {hh15pets{x can fly or swim and will let you {hh227ride them{x
+Deep water comes in four kinds: rivers and lakes, coastal water, open water and the deep sea. A sea room tells you which of the last three it is. What carries you depends on the kind:
+%A% a small boat you carry, like a dinghy from {hh1439Gnome Village{x or a canoe from a sailor in {hh1392Midgaard{x: rivers, lakes and coastal water. Most of them just ride in your {hh1015inventory{x, and some can be {hh990worn{x
+%A% swimming: rivers, lakes and coastal water. Your character cannot swim on their own, certain items in the world grant it
+%A% a boat from a {hh5310harbour{x: everywhere but the deep sea, with seats for your group
+%A% a ship from a harbour: coastal water, open water and the deep sea, but no rivers, and it lands only at a harbour
+%A% flight: cast {hh575fly{x on yourself, drink a {hh121potion{x of flight or use a magical item with this spell. Magic flight will not carry you out over the deep sea, wings of your own will
+%A% a mount: some {hh15pets{x can fly or swim and will let you {hh227ride them{x. A swimming mount goes as far as a swimmer, a flying one as far as wings
+
+Salt water wears you out. Flying or swimming over the sea costs movement with every room, and when you tire you go no further: what strength is left is for the way back. Over the sea you can neither rest nor sleep, and your strength does not come back until you reach the shore or a boat. Aboard a harbour boat or ship none of this applies.
+
+If you end up in deep water with nothing to hold you up, you tread water. Every minute costs strength, a wave may throw you ashore, and when your strength runs out you drown. {hcrecall{x works from the water. In open water and the deep sea you cannot leave the world: reach the shore first.
 
 If you are {hh812disarmed{x in combat on deep water, your weapon {Rmay sink!{x Be careful.
 
@@ -4042,10 +4049,17 @@ If you stay underwater without the ability to breathe there -- you may die. And 
     <text l="ru">В мире есть много рек, озер и морей, которые нельзя преодолеть пешком. Нырнуть на дно озера или преодолеть затопленный туннель так просто тоже не получится. У воды есть три {hh86типа местности{x: =мелководье= (можно пройти и без лодки), =глубоководье= и =под водой=.
 
 {CГЛУБОКОВОДЬЕ{x
-%A% найди {hh65лодку{x: например, подбери ялик в {hh1439Деревне Гномов{x или купи каноэ у моряка в {hh1392Мидгаарде{x. Большинство лодок достаточно просто нести в {hh1015инвентаре{x, а некоторые можно {hh990надеть{x на себя.
-%A% научись летать: наколдуй на себя {hh575заклинание полета{x, выпей {hh121зелье{x полета или используй магический предмет с этим заклинанием
-%A% научись плавать: сам по себе твой персонаж не умеет плавать, это свойство дают некоторые предметы в мире
-%A% заведи водоплавающего или летучего скакуна: некоторые {hh15питомцы{x умеют летать или плавать и при этом позволят {hh227прокатиться на себе{x
+Глубокая вода бывает четырех видов: реки и озера, прибрежные воды, открытая вода и глубокое море. В морской комнате сказано, какая из трех последних перед тобой. Что тебя понесет, зависит от того, какая это вода:
+%A% маленькая лодка, которую носишь с собой, например ялик из {hh1439Деревни Гномов{x или каноэ у моряка в {hh1392Мидгаарде{x: реки, озера и прибрежные воды. Большинство таких лодок достаточно просто нести в {hh1015инвентаре{x, а некоторые можно {hh990надеть{x на себя
+%A% плавание: реки, озера и прибрежные воды. Сам по себе твой персонаж не умеет плавать, это свойство дают некоторые предметы в мире
+%A% лодка из {hh5310гавани{x: везде, кроме глубокого моря, и с местами для твоей группы
+%A% корабль из гавани: прибрежные воды, открытая вода и глубокое море, но не реки, и пристает он только в гавани
+%A% полет: наколдуй на себя {hh575заклинание полета{x, выпей {hh121зелье{x полета или используй магический предмет с этим заклинанием. Магический полет не унесет тебя над глубоким морем, а собственные крылья унесут
+%A% скакун: некоторые {hh15питомцы{x умеют летать или плавать и позволят {hh227прокатиться на себе{x. Плавающий скакун заплывет так же далеко, как пловец, летучий долетит так же далеко, как крылья
+
+Соленая вода выматывает. Полет и плавание над морем отнимают силы в каждой комнате, и когда ты устаешь, дальше не двинешься: оставшиеся силы нужны на обратный путь. Над морем нельзя ни отдыхать, ни спать, и силы не возвращаются, пока не доберешься до берега или до лодки. На борту лодки или корабля из гавани ничего этого нет.
+
+Если ты оказал{Smся{Sfась{Sx в глубокой воде и ничто не держит тебя на плаву, приходится барахтаться. Каждая минута отнимает силы, волна может выбросить тебя на берег, а когда силы кончатся, ты утонешь. Из воды работает {hcвозврат{x. В открытой воде и глубоком море из мира не уйти: сначала доберись до берега.
 
 Если тебя {hh812обезоружат{x в бою на глубоководье, твое оружие {Rможет утонуть!{x Будь осторож{Smен{Sfна{Sx.
 
@@ -4063,10 +4077,17 @@ If you stay underwater without the ability to breathe there -- you may die. And 
     <text l="ua">У світі є багато річок, озер і морів, які неможливо подолати пішки. Пірнути на дно озера або подолати затоплений тунель так просто теж не вийде. У води є три {hh86типи місцевості{x: =мілководдя= (можна пройти і без човна), =глибоководдя= і =під водою=.
 
 {CГЛИБОКОВОДДЯ{x
-%A% знайди {hh65човен{x: наприклад, підбери ялик у {hh1439Селі Гномів{x або купи каное у моряка в {hh1392Мідгаарді{x. Більшість човнів достатньо просто нести в {hh1015інвентарі{x, а деякі можна {hh990надягнути{x на себе.
-%A% навчись літати: нашли на себе {hh575заклинання польоту{x, випий {hh121зілля{x польоту або використай магічний предмет з цим заклинанням
-%A% навчись плавати: сам по собі твій персонаж не вміє плавати, цю властивість дають деякі предмети у світі
-%A% заведи плаваючого або летючого скакуна: деякі {hh15вихованці{x вміють літати або плавати і при цьому дозволять {hh227прокататися на собі{x
+Глибока вода буває чотирьох видів: річки й озера, прибережні води, відкрита вода і глибоке море. У морській кімнаті сказано, яка з трьох останніх перед тобою. Що тебе понесе, залежить від того, яка це вода:
+%A% маленький човен, який носиш із собою, наприклад ялик із {hh1439Села Гномів{x або каное у моряка в {hh1392Мідгаарді{x: річки, озера і прибережні води. Більшість таких човнів достатньо просто нести в {hh1015інвентарі{x, а деякі можна {hh990надягнути{x на себе
+%A% плавання: річки, озера і прибережні води. Сам по собі твій персонаж не вміє плавати, цю властивість дають деякі предмети у світі
+%A% човен із {hh5310гавані{x: скрізь, крім глибокого моря, і з місцями для твоєї групи
+%A% корабель із гавані: прибережні води, відкрита вода і глибоке море, але не річки, і пристає він лише в гавані
+%A% політ: нашли на себе {hh575заклинання польоту{x, випий {hh121зілля{x польоту або використай магічний предмет з цим заклинанням. Магічний політ не понесе тебе над глибоким морем, а власні крила понесуть
+%A% скакун: деякі {hh15вихованці{x вміють літати або плавати і дозволять {hh227прокататися на собі{x. Плаваючий скакун запливе так само далеко, як плавець, летючий долетить так само далеко, як крила
+
+Солона вода виснажує. Політ і плавання над морем забирають сили в кожній кімнаті, і коли ти втомлюєшся, далі не рушиш: решта сил потрібна на зворотний шлях. Над морем не можна ні відпочивати, ні спати, і сили не повертаються, доки не дістанешся берега або човна. На борту човна чи корабля з гавані нічого цього немає.
+
+Якщо ти опини{Smвся{Sfлася{Sx у глибокій воді й ніщо не тримає тебе на плаву, доводиться борсатися. Кожна хвилина забирає сили, хвиля може викинути тебе на берег, а коли сили скінчаться, ти потонеш. З води працює {hcповернення{x. У відкритій воді та глибокому морі зі світу не піти: спершу дістанься берега.
 
 Якщо тебе {hh812роззброять{x в бою на глибоководді, твоя зброя {Rможе потонути!{x Будь обережн{Smий{Sfна{Sx.
 

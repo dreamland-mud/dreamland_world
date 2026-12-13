@@ -22,7 +22,7 @@ Game data for [DreamLand MUD](https://github.com/dreamland-mud/dreamland_code): 
 | `fenia.local`, `fenia.examples` | Older Fenia scripts and small examples by entity type |
 | `scripts` | Lint scripts for the data files |
 
-The server rewrites `gquests/*.xml` itself, so do not edit those by hand. [Data-Configs](https://github.com/dreamland-mud/dreamland_code/wiki/Data-Configs) maps each folder to the code that loads it.
+[Data-Configs](https://github.com/dreamland-mud/dreamland_code/wiki/Data-Configs) maps each folder to the code that loads it.
 
 ## How it mounts
 

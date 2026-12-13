@@ -503,6 +503,8 @@
   },
   "core_chance": [50, 25],
   "legendary_stat_share": 0.5,
+  "stat_floor_slot_share": 0.5,
+  "_doc_stat_floor_slot_share": "stat_floor_slot_share: while the stat floor (stat_floor, legendary_stat_share) is unmet, stats already on the item stack towards it, and new distinct stats stop at round(affix count x this) unless nothing can stack, so the floor leaves slots for other affixes. 0 or missing = old behaviour (Kit 2026-12-12).",
   "stat_floor": {
    "10": [
     0.35,

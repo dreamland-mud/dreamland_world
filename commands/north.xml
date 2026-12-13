@@ -13,7 +13,7 @@
 The exits can be to the north, south, west, east, up (do not confuse with north), and down.
 To go north, you need to type {hc{ynorth{x and so on.
 %PAUSE%
-                    {Ynorth{y
+{IS                    {Ynorth{y
                         |  {Yup{y
                         | /
                         |/
@@ -21,19 +21,17 @@ To go north, you need to type {hc{ynorth{x and so on.
                        /|
                       / |
                   {Ydown{y  |
-                        {Ysouth{x
+                        {Ysouth{x{Ix
 {x%RESUME%
-For convenience, commands can be shortened to one letter: for example, by using the command
-{hc{ye{x ({hc{yeast{x), you'll go east.
-To go down or up, just type {ydo{x or {yu{x, 
-or {yt{x ({yto descend{x), {yu{x ({yto ascend{x).
+{IsUp and down are separate exits from the four compass directions, so one room can have all six.{Ix
+For convenience, commands can be shortened to one letter: for example, {hc{ye{x ({hc{yeast{x) takes you east. To go down or up, type {hc{yd{x or {hc{yu{x.
 
 You can walk only in a standing position -- see %H% {hh1020sleep{x and other commands for body positioning.
 
 {CDON'T KNOW WHERE TO GO?{x
 You can find out where the exits from the current location are by using the command {hc{yexits{x or {hc{ylook{x. A room might not have an exit in one of the directions, or it might be closed, locked, or hidden. How to find such exits and how to deal with doors, read in %H% {hh1021exits{x, %H% {hh1013open{x.
 
-If you're lost or in trouble -- use {hh862return{x.
+If you're lost or in trouble -- use {hh862recall{x.
 
 Besides this, you can leave the area by entering a portal or additional exit: read %H% {hh1016enter{x. To find out which zone you're in and who is here from players, use the command {hc{ywhere{x. To find out which creatures are nearby, use the command {hc{yscan{x.
 </text>
@@ -41,7 +39,7 @@ Besides this, you can leave the area by entering a portal or additional exit: re
 Выходы бывают на север, юг, запад, восток, вверх (не путать с севером) и вниз.
 Чтобы пойти на север, надо написать {hc{yсевер{x и так далее.
 %PAUSE%
-                    {Yсевер{y
+{IS                    {Yсевер{y
                         |  {Yвверх{y
                         | /
                         |/
@@ -49,19 +47,17 @@ Besides this, you can leave the area by entering a portal or additional exit: re
                        /|
                       / |
                   {Yвниз{y  |
-                        {Yюг{x
+                        {Yюг{x{Ix
 {x%RESUME%
-Для удобства команды можно сокращать до одной буквы: например, по команде
-{hc{yв{x ({hc{yвосток{x), ты уйдешь на восток.
-Чтобы пойти вниз или вверх, достаточно писать {yвн{x или {yвв{x, 
-или же {yо{x ({yопуститься{x), {yп{x ({yподняться{x).
+{IsВверх и вниз -- отдельные выходы, не связанные с четырьмя сторонами света, так что в одной комнате могут быть все шесть.{Ix
+Для удобства команды можно сокращать до одной буквы: например, по команде {hc{yв{x ({hc{yвосток{x) ты уйдешь на восток. Чтобы пойти вниз или вверх, достаточно писать {yвн{x или {yвв{x, или же {yо{x ({yопуститься{x), {yп{x ({yподняться{x).
 
 Ходить можно только в стоячем положении -- см. %H% {hh1020спать{x и другие команды положения в пространстве.
 
 {CНЕ ЗНАЕШЬ, КУДА ИДТИ?{x
 Узнать, куда есть выходы из текущего места, можно по команде {hc{yвыходы{x или {hc{yсмотреть{x. У комнаты может и не быть выхода в одном из направлений, либо он может быть закрыт, заперт или спрятан. О том, как обнаружить такие выходы и о том, как обращаться с дверьми, читай в %H% {hh1021выходы{x, %H% {hh1013открыть{x.
 
-Если потерял{Smся{Sfась{Sx или попал{Sfа{x в беду -- используй {hh862возврат{x.
+Если потерял{Smся{Sfась{Sx или попал{Sfа{Sx в беду -- используй {hh862возврат{x.
 
 Кроме этого, можно покинуть местность, войдя в портал или дополнительный выход: читай %H% {hh1016войти{x. Узнать, в какой ты сейчас зоне, и кто здесь есть из игроков можно командой {hc{yгде{x. Узнать, какие существа есть рядом, можно командой {hc{yоглядеться{x.
 </text>
@@ -69,7 +65,7 @@ Besides this, you can leave the area by entering a portal or additional exit: re
 Виходи можуть бути на північ, південь, захід, схід, вгору (не плутати з північчю) і вниз.
 Щоб йти на північ, потрібно написати {hc{yпівніч{x і так далі.
 %PAUSE%
-                    {Yпівніч{y
+{IS                    {Yпівніч{y
                         |  {Yвгору{y
                         | /
                         |/
@@ -77,14 +73,10 @@ Besides this, you can leave the area by entering a portal or additional exit: re
                        /|
                       / |
                   {Yвниз{y  |
-                        {Yпівдень{x
+                        {Yпівдень{x{Ix
 {x%RESUME%
-Для зручності є короткі форми сторін світу: {hc{yпн{x, {hc{yпд{x, {hc{yсх{x, {hc{yзх{x.
-Однобуквені теж працюють -- це просто перші літери самих слів:
-{yп{x -- північ, {yс{x -- схід, {yз{x -- захід. Тільки {yю{x -- південь:
-ця літера лишилася від російського "юг".
-І зверни увагу: {yв{x -- це вгору, а не схід.
-Щоб йти вниз, пиши {yвн{x або {yо{x, а щоб угору -- {yвв{x або {yвг{x.
+{IsВгору і вниз -- окремі виходи, не повʼязані з чотирма сторонами світу, тож в одній кімнаті можуть бути всі шість.{Ix
+Для зручності є короткі форми сторін світу: {hc{yпн{x, {hc{yпд{x, {hc{yсх{x, {hc{yзх{x. Однобуквені теж працюють -- це просто перші літери самих слів: {yп{x -- північ, {yс{x -- схід, {yз{x -- захід. Тільки {yю{x -- південь: ця літера лишилася від російського "юг". І зверни увагу: {yв{x -- це вгору, а не схід. Щоб йти вниз, пиши {yвн{x або {yо{x, а щоб угору -- {yвв{x або {yвг{x.
 
 Ходити можна тільки стоячи -- див. %H% {hh1020спати{x та інші команди положення в просторі.
 

@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <skill type="GenericSkill">
+  <affect type="DefaultAffectHandler">
+    <removeCharSelf>Рука со щитом отошла -- можно снова {hcзапустить{x щит.</removeCharSelf>
+  </affect>
   <beats>18</beats>
   <command type="DefaultSkillCommand">
     <argtype>char_fight</argtype>
@@ -35,4 +38,8 @@ The {hh5225sentinel{x hurls the shield at the target, and it ricochets into up t
       <level>48</level>
     </node>
   </subclasses>
+  <webColumn>cd</webColumn>
+  <webLabel l="en">Hurl</webLabel>
+  <webLabel l="ru">Бросок</webLabel>
+  <webLabel l="ua">Кидок</webLabel>
 </skill>

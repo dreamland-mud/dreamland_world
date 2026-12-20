@@ -165,6 +165,20 @@
    "words": "пропис|residency|оформл|register|лиценз|ліценз|license|(да|yes|так)([ ,.!?;:]|$)"
   }
  ],
+ "intents": [
+  {"has": "questmasterchat", "rows": [
+   {"id": "quest", "desc": "asks for a quest, a task, a job or something to do", "line": "quest"}
+  ]},
+  {"has": "municipality", "rows": [
+   {"id": "residency", "desc": "wants to live in this town, move here or register as a resident", "line": "residency"},
+   {"id": "license", "desc": "asks about a craft or trade license", "line": "license"}
+  ]},
+  {"fixer": true, "rows": [
+   {"id": "work", "desc": "asks for work, a job or a task", "line": "give me a job", "noturnin": true},
+   {"id": "standing", "desc": "asks how they stand, their rank or their progress", "line": "how do i stand", "thief": true},
+   {"id": "picks", "desc": "asks where to buy lockpicks or picks", "line": "who sells picks", "thief": true}
+  ]}
+ ],
  "class_help": {
   "anti-paladin": [
    138,

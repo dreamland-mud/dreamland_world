@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Language>
+  <affect type="DefaultAffectHandler">
+    <dispelled>false</dispelled>
+  </affect>
+  <beats>8</beats>
+  <classes>
+    <node name="other">
+      <level>102</level>
+      <maximum>0</maximum>
+    </node>
+    <node name="thief">
+      <level>1</level>
+      <maximum>100</maximum>
+    </node>
+  </classes>
+  <command type="LanguageCommand">
+    <cat>language</cat>
+    <extra>keep_hide</extra>
+    <help id="5324" seealso="234" level="-1" type="LanguageHelp">
+      <text l="en">{WCant{x is the secret argot of {hh135thieves{x and {hh148kender{x. To anyone outside the trade it sounds like muttering: a few odd words and nothing more. Those who speak it do not teach it to strangers and explain nothing to them.
+</text>
+      <text l="ru">{WАрго{x -- тайный язык {hh135воров{x и {hh148кендеров{x. Чужаку он слышится невнятным бормотанием: пара странных слов, и только. Те, кто на нем говорит, не учат ему чужаков и ничего им не объясняют.
+</text>
+      <text l="ua">{WАрго{x -- таємна мова {hh135крадіїв{x і {hh148кендерів{x. Чужинцю вона чується невиразним бурмотінням: кілька дивних слів, і все. Ті, хто нею розмовляє, не навчають її чужинців і нічого їм не пояснюють.
+</text>
+      <title l="en">Thieves' cant</title>
+      <title l="ru">Воровское арго</title>
+      <title l="ua">Арго крадіїв</title>
+    </help>
+    <hint l="en">speak in cant</hint>
+    <hint l="ru">сказать на арго</hint>
+    <hint l="ua">сказати мовою арго</hint>
+    <name l="en">cant</name>
+    <name l="ru">арго</name>
+    <name l="ua">арго</name>
+    <order>player_only</order>
+    <position>sleep</position>
+  </command>
+  <effects>
+    <node name="ambush" type="WordEffect">
+      <dictum l="en">vart oyf</dictum>
+      <dictum l="ru">варт ойф</dictum>
+      <dictum l="ua">варт ойф</dictum>
+      <frequency>1</frequency>
+      <global>false</global>
+      <learned>90</learned>
+      <meaning l="en">ambush</meaning>
+      <meaning l="ru">засад|а|ы|е|у|ой|е</meaning>
+      <meaning l="ua">засідк|а|и|і|у|ою|і</meaning>
+      <object>false</object>
+      <offensive>false</offensive>
+      <rank>3</rank>
+      <target>none</target>
+    </node>
+    <node name="den" type="WordEffect">
+      <basic>true</basic>
+      <dictum l="en">aheym veg</dictum>
+      <dictum l="ru">агейм вег</dictum>
+      <dictum l="ua">агейм вег</dictum>
+      <frequency>1</frequency>
+      <global>false</global>
+      <learned>50</learned>
+      <meaning l="en">the way home</meaning>
+      <meaning l="ru">дорог|а|и|е|у|ой|е</meaning>
+      <meaning l="ua">дорог|а|и|і|у|ою|і</meaning>
+      <object>false</object>
+      <offensive>false</offensive>
+      <rank>1</rank>
+      <target>none</target>
+    </node>
+    <node name="hush" type="WordEffect">
+      <basic>true</basic>
+      <dictum l="en">zay shtil</dictum>
+      <dictum l="ru">зай штиль</dictum>
+      <dictum l="ua">зай штіль</dictum>
+      <frequency>1</frequency>
+      <global>false</global>
+      <learned>50</learned>
+      <meaning l="en">cover</meaning>
+      <meaning l="ru">укрыти|е|я|ю|е|ем|и</meaning>
+      <meaning l="ua">укритт|я|я|ю|я|ям|і</meaning>
+      <object>false</object>
+      <offensive>false</offensive>
+      <rank>1</rank>
+      <target>none</target>
+    </node>
+    <node name="law" type="WordEffect">
+      <dictum l="en">vu shoymer</dictum>
+      <dictum l="ru">ву шоймер</dictum>
+      <dictum l="ua">ву шоймер</dictum>
+      <frequency>1</frequency>
+      <global>false</global>
+      <learned>75</learned>
+      <meaning l="en">the watch</meaning>
+      <meaning l="ru">страж|а|и|е|у|ей|е</meaning>
+      <meaning l="ua">варт|а|и|і|у|ою|і</meaning>
+      <object>false</object>
+      <offensive>false</offensive>
+      <rank>2</rank>
+      <target>none</target>
+    </node>
+    <node name="mark" type="WordEffect">
+      <dictum l="en">kuk dort</dictum>
+      <dictum l="ru">кук дорт</dictum>
+      <dictum l="ua">кук дорт</dictum>
+      <frequency>1</frequency>
+      <global>false</global>
+      <learned>90</learned>
+      <meaning l="en">the mark</meaning>
+      <meaning l="ru">метк|а|и|е|у|ой|е</meaning>
+      <meaning l="ua">мітк|а|и|і|у|ою|і</meaning>
+      <object>false</object>
+      <offensive>false</offensive>
+      <rank>3</rank>
+      <target>char</target>
+    </node>
+    <node name="note" type="WordEffect">
+      <dictum l="en">shrayb tseykhn</dictum>
+      <dictum l="ru">шрайб цейхн</dictum>
+      <dictum l="ua">шрайб цейхн</dictum>
+      <frequency>1</frequency>
+      <global>false</global>
+      <learned>75</learned>
+      <meaning l="en">a sign</meaning>
+      <meaning l="ru">знак||а|у||ом|е</meaning>
+      <meaning l="ua">знак||а|у||ом|у</meaning>
+      <object>false</object>
+      <offensive>false</offensive>
+      <rank>2</rank>
+      <target>text</target>
+    </node>
+    <node name="scarper" type="WordEffect">
+      <dictum l="en">antloyf gikh</dictum>
+      <dictum l="ru">антлойф гих</dictum>
+      <dictum l="ua">антлойф гіх</dictum>
+      <frequency>1</frequency>
+      <global>false</global>
+      <learned>90</learned>
+      <meaning l="en">the getaway</meaning>
+      <meaning l="ru">отрыв||а|у||ом|е</meaning>
+      <meaning l="ua">відрив||у|у||ом|і</meaning>
+      <object>false</object>
+      <offensive>false</offensive>
+      <rank>3</rank>
+      <target>text</target>
+    </node>
+  </effects>
+  <maxAlign>1000</maxAlign>
+  <minAlign>-1000</minAlign>
+  <name l="en">cant</name>
+  <name l="ru">арго</name>
+  <name l="ua">арго</name>
+  <races>
+    <node name="kender">
+      <level>1</level>
+      <maximum>50</maximum>
+    </node>
+    <node name="other">
+      <level>102</level>
+      <maximum>0</maximum>
+    </node>
+  </races>
+</Language>

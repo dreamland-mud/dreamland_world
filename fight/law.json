@@ -59,14 +59,15 @@
  },
 
  "quests": {
-  "_doc": "Raw law-abidance move for a completed questor quest, by quest type and then by scenario; default covers the rest of the type, 0 is no move. KillQuest is keyed by the hero's alignment at reward (evil or default). Positive moves count in the daily plus cap.",
+  "_doc": "Raw law-abidance move for a completed questor quest, by quest type and then by scenario; default covers the rest of the type, 0 is no move. KillQuest is keyed by the hero's alignment at reward (evil or default). GuildJob is keyed by the job's kind. Positive moves count in the daily plus cap.",
   "KidnapQuest": { "bidon": 3, "dragon": 3, "urchin": -2, "cyclop": -5, "urka": -5, "urka2": -5, "default": 0 },
   "KillQuest": { "evil": -2, "default": 2 },
   "LocateQuest": { "torturer": 0, "default": 2 },
   "StealQuest": { "default": 3 },
   "HealQuest": { "default": 2 },
   "BigQuest": { "default": 2 },
-  "BossHuntQuest": { "default": 2 }
+  "BossHuntQuest": { "default": 2 },
+  "GuildJob": { "contract": -2, "default": 0 }
  },
 
  "wanted_clear": {

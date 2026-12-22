@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<behavior type="SetBehavior">
+  <cmd></cmd>
+  <description l="en">{hh990Wear{x it to assemble the {hh5316Eternal Gloom set{x.</description>
+  <description l="ru">{hh990Надень{x, чтобы собрать {hh5316набор 'Вечный Мрак'{x.</description>
+  <description l="ua">{hh990Одягни{x, щоб зібрати {hh5316набір 'Вічний Морок'{x.</description>
+  <help id="5316" level="-1" type="BehaviorHelp">
+    <extra l="en">set eternal gloom pieces collection boots helmet greaves shield</extra>
+    <extra l="ru">набор вечный мрак вечного мрака части комплект сапоги шлем поножи щит</extra>
+    <extra l="ua">набір вічний морок вічного мороку частини комплект чоботи шолом поножі щит</extra>
+    <text l="en">This item is part of the Eternal Gloom set -- 4 pieces found in the Mausoleum: the boots, the helmet, the greaves and the shield of eternal gloom. Wear all 4 together to assemble the set: it makes you sturdier, shields you from dark and mental attacks, and now and then the gloom lashes out at your foe with holy force, hitting the undead harder. Wear only some pieces and you gain nothing extra.</text>
+    <text l="ru">Эта вещь -- часть набора 'Вечный Мрак' из 4 предметов, которые находят в Мавзолее: сапоги, шлем, поножи и щит вечного мрака. Надень все 4 вместе, чтобы собрать набор: он делает тебя крепче, защищает от темных и ментальных атак, а иногда мрак бьет твоего противника святой силой, и нежить -- сильнее прочих. Наденешь лишь часть -- ничего сверх не получишь.</text>
+    <text l="ua">Ця річ -- частина набору 'Вічний Морок' із 4 предметів, які знаходять у Мавзолеї: чоботи, шолом, поножі й щит вічного мороку. Надінь усі 4 разом, щоб зібрати набір: він робить тебе міцнішим, захищає від темних і ментальних атак, а часом морок бʼє твого супротивника святою силою, і нежить -- сильніше за інших. Надінеш лише частину -- нічого понад не отримаєш.</text>
+    <title l="en">{CSets:{x Eternal Gloom</title>
+    <title l="ru">{CНаборы: {xВечный Мрак</title>
+    <title l="ua">{CНабори:{x Вічний Морок</title>
+  </help>
+  <id>144</id>
+  <nameEn>Eternal Gloom</nameEn>
+  <nameRus>Вечный Мрак</nameRus>
+  <nameUa>Вічний Морок</nameUa>
+  <props>{&quot;double_neck&quot;:false,&quot;double_wrist&quot;:false,&quot;max_level&quot;:110,&quot;total_count&quot;:4}
+</props>
+  <affects>
+    <node>
+      <apply to="hit">120</apply>
+      <bits table="res_flags">negative mental</bits>
+    </node>
+    <node>
+      <apply to="hitroll">5</apply>
+    </node>
+    <node>
+      <apply to="damroll">5</apply>
+    </node>
+  </affects>
+  <msgComplete l="en">{DThe gloom closes over you like a grave lid, and the dead around you fall silent, listening.{x</msgComplete>
+  <msgComplete l="ru">{DМрак смыкается над тобой, как крышка гроба, и мертвые вокруг затихают, прислушиваясь.{x</msgComplete>
+  <msgComplete l="ua">{DМорок змикається над тобою, як віко труни, і мертві навколо затихають, дослухаючись.{x</msgComplete>
+  <target>obj</target>
+</behavior>

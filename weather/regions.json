@@ -1,0 +1,61 @@
+{
+    "_doc": "Climate regions (plug-ins/updates/weather.cpp). Each region drifts its own pressure on the month table plus 'offset' (lower = stormier) and turns its own sky. 'front': each tick a region moves 1/front of the way to its neighbours' mean pressure, 0 = off. Offsets are tuned with fronts on: normal +1, cold -3, hot +7 give winter storm 7.6% / 17% / 1.7% of the time. Climate: cold snows Long Shadows to Great Battles, normal snows in winter, hot never snows, none has no weather at all. Areas are file names; unlisted areas belong to the default region, whose state is the root .sky/.mmhg.",
+    "front": 40,
+    "regions": [
+        {
+            "id": "west", "default": true, "climate": "normal", "offset": 1,
+            "name": { "en": "the West", "ru": "Запад", "ua": "Захід" },
+            "neighbours": [ "north", "south", "east" ],
+            "areas": []
+        },
+        {
+            "id": "north", "climate": "cold", "offset": -3,
+            "name": { "en": "the North", "ru": "Север", "ua": "Північ" },
+            "neighbours": [ "west", "east", "dragon" ],
+            "areas": [
+                "blight.are", "solace.are", "htsolace.are", "camelot.are", "crystal2.are", "troy.are",
+                "lioncastle.are", "olympus.are", "orodruin.are", "firetop2.are", "arcadia.are", "drakyri.are",
+                "westland.are", "abyss2.are", "deadsea.are", "unholy.are", "antharia.are", "hut.are",
+                "knightcastle.are"
+            ]
+        },
+        {
+            "id": "south", "climate": "cold", "offset": -3,
+            "name": { "en": "the South", "ru": "Юг", "ua": "Південь" },
+            "neighbours": [ "west", "east", "dragon" ],
+            "areas": [
+                "amber_floor1.are", "amber_city.are", "amber_area.are", "mahntor.are", "iceberg.are",
+                "bloodsea.are", "goldsea.are"
+            ]
+        },
+        {
+            "id": "east", "climate": "hot", "offset": 7,
+            "name": { "en": "the East", "ru": "Восток", "ua": "Схід" },
+            "neighbours": [ "north", "west", "south", "dragon" ],
+            "areas": [
+                "newthalos.are", "htnewthalos.are", "htnewthalos_lane.are", "oldthalos.are", "bazaar.are",
+                "galeon.are", "eastern.are", "pyramid.are", "gtown.are", "grove.are", "shaolin.are",
+                "tananda.are", "aarak2.are", "canyon.are"
+            ]
+        },
+        {
+            "id": "dragon", "climate": "normal", "offset": 1,
+            "name": { "en": "the Dragon Coast", "ru": "Побережье Дракона", "ua": "Узбережжя Дракона" },
+            "neighbours": [ "north", "east", "south" ],
+            "areas": [
+                "dragonsea.are", "dark2.are", "alice.are", "nation.are", "intro.are", "freeport.are",
+                "isles.are"
+            ]
+        },
+        {
+            "id": "none", "climate": "none", "offset": 0,
+            "name": { "en": "beyond the weather", "ru": "Вне погоды", "ua": "Поза погодою" },
+            "neighbours": [],
+            "areas": [
+                "armagddn.are", "astral.are", "tohell.are", "nirvana.are", "galaxy.are", "dream.are",
+                "geometry.are", "immort.are", "drow.are", "htdrow.are", "under2.are", "ryzen2.are",
+                "sewer.are", "trilium.are", "ghostcavern.are"
+            ]
+        }
+    ]
+}

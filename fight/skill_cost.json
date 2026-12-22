@@ -55,6 +55,11 @@
    "mana_k": 160,
    "cap": 300,
    "what": "2-round casts, room effects, tier 1 nukes"
+  },
+  "chan": {
+   "mana_k": 25,
+   "cap": 100,
+   "what": "channels, paid again every combat round: the spam rate on one round's power (mana_k 50 / sqrt(4 rounds held)). The XML number is also the opening cast"
   }
  },
  "spells": {
@@ -168,6 +173,7 @@
   "flamestrike": "spam",
   "floating disc": "util",
   "flood": "util",
+  "flux state": "chan",
   "fly": "upkeep",
   "fortitude": "upkeep",
   "frenzy": "upkeep",
@@ -306,6 +312,7 @@
   "tesla retribution": "burst",
   "tesseract": "ritual",
   "thornhide": "upkeep",
+  "tornado": "chan",
   "totem": "ritual",
   "transform": "upkeep",
   "turn": "spam",
@@ -320,6 +327,7 @@
   "wrath": "spam"
  },
  "skills": {
+  "ambush": "fight",
   "assassinate": "fight",
   "backstab": "fight",
   "bash": "spam",
@@ -329,7 +337,7 @@
   "bloodlet": "spam",
   "bloodthirst": "upkeep",
   "camouflage": "upkeep",
-  "circle": "spam",
+  "case": "fight",
   "claw": "spam",
   "cleave": "fight",
   "concentrate": "upkeep",
@@ -340,7 +348,7 @@
   "dominate": "fight",
   "endure": "upkeep",
   "envenom": "fight",
-  "escape": "fight",
+  "escape": "spam",
   "fade": "upkeep",
   "feint": "spam",
   "grab": "spam",
@@ -388,24 +396,24 @@
   "weapon cleave": "fight"
  },
  "keep": {
-  "ambush": "own price 0 in fight/spell_value.json (model has no value for it): price it there first",
   "bandage": "C++ special path, not the XML number",
   "bonedagger": "no <move>: costs mana only",
   "bow": "XML <move> plus a Fenia charge: price both together",
   "caltraps": "XML <move> plus a Fenia charge: price both together",
+  "circle": "Kit 2026-12-19: stays at 30 moves after its own price rose to 2.42 M (watch rule)",
   "detect hidden": "no class learns it (item, god or race gift): priced by its source",
   "dragon strength": "no class learns it (item, god or race gift): priced by its source",
   "fervor": "no class learns it (item, god or race gift): priced by its source",
-  "flux state": "channel, charged every combat round by its affect: own class in P6",
   "general purpose": "no class learns it (item, god or race gift): priced by its source",
   "hallucinate": "no class learns it (item, god or race gift): priced by its source",
-  "hara kiri": "own price 0 in fight/spell_value.json (model has no value for it): price it there first",
+  "hara kiri": "ritual, not a combat use: util and ritual skills have no move ruler",
   "high explosive": "no class learns it (item, god or race gift): priced by its source",
   "kassandra": "no class learns it (item, god or race gift): priced by its source",
   "magic jar": "charge 0 in fight/spell_value.json (PK or clan special): price it there first",
   "matandra": "no class learns it (item, god or race gift): priced by its source",
   "misogi": "XML <move> plus a Fenia charge: price both together",
   "regrow": "no <mana>: charged by its skedit penalty through applyPenalty()",
+  "shapeshift": "channel (class chan), but a skill: the tool writes only <move> for skills, so its hand-set <mana> 40 a round is the chan ruler at own 0.66 M; Wrath pays form_upkeep in fight/subclasses.json",
   "sebat": "no class learns it (item, god or race gift): priced by its source",
   "second weapon": "its own price is the passive dual-wield value; the command only wields the weapon, so a per-use price is no lever",
   "shadowlife": "charge 0 in fight/spell_value.json (PK or clan special): price it there first",
@@ -413,8 +421,7 @@
   "spores": "no class learns it (item, god or race gift): priced by its source",
   "stalker": "charge 0 in fight/spell_value.json (PK or clan special): price it there first",
   "testspell": "no class learns it (item, god or race gift): priced by its source",
-  "tornado": "channel, charged every combat round by its affect: own class in P6",
-  "vampire": "own price 0 in fight/spell_value.json (model has no value for it): price it there first",
+  "vampire": "form toggle, not a combat use: priced by the class, no move ruler",
   "windfall": "no charge price in fight/spell_value.json yet"
  }
 }

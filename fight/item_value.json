@@ -1,5 +1,5 @@
 {
- "_doc": "One item value model, shared by the gear advisor (service advice, characterwrapper.cpp ga_*), the random item generator and Fenia's item measure (.config(\"fight/item_value\")). Units are gear-score points. melee/caster: per-profile weight per point of an apply (level/slevel/skill_level_* per +1, beats per -1% skill lag; saves is the fallback for shared.saves_by_level). shared: profile-independent weights; saves_by_level / saves_pts_per_pct: the svs price by level (see _doc_saves_by_level); ac_weight is the flat weight per composite armor point under the armor model (ac_base at level 1 falling to 0 at ac_zero_level, with the profile ac_floor, only applies without it); materials_ref_level: the level the flat materials prices are set at; they scale by one M at the item level. trigger_spells: {vnum: [spell, ...]} an onEquip script casts on the wearer while worn (\"grant:<skill>\" = a skill it lends), scored at their worn (grant) price in fight/spell_value.json. A Fenia trigger by itself scores nothing. first_life_only: vnums a remorted char cannot wear (Hut trinkets), never advised after a remort. flags: [melee, caster] per affect flag (a flag the char can self-cast counts 10%). res: [res, imm, vuln] per damage class (resists do not stack). measure: one roll of the item measure (M) and the slot factors (rolls = level / factor), tier budgets in M. grant_skill: what an item-granted skill is worth to its wearer. agile: the gear sage's third profile, a sparse block over melee (see its _doc); M, the generators, crafts and prices read only melee and caster. A missing key falls back to the compiled default. docs/plans/armor-generator.md, docs/plans/gear-sage-agile-profile.md.",
+ "_doc": "One item value model, shared by the gear advisor (service advice, characterwrapper.cpp ga_*), the random item generator and Fenia's item measure (.config(\"fight/item_value\")). Units are gear-score points. melee/caster: per-profile weight per point of an apply (level/slevel/skill_level_* per +1, beats per -1% skill lag, mana_cost per -1% spell and prayer cost; saves is the fallback for shared.saves_by_level). shared: profile-independent weights; saves_by_level / saves_pts_per_pct: the svs price by level (see _doc_saves_by_level); ac_weight is the flat weight per composite armor point under the armor model (ac_base at level 1 falling to 0 at ac_zero_level, with the profile ac_floor, only applies without it); materials_ref_level: the level the flat materials prices are set at; they scale by one M at the item level. trigger_spells: {vnum: [spell, ...]} an onEquip script casts on the wearer while worn (\"grant:<skill>\" = a skill it lends), scored at their worn (grant) price in fight/spell_value.json. A Fenia trigger by itself scores nothing. first_life_only: vnums a remorted char cannot wear (Hut trinkets), never advised after a remort. flags: [melee, caster] per affect flag (a flag the char can self-cast counts 10%). res: [res, imm, vuln] per damage class (resists do not stack). measure: one roll of the item measure (M) and the slot factors (rolls = level / factor), tier budgets in M. grant_skill: what an item-granted skill is worth to its wearer. agile: the gear sage's third profile, a sparse block over melee (see its _doc); M, the generators, crafts and prices read only melee and caster. A missing key falls back to the compiled default. docs/plans/armor-generator.md, docs/plans/gear-sage-agile-profile.md.",
  "melee": {
   "hp": 1.0,
   "mana": 0.1,
@@ -20,6 +20,7 @@
   "skill_level_group": 8.0,
   "skill_level_skill": 4.0,
   "beats": 4.0,
+  "mana_cost": 0.0,
   "move": 0.3
  },
  "caster": {
@@ -42,6 +43,7 @@
   "skill_level_group": 18.0,
   "skill_level_skill": 9.0,
   "beats": 6.0,
+  "mana_cost": 9.0,
   "move": 0.05,
   "ac_floor": 0.1
  },

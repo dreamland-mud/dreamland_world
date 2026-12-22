@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<skill type="GenericSkill">
+  <affect type="DefaultAffectHandler">
+    <removeCharSelf>Обида проходит, и ты снова следишь за защитой.</removeCharSelf>
+  </affect>
+  <beats>12</beats>
+  <command type="DefaultSkillCommand">
+    <argtype>char_fight</argtype>
+    <cat>class</cat>
+    <hint l="en">(the Guild) rile your opponent into dropping its guard</hint>
+    <hint l="ru">(Гильдия) раззадорить противника, чтобы он забыл о защите</hint>
+    <hint l="ua">(Гільдія) роздражнити супротивника, щоб він забув про захист</hint>
+    <name l="en">jeer</name>
+    <name l="ru">подначка</name>
+    <name l="ua">підколка</name>
+    <order>player_only</order>
+    <position>fight</position>
+  </command>
+  <dammsg mg="m"></dammsg>
+  <group registry="skillGroup">adventure</group>
+  <help id="5331" level="-1" type="SkillHelp">
+    <text l="en">%FMT% *%CMD% _target_*
+
+Kender have an insult for every occasion, and now and then they teach a good one to a thief of the Guild.</text>
+    <text l="ru">%FMT% *%CMD% _цель_*
+
+У кендеров есть дразнилка на любой случай, и изредка они учат хорошей какого-нибудь вора Гильдии.</text>
+    <text l="ua">%FMT% *%CMD% _ціль_*
+
+У кендерів є дражнилка на будь-який випадок, і зрідка вони вчать доброї якогось злодія Гільдії.</text>
+  </help>
+  <move>25</move>
+  <name l="en">kender jeer</name>
+  <name l="ru">кендерская подначка</name>
+  <name l="ua">кендерська підколка</name>
+  <negative>true</negative>
+  <webColumn>none</webColumn>
+</skill>

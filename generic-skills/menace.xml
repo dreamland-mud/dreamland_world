@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<skill type="GenericSkill">
+  <affect type="DefaultAffectHandler">
+    <removeCharSelf>Страх отпускает, и рука снова тверда.</removeCharSelf>
+  </affect>
+  <beats>12</beats>
+  <command type="DefaultSkillCommand">
+    <argtype>char_fight</argtype>
+    <cat>class</cat>
+    <hint l="en">(the Guild) lean on your opponent until its hand shakes</hint>
+    <hint l="ru">(Гильдия) запугать противника, чтобы у него дрогнула рука</hint>
+    <hint l="ua">(Гільдія) залякати супротивника, щоб у нього затремтіла рука</hint>
+    <name l="en">menace</name>
+    <name l="ru">наезд</name>
+    <name l="ua">наїзд</name>
+    <order>player_only</order>
+    <position>fight</position>
+  </command>
+  <dammsg mg="m"></dammsg>
+  <group registry="skillGroup">adventure</group>
+  <help id="5326" level="-1" type="SkillHelp">
+    <text l="en">Some thieves of the Guild are said to know the right word to say to a man in the middle of a fight. The man rarely repeats it.</text>
+    <text l="ru">Говорят, некоторые воры Гильдии знают, какое слово шепнуть противнику посреди боя. Повторять его потом никто не любит.</text>
+    <text l="ua">Кажуть, деякі злодії Гільдії знають, яке слово шепнути супротивникові посеред бою. Повторювати його потім ніхто не любить.</text>
+  </help>
+  <move>55</move>
+  <name l="en">menace</name>
+  <name l="ru">наезд</name>
+  <name l="ua">наїзд</name>
+  <negative>true</negative>
+  <webColumn>none</webColumn>
+</skill>

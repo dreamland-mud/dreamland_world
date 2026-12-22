@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<skill type="GenericSkill">
+  <affect type="DefaultAffectHandler">
+  </affect>
+  <beats>12</beats>
+  <command type="DefaultSkillCommand">
+    <argtype>undef</argtype>
+    <cat>class</cat>
+    <hint l="en">(the Guild) ask the Knife's window where somebody is</hint>
+    <hint l="ru">(Гильдия) спросить у окна Ножа, где кто-то сейчас</hint>
+    <hint l="ua">(Гільдія) спитати у вікна Ножа, де хтось зараз</hint>
+    <name l="en">window</name>
+    <name l="ru">окно</name>
+    <name l="ua">вікно</name>
+    <order>player_only</order>
+    <position>stand</position>
+  </command>
+  <dammsg mg="m"></dammsg>
+  <group registry="skillGroup">adventure</group>
+  <help id="5336" level="-1" type="SkillHelp">
+    <text l="en">%FMT% *%CMD% _name_*
+
+The Assassins' Guild of the UnderDark finds whoever it is looking for. Now and then it looks on behalf of a friend.</text>
+    <text l="ru">%FMT% *%CMD% _имя_*
+
+Гильдия Ассассинов Подземья находит всех, кого ищет. Изредка она ищет по просьбе друга.</text>
+    <text l="ua">%FMT% *%CMD% _імʼя_*
+
+Гільдія Асасинів Підземʼя знаходить усіх, кого шукає. Зрідка вона шукає на прохання друга.</text>
+  </help>
+  <move>20</move>
+  <name l="en">knife window</name>
+  <name l="ru">окно Ножа</name>
+  <name l="ua">вікно Ножа</name>
+  <webColumn>none</webColumn>
+</skill>

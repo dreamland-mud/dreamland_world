@@ -2,55 +2,56 @@
  // Density (rho): measured in SI kg/m3, converted into g/cm3 in fenia
  // Hardness: abstract scale (roughly Mohs), measured from -1 to 10
  // -1 means "indestructible", 0 means 100% elastic (water), 8-10 means "tough"
+ // Conductivity: 0-10, how easily heat passes through (metals and minerals only); absent = 5, neutral
  // breaks_into: VNUM of chunk or dust the material is disassembled into
  // Price: silver per kg of the material, added to the auto cost of an item made of it (fight/item_value.json cost); absent = 0
  // Burning temp is ~100-150C for each point, 0 is inflammable, -1 extinguishes fire
  
  // metals: 0-13
- { "name": "adamantite", "breaks_into": "1313", "price": 4000, "rho": 6100, "hardness": 9, "burns": 0, "floats": -1, "type": "metal", "flags": "tough", "vuln": "", "uaname": "адамантит||у|ові||ом|і", "rname": "адамантит||а|у||ом|е" }, // "dull, heavy and dense" (c) adnd
- { "name": "brass", "breaks_into": "28008", "price": 20, "rho": 8600, "hardness": 3, "burns": 0, "floats": -1, "type": "metal", "flags": "", "vuln": "", "uaname": "латун|ь|і|і|ь|ню|і", "rname": "латун|ь|и|и|ь|ью|и" },
- { "name": "bronze", "breaks_into": "28009", "price": 20, "rho": 8770, "hardness": 4, "burns": 0, "floats": -1, "type": "metal", "flags": "", "vuln": "", "uaname": "бронз|а|и|і|у|ою|і", "rname": "бронз|а|ы|е|у|ой|е" },
- { "name": "copper", "breaks_into": "28014", "price": 15, "rho": 8940, "hardness": 2, "burns": 0, "floats": -1, "type": "metal", "flags": "", "vuln": "", "uaname": "мід|ь|і|і|ь|дю|і", "rname": "мед|ь|и|и|ь|ью|и" },
- { "name": "gold", "breaks_into": "1311", "price": 5500, "rho": 19320, "hardness": 3, "burns": 0, "floats": -1, "type": "metal", "flags": "", "vuln": "", "uaname": "золот|о|а|у|о|ом|і", "rname": "золот|о|а|у|о|ом|е" },
- { "name": "iron", "breaks_into": "6521", "price": 10, "rho": 7870, "hardness": 5, "burns": 0, "floats": -1, "type": "metal", "flags": "", "vuln": "iron", "uaname": "заліз|о|а|у|о|ом|і", "rname": "желез|о|а|у|о|ом|е" },
- { "name": "lead", "breaks_into": "28027", "price": 2, "rho": 11340, "hardness": 2, "burns": 0, "floats": -1, "type": "metal", "flags": "", "vuln": "", "uaname": "свин|ець|цю|цеві|ець|цем|цеві", "rname": "свин|ец|ца|цу|ец|цом|це" },
- { "name": "metal", "breaks_into": "12333", "price": 5, "rho": 8000, "hardness": 5, "burns": 0, "floats": -1, "type": "metal", "flags": "", "vuln": "", "uaname": "метал||у|ові||ом|і", "rname": "металл||а|у||ом|е" },
- { "name": "mithril", "breaks_into": "1312", "price": 3000, "rho": 4000, "hardness": 8, "burns": 0, "floats": -1, "type": "metal", "flags": "tough", "vuln": "mithril", "uaname": "мітрил||у|ові||ом|і", "rname": "мифрил||а|у||ом|е" }, // "reflective, light and pure" (c) adnd
- { "name": "platinum", "breaks_into": "2426", "price": 11000, "rho": 21450, "hardness": -1, "burns": 0, "floats": -1, "type": "metal", "flags": "indestr", "vuln": "", "uaname": "платин|а|и|і|у|ою|і", "rname": "платин|а|ы|е|у|ой|е" }, 
- { "name": "silver", "breaks_into": "1310", "price": 260, "rho": 10500, "hardness": 3, "burns": 0, "floats": -1, "type": "metal", "flags": "", "vuln": "silver", "uaname": "срібл|о|а|у|о|ом|і", "rname": "серебр|о|а|у|о|ом|е" },
- { "name": "steel", "breaks_into": "28015", "price": 20, "rho": 7810, "hardness": 7, "burns": 0, "floats": -1, "type": "metal", "flags": "", "vuln": "iron", "uaname": "стал|ь|і|і|ь|лю|і", "rname": "стал|ь|и|и|ь|ью|и" },
- { "name": "tin", "breaks_into": "28016", "price": 10, "rho": 7310, "hardness": 2, "burns": 0, "floats": -1, "type": "metal", "flags": "", "vuln": "", "uaname": "олов|о|а|у|о|ом|і", "rname": "олов|о|а|у|о|ом|е" },
- { "name": "titanium", "breaks_into": "2428", "price": 500, "rho": 4540, "hardness": 8, "burns": 0, "floats": -1, "type": "metal", "flags": "tough", "vuln": "", "uaname": "титан||а|ові||ом|і", "rname": "титан||а|у||ом|е" },
+ { "name": "adamantite", "breaks_into": "1313", "price": 4000, "rho": 6100, "hardness": 9, "conductivity": 3, "burns": 0, "floats": -1, "type": "metal", "flags": "tough", "vuln": "", "uaname": "адамантит||у|ові||ом|і", "rname": "адамантит||а|у||ом|е" }, // "dull, heavy and dense" (c) adnd
+ { "name": "brass", "breaks_into": "28008", "price": 20, "rho": 8600, "hardness": 3, "conductivity": 8, "burns": 0, "floats": -1, "type": "metal", "flags": "", "vuln": "", "uaname": "латун|ь|і|і|ь|ню|і", "rname": "латун|ь|и|и|ь|ью|и" },
+ { "name": "bronze", "breaks_into": "28009", "price": 20, "rho": 8770, "hardness": 4, "conductivity": 6, "burns": 0, "floats": -1, "type": "metal", "flags": "", "vuln": "", "uaname": "бронз|а|и|і|у|ою|і", "rname": "бронз|а|ы|е|у|ой|е" },
+ { "name": "copper", "breaks_into": "28014", "price": 15, "rho": 8940, "hardness": 2, "conductivity": 10, "burns": 0, "floats": -1, "type": "metal", "flags": "", "vuln": "", "uaname": "мід|ь|і|і|ь|дю|і", "rname": "мед|ь|и|и|ь|ью|и" },
+ { "name": "gold", "breaks_into": "1311", "price": 5500, "rho": 19320, "hardness": 3, "conductivity": 9, "burns": 0, "floats": -1, "type": "metal", "flags": "", "vuln": "", "uaname": "золот|о|а|у|о|ом|і", "rname": "золот|о|а|у|о|ом|е" },
+ { "name": "iron", "breaks_into": "6521", "price": 10, "rho": 7870, "hardness": 5, "conductivity": 7, "burns": 0, "floats": -1, "type": "metal", "flags": "", "vuln": "iron", "uaname": "заліз|о|а|у|о|ом|і", "rname": "желез|о|а|у|о|ом|е" },
+ { "name": "lead", "breaks_into": "28027", "price": 2, "rho": 11340, "hardness": 2, "conductivity": 6, "burns": 0, "floats": -1, "type": "metal", "flags": "", "vuln": "", "uaname": "свин|ець|цю|цеві|ець|цем|цеві", "rname": "свин|ец|ца|цу|ец|цом|це" },
+ { "name": "metal", "breaks_into": "12333", "price": 5, "rho": 8000, "hardness": 5, "conductivity": 7, "burns": 0, "floats": -1, "type": "metal", "flags": "", "vuln": "", "uaname": "метал||у|ові||ом|і", "rname": "металл||а|у||ом|е" },
+ { "name": "mithril", "breaks_into": "1312", "price": 3000, "rho": 4000, "hardness": 8, "conductivity": 8, "burns": 0, "floats": -1, "type": "metal", "flags": "tough", "vuln": "mithril", "uaname": "мітрил||у|ові||ом|і", "rname": "мифрил||а|у||ом|е" }, // "reflective, light and pure" (c) adnd
+ { "name": "platinum", "breaks_into": "2426", "price": 11000, "rho": 21450, "hardness": -1, "conductivity": 7, "burns": 0, "floats": -1, "type": "metal", "flags": "indestr", "vuln": "", "uaname": "платин|а|и|і|у|ою|і", "rname": "платин|а|ы|е|у|ой|е" }, 
+ { "name": "silver", "breaks_into": "1310", "price": 260, "rho": 10500, "hardness": 3, "conductivity": 10, "burns": 0, "floats": -1, "type": "metal", "flags": "", "vuln": "silver", "uaname": "срібл|о|а|у|о|ом|і", "rname": "серебр|о|а|у|о|ом|е" },
+ { "name": "steel", "breaks_into": "28015", "price": 20, "rho": 7810, "hardness": 7, "conductivity": 6, "burns": 0, "floats": -1, "type": "metal", "flags": "", "vuln": "iron", "uaname": "стал|ь|і|і|ь|лю|і", "rname": "стал|ь|и|и|ь|ью|и" },
+ { "name": "tin", "breaks_into": "28016", "price": 10, "rho": 7310, "hardness": 2, "conductivity": 7, "burns": 0, "floats": -1, "type": "metal", "flags": "", "vuln": "", "uaname": "олов|о|а|у|о|ом|і", "rname": "олов|о|а|у|о|ом|е" },
+ { "name": "titanium", "breaks_into": "2428", "price": 500, "rho": 4540, "hardness": 8, "conductivity": 4, "burns": 0, "floats": -1, "type": "metal", "flags": "tough", "vuln": "", "uaname": "титан||а|ові||ом|і", "rname": "титан||а|у||ом|е" },
 
  // gems: 14-26
- { "name": "amethyst", "breaks_into": "28049", "price": 5000, "rho": 2650, "hardness": 7, "burns": 0, "floats": -1, "type": "gem mineral", "flags": "", "vuln": "", "uaname": "аметист||у|ові||ом|і", "rname": "аметист||а|у||ом|е" },
- { "name": "diamond", "breaks_into": "3377", "price": 50000, "rho": 3500, "hardness": 9, "burns": 0, "floats": -1, "type": "gem mineral", "flags": "tough", "vuln": "", "uaname": "алмаз||у|ові||ом|і", "rname": "алмаз||а|у||ом|е" },
- { "name": "emerald", "breaks_into": "3375", "price": 30000, "rho": 1850, "hardness": 8, "burns": 0, "floats": -1, "type": "gem mineral", "flags": "tough", "vuln": "", "uaname": "смарагд||у|ові||ом|і", "rname": "изумруд||а|у||ом|е" },
- { "name": "garnet", "breaks_into": "3374", "price": 5000, "rho": 3000, "hardness": 7, "burns": 0, "floats": -1, "type": "gem mineral", "flags": "", "vuln": "", "uaname": "гранат||а|ові||ом|і", "rname": "гранат||а|у||ом|е" },
- { "name": "jade", "breaks_into": "29833", "price": 4000, "rho": 3000, "hardness": 6, "burns": 0, "floats": -1, "type": "gem mineral", "flags": "", "vuln": "", "uaname": "нефрит||у|ові||ом|і", "rname": "нефрит||а|у||ом|е" },
- { "name": "lapis", "breaks_into": "5029", "price": 3000, "rho": 2400, "hardness": 5, "burns": 0, "floats": -1, "type": "gem mineral", "flags": "", "vuln": "", "uaname": "лазурит||у|ові||ом|і", "rname": "лазурит||а|у||ом|е" },
- { "name": "moonstone", "breaks_into": "9001", "price": 4000, "rho": 2570, "hardness": 6, "burns": 0, "floats": -1, "type": "gem mineral", "flags": "", "vuln": "", "uaname": "місячн|ий|ого|ому|ий|им|ому кам|інь|еня|еню|інь|енем|ені", "rname": "лунн|ый|ого|ому|ый|ым|ом кам|ень|ня|ню|ень|нем|не" },
- { "name": "onyx", "breaks_into": "16087", "price": 3000, "rho": 2610, "hardness": 7, "burns": 0, "floats": -1, "type": "gem mineral", "flags": "", "vuln": "", "uaname": "онікс||у|ові||ом|і", "rname": "оникс||а|у||ом|е" },
- { "name": "opal", "breaks_into": "10449", "price": 10000, "rho": 2190, "hardness": 6, "burns": 0, "floats": -1, "type": "gem mineral", "flags": "", "vuln": "", "uaname": "опал||у|ові||ом|і", "rname": "опал||а|у||ом|е" },
- { "name": "ruby", "breaks_into": "3376", "price": 30000, "rho": 4010, "hardness": 8, "burns": 0, "floats": -1, "type": "gem mineral", "flags": "tough", "vuln": "", "uaname": "рубін||а|ові||ом|і", "rname": "рубин||а|у||ом|е" },
- { "name": "sapphire", "breaks_into": "3378", "price": 30000, "rho": 3950, "hardness": 9, "burns": 0, "floats": -1, "type": "gem mineral", "flags": "tough", "vuln": "", "uaname": "сапфір||у|ові||ом|і", "rname": "сапфир||а|у||ом|е" },
- { "name": "topaz", "breaks_into": "29234", "price": 10000, "rho": 3530, "hardness": 8, "burns": 0, "floats": -1, "type": "gem mineral", "flags": "tough", "vuln": "", "uaname": "топаз||у|ові||ом|і", "rname": "топаз||а|у||ом|е" },
- { "name": "amber", "breaks_into": "28048", "price": 2000, "rho": 1070, "hardness": 3, "burns": 0, "floats": -1, "type": "gem organic mineral", "flags": "", "vuln": "", "uaname": "бурштин||у|ові||ом|і", "rname": "янтар|ь|я|ю|ь|ем|е" }, 
+ { "name": "amethyst", "breaks_into": "28049", "price": 5000, "rho": 2650, "hardness": 7, "conductivity": 5, "burns": 0, "floats": -1, "type": "gem mineral", "flags": "", "vuln": "", "uaname": "аметист||у|ові||ом|і", "rname": "аметист||а|у||ом|е" },
+ { "name": "diamond", "breaks_into": "3377", "price": 50000, "rho": 3500, "hardness": 9, "conductivity": 10, "burns": 0, "floats": -1, "type": "gem mineral", "flags": "tough", "vuln": "", "uaname": "алмаз||у|ові||ом|і", "rname": "алмаз||а|у||ом|е" },
+ { "name": "emerald", "breaks_into": "3375", "price": 30000, "rho": 1850, "hardness": 8, "conductivity": 4, "burns": 0, "floats": -1, "type": "gem mineral", "flags": "tough", "vuln": "", "uaname": "смарагд||у|ові||ом|і", "rname": "изумруд||а|у||ом|е" },
+ { "name": "garnet", "breaks_into": "3374", "price": 5000, "rho": 3000, "hardness": 7, "conductivity": 4, "burns": 0, "floats": -1, "type": "gem mineral", "flags": "", "vuln": "", "uaname": "гранат||а|ові||ом|і", "rname": "гранат||а|у||ом|е" },
+ { "name": "jade", "breaks_into": "29833", "price": 4000, "rho": 3000, "hardness": 6, "conductivity": 4, "burns": 0, "floats": -1, "type": "gem mineral", "flags": "", "vuln": "", "uaname": "нефрит||у|ові||ом|і", "rname": "нефрит||а|у||ом|е" },
+ { "name": "lapis", "breaks_into": "5029", "price": 3000, "rho": 2400, "hardness": 5, "conductivity": 3, "burns": 0, "floats": -1, "type": "gem mineral", "flags": "", "vuln": "", "uaname": "лазурит||у|ові||ом|і", "rname": "лазурит||а|у||ом|е" },
+ { "name": "moonstone", "breaks_into": "9001", "price": 4000, "rho": 2570, "hardness": 6, "conductivity": 3, "burns": 0, "floats": -1, "type": "gem mineral", "flags": "", "vuln": "", "uaname": "місячн|ий|ого|ому|ий|им|ому кам|інь|еня|еню|інь|енем|ені", "rname": "лунн|ый|ого|ому|ый|ым|ом кам|ень|ня|ню|ень|нем|не" },
+ { "name": "onyx", "breaks_into": "16087", "price": 3000, "rho": 2610, "hardness": 7, "conductivity": 4, "burns": 0, "floats": -1, "type": "gem mineral", "flags": "", "vuln": "", "uaname": "онікс||у|ові||ом|і", "rname": "оникс||а|у||ом|е" },
+ { "name": "opal", "breaks_into": "10449", "price": 10000, "rho": 2190, "hardness": 6, "conductivity": 2, "burns": 0, "floats": -1, "type": "gem mineral", "flags": "", "vuln": "", "uaname": "опал||у|ові||ом|і", "rname": "опал||а|у||ом|е" },
+ { "name": "ruby", "breaks_into": "3376", "price": 30000, "rho": 4010, "hardness": 8, "conductivity": 6, "burns": 0, "floats": -1, "type": "gem mineral", "flags": "tough", "vuln": "", "uaname": "рубін||а|ові||ом|і", "rname": "рубин||а|у||ом|е" },
+ { "name": "sapphire", "breaks_into": "3378", "price": 30000, "rho": 3950, "hardness": 9, "conductivity": 6, "burns": 0, "floats": -1, "type": "gem mineral", "flags": "tough", "vuln": "", "uaname": "сапфір||у|ові||ом|і", "rname": "сапфир||а|у||ом|е" },
+ { "name": "topaz", "breaks_into": "29234", "price": 10000, "rho": 3530, "hardness": 8, "conductivity": 5, "burns": 0, "floats": -1, "type": "gem mineral", "flags": "tough", "vuln": "", "uaname": "топаз||у|ові||ом|і", "rname": "топаз||а|у||ом|е" },
+ { "name": "amber", "breaks_into": "28048", "price": 2000, "rho": 1070, "hardness": 3, "conductivity": 1, "burns": 0, "floats": -1, "type": "gem organic mineral", "flags": "", "vuln": "", "uaname": "бурштин||у|ові||ом|і", "rname": "янтар|ь|я|ю|ь|ем|е" }, 
  
  // minerals: 27-40   
- { "name": "quartz", "breaks_into": "5243", "rho": 2650, "hardness": 7, "burns": 0, "floats": -1, "type": "mineral", "flags": "", "vuln": "", "uaname": "кварц||у|ові||ом|і", "rname": "кварц||а|у||ем|е" },
- { "name": "ceramics", "breaks_into": "29236", "rho": 2400, "hardness": 2, "burns": 0, "floats": -1, "type": "mineral", "flags": "fragile", "vuln": "", "uaname": "керамік|а|и|ці|у|ою|ці", "rname": "керамик|а|и|е|у|ой|е" },
- { "name": "clay", "breaks_into": "1300", "rho": 2000, "hardness": 2, "burns": 0, "floats": 0, "type": "mineral", "flags": "", "vuln": "", "uaname": "глин|а|и|і|у|ою|і", "rname": "глин|а|ы|е|у|ой|е" },       
- { "name": "glass", "breaks_into": "5615", "rho": 2500, "hardness": 2, "burns": 0,  "floats": -1, "type": "mineral",   "flags": "fragile", "vuln": "", "uaname": "скл|о|а|у|о|ом|і", "rname": "стекл|о|а|у|о|ом|е" },
- { "name": "ground", "breaks_into": "1300", "rho": 1600, "hardness": 1, "burns": -1, "floats": 0, "type": "mineral", "flags": "", "vuln": "", "uaname": "ґрунт||у|ові||ом|і", "rname": "грунт||а|у||ом|е" },
- { "name": "marble", "breaks_into": "29236", "rho": 2710, "hardness": 6, "burns": 0, "floats": -1, "type": "mineral", "flags": "", "vuln": "", "uaname": "мармур||у|ові||ом|і", "rname": "мрамор||а|у||ом|е" },
- { "name": "obsidian", "breaks_into": "1390", "rho": 2550, "hardness": 3, "burns": 0, "floats": -1, "type": "mineral", "flags": "fragile", "vuln": "", "uaname": "обсидіан||у|ові||ом|і", "rname": "обсидиан||а|у||ом|е" },
- { "name": "paraben", "breaks_into": "9613", "rho": 930, "hardness": 1, "burns": 1, "floats": 1, "type": "mineral", "flags": "melting", "vuln": "", "uaname": "парафін||у|ові||ом|і", "rname": "парафин||а|у||ом|е" },
- { "name": "plastic", "breaks_into": "9613", "rho": 1175, "hardness": 3, "burns": 3, "floats": 0, "type": "mineral", "flags": "melting", "vuln": "", "uaname": "пластик||у|ові||ом|ові", "rname": "пластик||а|у||ом|е" },
- { "name": "stone", "breaks_into": "29236", "rho": 2700, "hardness": 6, "burns": 0, "floats": -1, "type": "mineral", "flags": "", "vuln": "", "uaname": "кам|інь|еня|еню|інь|енем|ені", "rname": "кам|ень|ня|ню|ень|нем|не" },
- { "name": "sulfur", "breaks_into": "9615", "rho": 2070, "hardness": 1, "burns": 2, "floats": 1, "type": "mineral", "flags": "", "vuln": "", "uaname": "сір|ка|ки|ці|ку|кою|ці", "rname": "сер|а|ы|е|у|ой|е" },
- { "name": "chalk", "breaks_into": "28017", "rho": 2500, "hardness": 1, "burns": 0, "floats": -1, "type": "mineral", "flags": "", "vuln": "", "uaname": "крейд|а|и|і|у|ою|і", "rname": "мел||а|у||ом|е" },
- { "name": "sandstone", "breaks_into": "5615", "rho": 2320, "hardness": 3, "burns": 0, "floats": -1, "type": "mineral", "flags": "fragile", "vuln": "", "uaname": "пісковик||у|ові||ом|ові", "rname": "песчаник||а|у||ом|е" }, 
+ { "name": "quartz", "breaks_into": "5243", "rho": 2650, "hardness": 7, "conductivity": 5, "burns": 0, "floats": -1, "type": "mineral", "flags": "", "vuln": "", "uaname": "кварц||у|ові||ом|і", "rname": "кварц||а|у||ем|е" },
+ { "name": "ceramics", "breaks_into": "29236", "rho": 2400, "hardness": 2, "conductivity": 3, "burns": 0, "floats": -1, "type": "mineral", "flags": "fragile", "vuln": "", "uaname": "керамік|а|и|ці|у|ою|ці", "rname": "керамик|а|и|е|у|ой|е" },
+ { "name": "clay", "breaks_into": "1300", "rho": 2000, "hardness": 2, "conductivity": 2, "burns": 0, "floats": 0, "type": "mineral", "flags": "", "vuln": "", "uaname": "глин|а|и|і|у|ою|і", "rname": "глин|а|ы|е|у|ой|е" },       
+ { "name": "glass", "breaks_into": "5615", "rho": 2500, "hardness": 2, "conductivity": 2, "burns": 0,  "floats": -1, "type": "mineral",   "flags": "fragile", "vuln": "", "uaname": "скл|о|а|у|о|ом|і", "rname": "стекл|о|а|у|о|ом|е" },
+ { "name": "ground", "breaks_into": "1300", "rho": 1600, "hardness": 1, "conductivity": 2, "burns": -1, "floats": 0, "type": "mineral", "flags": "", "vuln": "", "uaname": "ґрунт||у|ові||ом|і", "rname": "грунт||а|у||ом|е" },
+ { "name": "marble", "breaks_into": "29236", "rho": 2710, "hardness": 6, "conductivity": 4, "burns": 0, "floats": -1, "type": "mineral", "flags": "", "vuln": "", "uaname": "мармур||у|ові||ом|і", "rname": "мрамор||а|у||ом|е" },
+ { "name": "obsidian", "breaks_into": "1390", "rho": 2550, "hardness": 3, "conductivity": 2, "burns": 0, "floats": -1, "type": "mineral", "flags": "fragile", "vuln": "", "uaname": "обсидіан||у|ові||ом|і", "rname": "обсидиан||а|у||ом|е" },
+ { "name": "paraben", "breaks_into": "9613", "rho": 930, "hardness": 1, "conductivity": 1, "burns": 1, "floats": 1, "type": "mineral", "flags": "melting", "vuln": "", "uaname": "парафін||у|ові||ом|і", "rname": "парафин||а|у||ом|е" },
+ { "name": "plastic", "breaks_into": "9613", "rho": 1175, "hardness": 3, "conductivity": 1, "burns": 3, "floats": 0, "type": "mineral", "flags": "melting", "vuln": "", "uaname": "пластик||у|ові||ом|ові", "rname": "пластик||а|у||ом|е" },
+ { "name": "stone", "breaks_into": "29236", "rho": 2700, "hardness": 6, "conductivity": 4, "burns": 0, "floats": -1, "type": "mineral", "flags": "", "vuln": "", "uaname": "кам|інь|еня|еню|інь|енем|ені", "rname": "кам|ень|ня|ню|ень|нем|не" },
+ { "name": "sulfur", "breaks_into": "9615", "rho": 2070, "hardness": 1, "conductivity": 1, "burns": 2, "floats": 1, "type": "mineral", "flags": "", "vuln": "", "uaname": "сір|ка|ки|ці|ку|кою|ці", "rname": "сер|а|ы|е|у|ой|е" },
+ { "name": "chalk", "breaks_into": "28017", "rho": 2500, "hardness": 1, "conductivity": 2, "burns": 0, "floats": -1, "type": "mineral", "flags": "", "vuln": "", "uaname": "крейд|а|и|і|у|ою|і", "rname": "мел||а|у||ом|е" },
+ { "name": "sandstone", "breaks_into": "5615", "rho": 2320, "hardness": 3, "conductivity": 3, "burns": 0, "floats": -1, "type": "mineral", "flags": "fragile", "vuln": "", "uaname": "пісковик||у|ові||ом|ові", "rname": "песчаник||а|у||ом|е" }, 
        
  // wood: 41-51
  { "name": "ashwood", "breaks_into": "28045", "rho": 750, "hardness": 4, "burns": 3, "floats": 1, "type": "organic wood", "flags": "", "vuln": "wood", "uaname": "ясен||а|ові||ом|і", "rname": "ясен|ь|я|ю|ь|ем|е" },
@@ -83,16 +84,16 @@
  { "name": "fur", "breaks_into": "28018 20124", "rho": 400, "hardness": 2, "burns": 3, "floats": 0, "type": "organic leather", "flags": "", "vuln": "", "uaname": "хутр|о|а|у|о|ом|і", "rname": "мех||а|у||ом|е" },
  { "name": "skin", "breaks_into": "28018", "rho": 800, "hardness": 1, "burns": 2, "floats": 1, "type": "organic leather", "flags": "", "vuln": "", "uaname": "шкур|а|и|і|у|ою|і", "rname": "шкур|а|ы|е|у|ой|е" },
  { "name": "snakeskin", "breaks_into": "28018 8711", "rho": 1000, "hardness": 1, "burns": 0, "floats": 1, "type": "organic leather", "flags": "", "vuln": "", "uaname": "зміїн|а|ої|ій|у|ою|ій шкір|а|и|і|у|ою|і", "rname": "змеин|ая|ой|ой|ую|ой|ой кож|а|и|е|у|ей|е" },
- { "name": "dragonskin", "breaks_into": "28018 3377", "price": 2000, "rho": 1200, "hardness": -1, "burns": 0, "floats": 1, "type": "organic leather mineral", "flags": "indestr", "vuln": "", "uaname": "драконяч|а|ої|ій|у|ою|ій лус|ка|ки|ці|ку|кою|ці", "rname": "дракон|ья|ьей|ьей|ью|ьей|ьей чешу|я|и|е|ю|ей|е" },
+ { "name": "dragonskin", "breaks_into": "28018 3377", "price": 2000, "rho": 1200, "hardness": -1, "conductivity": 1, "burns": 0, "floats": 1, "type": "organic leather mineral", "flags": "indestr", "vuln": "", "uaname": "драконяч|а|ої|ій|у|ою|ій лус|ка|ки|ці|ку|кою|ці", "rname": "дракон|ья|ьей|ьей|ью|ьей|ьей чешу|я|и|е|ю|ей|е" },
  { "name": "rubber", "breaks_into": "9613", "rho": 1100, "hardness": 2, "burns": 4, "floats": 1, "type": "organic leather", "flags": "", "vuln": "", "uaname": "каучук||у|ові||ом|ові", "rname": "каучук||а|у||ом|е" },
                    
  // organics
- { "name": "coal", "breaks_into": "6517", "rho": 1400, "hardness": 2, "burns": 4, "floats": -1, "type": "organic mineral", "flags": "", "vuln": "", "uaname": "вугілл|я|я|ю|я|ям|і", "rname": "уг|оль|ля|лю|оль|лем|ле" },
- { "name": "ash", "breaks_into": "39002", "rho": 650, "hardness": 1, "burns": 0, "floats": 1, "type": "mineral", "flags": "", "vuln": "", "uaname": "поп|іл|елу|елові|іл|елом|елі", "rname": "пеп|ел|ла|лу|ел|лом|ле" },
- { "name": "coral", "breaks_into": "28017", "price": 1000, "rho": 2940, "hardness": 5, "burns": 0, "floats": -1, "type": "organic mineral", "flags": "", "vuln": "", "uaname": "корал||у|ові||ом|і", "rname": "коралл||а|у||ом|е" },
- { "name": "pearl", "breaks_into": "28017", "price": 30000, "rho": 2730, "hardness": 4, "burns": 0, "floats": -1, "type": "organic mineral", "flags": "", "vuln": "", "uaname": "перлин|а|и|і|у|ою|і", "rname": "жемчуг||а|у||ом|е" },
- { "name": "shell", "breaks_into": "28017", "rho": 2000, "hardness": 4, "burns": 0, "floats": -1, "type": "organic mineral", "flags": "", "vuln": "", "uaname": "мушл|я|і|і|ю|ею|і", "rname": "раковин|а|ы|е|у|ой|е" },
- { "name": "eggshell", "breaks_into": "8711", "rho": 1820, "hardness": 1, "burns": 0, "floats": -1, "type": "organic mineral", "flags": "fragile", "vuln": "", "uaname": "шкаралуп|а|и|і|у|ою|і", "rname": "скорлуп|а|ы|е|у|ой|е" },
+ { "name": "coal", "breaks_into": "6517", "rho": 1400, "hardness": 2, "conductivity": 2, "burns": 4, "floats": -1, "type": "organic mineral", "flags": "", "vuln": "", "uaname": "вугілл|я|я|ю|я|ям|і", "rname": "уг|оль|ля|лю|оль|лем|ле" },
+ { "name": "ash", "breaks_into": "39002", "rho": 650, "hardness": 1, "conductivity": 1, "burns": 0, "floats": 1, "type": "mineral", "flags": "", "vuln": "", "uaname": "поп|іл|елу|елові|іл|елом|елі", "rname": "пеп|ел|ла|лу|ел|лом|ле" },
+ { "name": "coral", "breaks_into": "28017", "price": 1000, "rho": 2940, "hardness": 5, "conductivity": 3, "burns": 0, "floats": -1, "type": "organic mineral", "flags": "", "vuln": "", "uaname": "корал||у|ові||ом|і", "rname": "коралл||а|у||ом|е" },
+ { "name": "pearl", "breaks_into": "28017", "price": 30000, "rho": 2730, "hardness": 4, "conductivity": 2, "burns": 0, "floats": -1, "type": "organic mineral", "flags": "", "vuln": "", "uaname": "перлин|а|и|і|у|ою|і", "rname": "жемчуг||а|у||ом|е" },
+ { "name": "shell", "breaks_into": "28017", "rho": 2000, "hardness": 4, "conductivity": 2, "burns": 0, "floats": -1, "type": "organic mineral", "flags": "", "vuln": "", "uaname": "мушл|я|і|і|ю|ею|і", "rname": "раковин|а|ы|е|у|ой|е" },
+ { "name": "eggshell", "breaks_into": "8711", "rho": 1820, "hardness": 1, "conductivity": 2, "burns": 0, "floats": -1, "type": "organic mineral", "flags": "fragile", "vuln": "", "uaname": "шкаралуп|а|и|і|у|ою|і", "rname": "скорлуп|а|ы|е|у|ой|е" },
  { "name": "wax", "breaks_into": "9613", "rho": 1000, "hardness": 1, "burns": 1, "floats": 0, "type": "organic", "flags": "melting", "vuln": "", "uaname": "в|іск|оску|оскові|іск|оском|оскові", "rname": "воск||а|у||ом|е" },
                    
  // papers
@@ -101,8 +102,8 @@
  { "name": "vellum", "breaks_into": "28018", "rho": 900, "hardness": 1, "burns": 1, "floats": 1, "type": "organic leather", "flags": "", "vuln": "", "uaname": "тонк|ий|ого|ому|ого|им|ім пергамент||у|ові||ом|і", "rname": "тонк|ий|ого|ому|ий|им|ом пергамент||а|у||ом|е" },
 
  // bones          
- { "name": "bone", "breaks_into": "28017", "rho": 1800, "hardness": 4, "burns": 0, "floats": -1, "type": "organic mineral", "flags": "", "vuln": "", "uaname": "кіст|ка|ки|ці|ку|кою|ці", "rname": "кост|ь|и|и|ь|ью|и" },
- { "name": "ivory", "breaks_into": "28017", "price": 1000, "rho": 1800, "hardness": 6, "burns": 0, "floats": -1, "type": "organic mineral", "flags": "", "vuln": "", "uaname": "слонов|а|ої|ій|у|ою|ій кіст|ка|ки|ці|ку|кою|ці", "rname": "слонов|ая|ой|ой|ую|ой|ой кост|ь|и|и|ь|ью|и" },
+ { "name": "bone", "breaks_into": "28017", "rho": 1800, "hardness": 4, "conductivity": 2, "burns": 0, "floats": -1, "type": "organic mineral", "flags": "", "vuln": "", "uaname": "кіст|ка|ки|ці|ку|кою|ці", "rname": "кост|ь|и|и|ь|ью|и" },
+ { "name": "ivory", "breaks_into": "28017", "price": 1000, "rho": 1800, "hardness": 6, "conductivity": 2, "burns": 0, "floats": -1, "type": "organic mineral", "flags": "", "vuln": "", "uaname": "слонов|а|ої|ій|у|ою|ій кіст|ка|ки|ці|ку|кою|ці", "rname": "слонов|ая|ой|ой|ую|ой|ой кост|ь|и|и|ь|ью|и" },
                    
  // flesh          
  { "name": "blood", "breaks_into": "33002", "rho": 1060, "hardness": 0, "burns": -1, "floats": 1, "type": "organic", "flags": "", "vuln": "", "uaname": "кров||і|і||'ю|і", "rname": "кров|ь|и|и|ь|ью|и" },

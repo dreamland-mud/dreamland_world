@@ -5,6 +5,8 @@
 // _weapons); "requires": ["two_hands"] makes it always two-handed. Classes with neither are never two-handed.
 // "caster_skip": true keeps the class out of a random class roll for a caster profile, and a caster's best-class tie
 // goes to another class (a named class or an outright best one still can be it).
+// "home": the one profession that rolls this class at full odds; for everybody else it stays in the draw only
+// "away_chance" percent of the time, in a random roll and in the best-class pick alike.
 {
     "sword": {
             "two_hand_chance": 18,
@@ -72,6 +74,8 @@
     }, 
 
     "bow": {
+            "home": "ranger",
+            "away_chance": 10,
             "attacks": "blast",
             "requires": ["two_hands"],
             "forbids": ["flaming", "sharp", "vorpal", "frost", "shocking", "poison", "vampiric", "fading"]

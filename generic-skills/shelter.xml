@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<skill type="GenericSkill">
+  <affect type="DefaultAffectHandler">
+    <dispelled>true</dispelled>
+    <removeCharSelf>Ты снова можешь просить о приюте.</removeCharSelf>
+    <removeRoom>Покой уходит: это место больше не приют.</removeRoom>
+  </affect>
+  <beats>24</beats>
+  <classes>
+    <node name="cleric">
+      <level>48</level>
+      <maximum>100</maximum>
+      <rating>1</rating>
+    </node>
+    <node name="paladin">
+      <level>58</level>
+      <maximum>100</maximum>
+      <rating>1</rating>
+    </node>
+  </classes>
+  <dammsg mg="m"></dammsg>
+  <group registry="skillGroup">benedictions</group>
+  <help id="5344" level="-1" type="SkillHelp">
+    <extra l="en">sanctuary room safe</extra>
+    <extra l="ru">приют убежище</extra>
+    <extra l="ua">прихисток притулок</extra>
+    <text l="en">%FMT% *%SPELL%*
+
+This prayer makes the room a shelter for a short time. While it lasts, creatures here do not attack first, not even those that remember you.
+
+It does not hold back players: they can still attack anyone here. It does not work on creatures that shoot from the next room, or on clan guards.
+
+Any fight in the room ends the shelter at once. You cannot ask for it in the middle of a fight, or while your blood is still up after one. {hh816Sanctify lands{x, prayed by somebody else, removes it.
+</text>
+    <text l="ru">%FMT% *%SPELL%*
+
+Эта молитва ненадолго превращает комнату в приют. Пока он действует, существа здесь не нападают первыми, даже те, кто тебя помнит.
+
+Игроков он не сдерживает: они по-прежнему могут напасть здесь на кого угодно. Не действует он и на тех, кто стреляет из соседней комнаты, и на клановых охранников.
+
+Любой бой в комнате сразу прекращает действие приюта. О нем нельзя просить посреди боя или пока после боя кипит кровь. Чужая молитва {hh816очистить землю{x снимает приют.
+</text>
+    <text l="ua">%FMT% *%SPELL%*
+
+Ця молитва ненадовго перетворює кімнату на прихисток. Доки він діє, істоти тут не нападають першими, навіть ті, хто тебе памʼятає.
+
+Гравців він не стримує: вони так само можуть напасти тут на кого завгодно. Не діє він і на тих, хто стріляє із сусідньої кімнати, і на кланових охоронців.
+
+Будь-який бій у кімнаті одразу припиняє дію прихистку. Про нього не можна просити посеред бою або доки після бою кипить кров. Чужа молитва {hh816очистити землю{x знімає прихисток.
+</text>
+  </help>
+  <mana>120</mana>
+  <name l="en">shelter</name>
+  <name l="ru">приют</name>
+  <name l="ua">прихисток</name>
+  <spell type="DefaultSpell">
+    <damtype>none</damtype>
+    <flags>prayer</flags>
+    <position>stand</position>
+    <target>room</target>
+    <type>defensive</type>
+  </spell>
+  <webColumn>cd</webColumn>
+</skill>

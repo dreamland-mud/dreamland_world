@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<skill type="GenericSkill">
+  <affect type="DefaultAffectHandler">
+    <dispelled>true</dispelled>
+    <removeCharSelf>Ты снова можешь просить о приюте.</removeCharSelf>
+    <removeRoom>Покой уходит: это место больше не приют.</removeRoom>
+  </affect>
+  <beats>24</beats>
+  <classes>
+    <node name="cleric">
+      <level>48</level>
+      <maximum>100</maximum>
+      <rating>1</rating>
+    </node>
+  </classes>
+  <dammsg mg="m"></dammsg>
+  <group registry="skillGroup">benedictions</group>
+  <help id="5344" level="-1" type="SkillHelp">
+    <extra l="en">refuge haven</extra>
+    <extra l="ru">приют убежище</extra>
+    <extra l="ua">прихисток притулок</extra>
+    <text l="en">%FMT% *%SPELL%*
+
+This prayer turns the room into a {hh86safe room{x for a short time. While it lasts, nobody can fight here: creatures do not attack, and players cannot attack anyone either.
+
+You cannot ask for shelter while somebody in the room is fighting, has been caught stealing or has blood on their hands, or while your own blood is still up after a fight. {hh816Sanctify lands{x, prayed by somebody else, can remove it.
+</text>
+    <text l="ru">%FMT% *%SPELL%*
+
+Эта молитва ненадолго превращает комнату в {hh86безопасную{x. Пока приют действует, драться здесь не может никто: существа не нападают, и персонажи тоже ни на кого не могут напасть.
+
+О приюте нельзя просить, пока в комнате кто-то дерется, попался на краже или стоит с кровью на руках, и пока у тебя после боя еще играет адреналин. Чужая молитва {hh816очистить землю{x может снять приют.
+</text>
+    <text l="ua">%FMT% *%SPELL%*
+
+Ця молитва ненадовго перетворює кімнату на {hh86безпечну{x. Доки прихисток діє, битися тут не може ніхто: істоти не нападають, і персонажі теж ні на кого не можуть напасти.
+
+Про прихисток не можна просити, доки в кімнаті хтось бʼється, попався на крадіжці або стоїть із кровʼю на руках, і доки в тебе після бою ще грає адреналін. Чужа молитва {hh816очистити землю{x може зняти прихисток.
+</text>
+  </help>
+  <mana>120</mana>
+  <name l="en">shelter</name>
+  <name l="ru">приют</name>
+  <name l="ua">прихисток</name>
+  <spell type="DefaultSpell">
+    <damtype>none</damtype>
+    <flags>prayer</flags>
+    <position>stand</position>
+    <target>room</target>
+    <type>defensive</type>
+  </spell>
+  <webColumn>cd</webColumn>
+</skill>

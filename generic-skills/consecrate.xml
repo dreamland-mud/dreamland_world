@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<skill type="GenericSkill">
+  <affect type="DefaultAffectHandler">
+    <dispelled>true</dispelled>
+    <removeCharSelf>Ты снова можешь освящать землю.</removeCharSelf>
+    <removeRoom>Святой свет в этой земле угасает.</removeRoom>
+  </affect>
+  <align>good</align>
+  <beats>24</beats>
+  <classes>
+    <node name="cleric">
+      <level>45</level>
+      <maximum>100</maximum>
+      <rating>1</rating>
+    </node>
+    <node name="paladin">
+      <level>55</level>
+      <maximum>100</maximum>
+      <rating>1</rating>
+    </node>
+  </classes>
+  <dammsg mg="n">освящение</dammsg>
+  <group registry="skillGroup">benedictions</group>
+  <help id="5343" level="-1" type="SkillHelp">
+    <extra l="en">holy trap</extra>
+    <extra l="ru">святая ловушка</extra>
+    <extra l="ua">свята пастка</extra>
+    <text l="en">%FMT% *%SPELL%*
+
+This prayer turns the ground under your feet into a holy trap. The next evil enemy who steps in is burned by holy light, and the trap is spent. Good and neutral walkers pass unharmed. The prayer also drags a {hh652buried{x vampire out of the ground.
+
+It answers players in your {hh32PK range{x and creatures that are following your trail. Your group and your clan are safe.
+
+The way you {hh18move{x into the room matters: a careful step can carry you past, and anyone under {hh896detect trap{x walks around it. {hh816Sanctify lands{x, prayed by somebody else, can clear it away.
+</text>
+    <text l="ru">%FMT% *%SPELL%*
+
+Эта молитва превращает землю под ногами в святую ловушку. Следующего злого врага, который сюда войдет, обожжет святой свет, и ловушка исчезнет. Добрых и нейтральных она не тронет. Еще эта молитва вытаскивает из земли {hh652закопанного{x вампира.
+
+Она срабатывает на персонажей в твоем {hh32ПК-интервале{x и на существ, которые идут по твоему следу. Твоей группе и твоему клану ничего не грозит.
+
+Важно, как {hh18входить{x в комнату: осторожный шаг может пронести мимо, а тот, на ком {hh896обнаружение ловушек{x, обойдет ее стороной. Чужая молитва {hh816очистить землю{x может убрать ловушку.
+</text>
+    <text l="ua">%FMT% *%SPELL%*
+
+Ця молитва перетворює землю під ногами на святу пастку. Наступного злого ворога, який сюди ввійде, обпече святе світло, і пастка зникне. Добрих і нейтральних вона не зачепить. Ще ця молитва витягає із землі {hh652закопаного{x вампіра.
+
+Вона спрацьовує на персонажів у твоєму {hh32ПК-інтервалі{x і на істот, які йдуть твоїм слідом. Твоїй групі й твоєму клану нічого не загрожує.
+
+Важливо, як {hh18заходити{x до кімнати: обережний крок може пронести повз, а той, на кому {hh896виявлення пасток{x, обійде її стороною. Чужа молитва {hh816очистити землю{x може прибрати пастку.
+</text>
+  </help>
+  <mana>150</mana>
+  <name l="en">consecrate</name>
+  <name l="ru">освящение</name>
+  <name l="ua">освячення</name>
+  <spell type="DefaultSpell">
+    <damtype>holy</damtype>
+    <flags>prayer</flags>
+    <position>stand</position>
+    <target>room</target>
+    <type>offensive</type>
+  </spell>
+  <webColumn>cd</webColumn>
+</skill>

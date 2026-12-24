@@ -17657,6 +17657,59 @@
    "effect": "strikes the last foe when he comes back into the room unseen",
    "note": "estimate",
    "exclude_reason": "skill, not a spell: no charge, never in a magic item pool"
+  },
+  "consecrate": {
+   "ru": "освящение",
+   "type": "offensive",
+   "minlvl": 45,
+   "classes": {
+    "cleric": 45,
+    "paladin": 55
+   },
+   "clan": false,
+   "excluded": true,
+   "worn": null,
+   "charge": 0.22,
+   "grant": 0.6,
+   "src": {
+    "charge": "kit",
+    "grant": "kit"
+   },
+   "model": {
+    "worn": null,
+    "charge": 0.0854,
+    "grant": 0.0
+   },
+   "rarity": "unique",
+   "effect": "room trap for L/15 ticks: the first evil PK/hunter enemy entering takes dice(L,12) holy (save halves), trap then disappears; digs up a buried vampire (holy dmg 50-250); good casters only",
+   "note": "",
+   "exclude_reason": "B3 AoE: room clears for non-casters, PK in towns (staves only where allowed)"
+  },
+  "shelter": {
+   "ru": "приют",
+   "type": "utility",
+   "minlvl": 48,
+   "classes": {
+    "cleric": 48
+   },
+   "clan": false,
+   "excluded": true,
+   "worn": null,
+   "charge": 0.44,
+   "grant": 0.8,
+   "src": {
+    "charge": "kit",
+    "grant": "kit"
+   },
+   "model": {
+    "worn": null,
+    "charge": 0.0,
+    "grant": 0.0
+   },
+   "rarity": "n/a",
+   "effect": "makes the room safe for L/15 ticks: no fights for mobs or players; not during a fight, adrenaline or fresh PK",
+   "note": "",
+   "exclude_reason": "B3 AoE: room clears for non-casters, PK in towns (staves only where allowed)"
   }
  }
 }

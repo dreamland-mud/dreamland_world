@@ -1,6 +1,6 @@
 {
  "_doc": "Weapons with several hit types. A weapon's type is the entry of weapon_names.json whose id is in its weapon_type property; the attacks of that entry are what it can strike with besides its own hit. Reader: dreamland_code fight_core/weapons.cpp; 'fedit reload fight/weapon_strokes' re-reads it. A missing or broken file reads as bars 90 and 100 and no skills.",
- "_doc_bars": "Weapon skill, effective percent, that opens the second hit type, then the third. A type past the end of the list opens at the last bar. All bars above 100 switch every extra type off.",
+ "_doc_bars": "Weapon skill percent that opens the second hit type, then the third, lowest first. Bonuses of items and of a veteran account count, daze and drink do not close an opened type. A type past the end of the list opens at the last bar. All bars above 100 switch every extra type off.",
  "bars": [90, 100],
  "_doc_skills": "Skills that strike with one damage type. strike: the damage type (.tables.damage_table). one_handed: a two-handed weapon counts only with its own hit, an opened type does not. A skill that is not listed rolls among the opened types like a plain blow.",
  "skills": {

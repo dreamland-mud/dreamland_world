@@ -44,7 +44,8 @@
   "citizen_kill": { "delta": -5, "cooldown": 60 },
   "thief_tip": { "delta": -3, "cooldown": 0, "_doc": "A secret bought from a city thief (dreamland_fenia utils/thief). Every deal counts, hence no cooldown. Smaller than any offence above: buying a word harms nobody by your own hand." },
   "heart_eat": { "delta": -10, "cooldown": 0, "guard": 3, "_doc": "A player eats the heart of a sentient creature (dreamland_fenia utils/slice eatHeart). Every heart counts. guard: times it counts in a city guard's sight." },
-  "heart_eat_pc": { "delta": -25, "cooldown": 0, "guard": 3, "_doc": "The same with a player's heart." }
+  "heart_eat_pc": { "delta": -25, "cooldown": 0, "guard": 3, "_doc": "The same with a player's heart." },
+  "labour": { "delta": 1, "cooldown": 0, "_doc": "An honest chore done in a city guard's cell (dreamland_fenia utils/arrest). Every one counts, inside the daily plus cap, and none feeds the ethos streak (shift.ignore)." }
  },
 
  "daily_plus_cap": 30,
@@ -85,6 +86,23 @@
   "chaotic": 75
  },
 
+ "arrest": {
+  "_doc": "City guards arrest Shady, Outlaw and Public enemy players in hometowns (dreamland_fenia utils/arrest, help 5254). off 1: no arrests. shady_pct, outlaw_pct: chance that a guard stops a player it meets, once per guard in 8 hours, luck avoids it; a public enemy and a player wanted for resisting are always offered surrender first. answer_seconds: time to answer, silence or walking off is resisting (wanted). per_minute: points of law-abidance below zero per minute of the sentence, term_max its cap. resist_pct: percent of term and bail after resisting. bail_shady, bail_outlaw: gold per level, a public enemy gets no bail. rest_hours: no guard arrests the player again for this long after bail or a sentence. work_seconds: pause between chores in the cell, each honest one takes a minute off, up to work_cut_pct of the term. cells: rooms of the Temple of Themis used, all of them safe (4350 is not).",
+  "off": 1,
+  "shady_pct": 10,
+  "outlaw_pct": 25,
+  "answer_seconds": 30,
+  "per_minute": 50,
+  "term_max": 30,
+  "resist_pct": 150,
+  "bail_shady": 8,
+  "bail_outlaw": 16,
+  "rest_hours": 24,
+  "work_seconds": 30,
+  "work_cut_pct": 50,
+  "cells": "4346 4347 4348 4349 4351 4352 4353 4354 4355 4356 4357 4358 4359 4360 4361 4362 4363 4364 4365 4366 4367 4368 4369"
+ },
+
  "shift": {
   "_doc": "Ethos shift (.tmp.law.streak, help 5254): every crime or civic deed that goes through .tmp.law.change counts one step of a streak by its sign, and so does being marked wanted for free. A ledger kind with no cooldown (the hearts) counts once a Kyiv day. Quest moves, drift and a Ruler's hand (judge, the wanted order: raw C++ writes, they ride with the Ruler revamp) never count. A deed the other way, a new life or window_days after the first step start it over. At warn the player is warned, at at the ethos steps one notch (lawful, neutral, chaotic) and the next step waits lock_days; a step never comes unwarned. Never: newbies, immortals, Ruler/Chaos/Knight members, an ethos the profession does not allow, or one that would close a learned skill of skills (comma-separated). ignore: deed kinds (space-separated) that never count. off 1 is the kill switch.",
   "off": 0,
@@ -92,7 +110,7 @@
   "at": 15,
   "window_days": 30,
   "lock_days": 30,
-  "ignore": "thief_tip",
+  "ignore": "thief_tip labour",
   "skills": "scourge"
  }
 }

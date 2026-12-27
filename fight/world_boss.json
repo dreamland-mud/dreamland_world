@@ -1,0 +1,129 @@
+{
+  "_doc": "World bosses, the heralds of the Paths (docs/plans/world-bosses.md, Kit 2026-12-27). Read by Fenia utils/worldboss. The key of a herald is the Path that GAINS by its death. bands: percent of its health in score for a loot row of mob_tiers.json (legend = tier 1, boss = tier 2, champion = tier 3; the top three also get the legend row from the champion band up). boon_cm: hundredths of M. Damage: mob_tiers.json styles.herald. Events: combat_ai.json tier_worldboss, boss_mods.json.",
+  "hp": 1000000,
+  "min_level": 50,
+  "arrive_hour": 19,
+  "warn_minutes": 60,
+  "stay_hours": 24,
+  "tank_points": 1000,
+  "hurt_secs": 60,
+  "bands": {
+    "champion": 1,
+    "boss": 5,
+    "legend": 10
+  },
+  "qp_pool": 500,
+  "qp_max": 150,
+  "qp_min": 5,
+  "exp_base": 100,
+  "boon_hours": 72,
+  "boon_cm": 100,
+  "heralds": {
+    "order": {
+      "vnum": 27020,
+      "name": {
+        "en": "The Unmaker, herald of Chaos",
+        "ru": "Расплетатель, вестник Хаоса",
+        "ua": "Розплітач, вісник Хаосу"
+      },
+      "warn": {
+        "en": "Seams are coming apart %1$s: the {MUnmaker{x, herald of Chaos, is on his way there.",
+        "ru": "Швы мира расходятся %1$s: туда идет {MРасплетатель{x, вестник Хаоса.",
+        "ua": "Шви світу розходяться %1$s: туди йде {MРозплітач{x, вісник Хаосу."
+      },
+      "arrive": {
+        "en": "The {MUnmaker{x stands %1$s. Kill him, and the Path of Order wins its boon.",
+        "ru": "{MРасплетатель{x стоит %1$s. Убейте его, и дар достанется Пути Порядка.",
+        "ua": "{MРозплітач{x стоїть %1$s. Убийте його, і дар дістанеться Шляху Порядку."
+      },
+      "fall": {
+        "en": "The {MUnmaker{x has come apart at his own seams. The world is stitched back together, a bit crooked.",
+        "ru": "{MРасплетатель{x разошелся по собственным швам. Мир зашит обратно, слегка криво.",
+        "ua": "{MРозплітач{x розійшовся по власних швах. Світ зашито назад, трохи криво."
+      },
+      "leave": {
+        "en": "The {MUnmaker{x got bored and left. Some doors now open the other way.",
+        "ru": "{MРасплетатель{x заскучал и ушел. Некоторые двери теперь открываются в другую сторону.",
+        "ua": "{MРозплітач{x занудьгував і пішов. Деякі двері тепер відчиняються в інший бік."
+      },
+      "reason": {
+        "en": "for fighting the Unmaker",
+        "ru": "за бой с Расплетателем",
+        "ua": "за бій із Розплітачем"
+      },
+      "stands": [
+        {
+          "vnum": 5234,
+          "en": "in the inner court of the Ruins of Thalos",
+          "ru": "во внутреннем дворе Руин Старого Талоса",
+          "ua": "у внутрішньому дворі Руїн Старого Талоса"
+        },
+        {
+          "vnum": 9330,
+          "en": "in the Chamber of Sacrifices in the Galaxy",
+          "ru": "в Комнате Жертвоприношений в Галактике",
+          "ua": "у Кімнаті Жертвоприношень у Галактиці"
+        },
+        {
+          "vnum": 25040,
+          "en": "in the castle courtyard of the Abyss",
+          "ru": "во дворе замка в Бездне",
+          "ua": "у дворі замку в Безодні"
+        }
+      ]
+    },
+    "chaos": {
+      "vnum": 27021,
+      "name": {
+        "en": "The Seal-bearer, herald of Order",
+        "ru": "Хранитель Печати, вестник Порядка",
+        "ua": "Хранитель Печатки, вісник Порядку"
+      },
+      "warn": {
+        "en": "Everything is falling into straight lines %1$s: the {wSeal-bearer{x, herald of Order, is on his way there.",
+        "ru": "Все само собой выстраивается по линейке %1$s: туда идет {wХранитель Печати{x, вестник Порядка.",
+        "ua": "Усе саме собою шикується в лінію %1$s: туди йде {wХранитель Печатки{x, вісник Порядку."
+      },
+      "arrive": {
+        "en": "The {wSeal-bearer{x stands %1$s. Kill him, and the Path of Chaos wins its boon.",
+        "ru": "{wХранитель Печати{x стоит %1$s. Убейте его, и дар достанется Пути Хаоса.",
+        "ua": "{wХранитель Печатки{x стоїть %1$s. Убийте його, і дар дістанеться Шляху Хаосу."
+      },
+      "fall": {
+        "en": "The {wSeal-bearer{x has fallen, and the Seal is cracked. Paperwork is suspended until further notice.",
+        "ru": "{wХранитель Печати{x пал, и Печать треснула. Прием документов приостановлен.",
+        "ua": "{wХранитель Печатки{x упав, і Печатка тріснула. Прийом документів призупинено."
+      },
+      "leave": {
+        "en": "The {wSeal-bearer{x finished the inspection and left. Everyone has been fined.",
+        "ru": "{wХранитель Печати{x закончил проверку и ушел. Оштрафованы все.",
+        "ua": "{wХранитель Печатки{x завершив перевірку й пішов. Оштрафовано всіх."
+      },
+      "reason": {
+        "en": "for fighting the Seal-bearer",
+        "ru": "за бой с Хранителем Печати",
+        "ua": "за бій із Хранителем Печатки"
+      },
+      "stands": [
+        {
+          "vnum": 4403,
+          "en": "before the Zav Temple",
+          "ru": "перед Храмом Зава",
+          "ua": "перед Храмом Зава"
+        },
+        {
+          "vnum": 2907,
+          "en": "among the roots of Yggdrasil",
+          "ru": "между корнями Иггдрасиля",
+          "ua": "між коренями Іґґдрасіля"
+        },
+        {
+          "vnum": 19015,
+          "en": "in the Great Hall of the Kingdom of Mirrors",
+          "ru": "в Большом Зале Королевства Зеркал",
+          "ua": "у Великій Залі Королівства Дзеркал"
+        }
+      ]
+    }
+  }
+}

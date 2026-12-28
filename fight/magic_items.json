@@ -1,5 +1,5 @@
 {
- "_doc": "Magic item generator data (magic_items_revamp.md, built by scripts/magic-items/build_magic_items.py; do not hand-edit pools). Tier = price window in M: consumables = sum of spell charge prices, wands/staves = charge x charges (1..max_charges), prices from fight/spell_value.json. Item level gates use; a spell joins if its level <= item level + level_reach. cast level = item level + cast_offset. aoe: never | group_only (GROUP_OK spells) | rare+ | always.",
+ "_doc": "Magic item generator data (magic_items_revamp.md, built by scripts/magic-items/build_magic_items.py; do not hand-edit pools). Tier = price window in M: consumables = sum of spell charge prices, wands/staves = charge x charges (1..max_charges), prices from fight/spell_value.json. Item level gates use; a spell joins if its level <= item level + level_reach. cast level = item level + cast_offset. aoe: never | group_only (GROUP_OK spells) | rare+ | always. top_spells: one per item, from the kind min_tier up. weight on a pool spell: drawn that many times likelier (default 1).",
  "max_charges": 25,
  "level_reach": {
   "low_level_max": 13,
@@ -10,6 +10,7 @@
  "top_spells": {
   "spells": [
    "dark shroud",
+   "dispel affects",
    "haste",
    "sanctuary",
    "stardust"
@@ -24,7 +25,10 @@
    "potion": "epic",
    "scroll_buff": "epic",
    "wand_def": "epic",
-   "staff_def": "rare"
+   "staff_def": "rare",
+   "scroll_combat": "rare",
+   "wand_off": "rare",
+   "staff_off": "rare"
   }
  },
  "group_ok": [
@@ -840,7 +844,8 @@
     {
      "spell": "dispel affects",
      "level": 24,
-     "aoe": false
+     "aoe": false,
+     "weight": 4
     },
     {
      "spell": "energy drain",

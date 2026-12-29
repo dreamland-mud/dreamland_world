@@ -544,7 +544,7 @@
  },
 
  "forage": {
-  "_doc": "Stage 3 (DRUGS_STAGE3_PLAN.md 3.8, 3.9). Wild mushrooms: five kinds (object vnum, share of rain sprouts), all disguised as a wild mushroom until identified on get. toadstool and deathcap are dose entries only, no record.",
+  "_doc": "Stage 3 (DRUGS_STAGE3_PLAN.md 3.8, 3.9). Wild mushrooms: five kinds (object vnum, share of rain sprouts), all disguised as a wild mushroom until identified on get. toadstool and deathcap are dose entries only, no record. seasons: space-separated seasons (winter, spring, summer, autumn) in which mushrooms grow outdoors, rain sprouts and the forest and dark spots alike; out of season an outdoor spot mushroom rots like a rain sprout. Cave spots (indoors) grow all year.",
 
   "kinds": {
    "liberty": { "vnum": 27911, "share": 30 },
@@ -584,6 +584,8 @@
   },
 
   "regrow": 120,
+
+  "seasons": "summer autumn",
 
   "growth": {
    "_doc": "Mushroom patch growth: one onUpdateRoom call in every does the work, adding clear, cloudy, rain or storm by the sky (cave rooms always add cave); winter outdoors cuts it to winter_pct. At regrow the affect strips itself: about 2 real hours dry, 40 minutes in rain.",
